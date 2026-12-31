@@ -1,0 +1,3391 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta id="themeColorMeta" name="theme-color" content="#111b21" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Henrik &amp; World</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    // Dynamic PWA Manifest via Blob URL (single-file PWA)
+    (function setupPWA() {
+      var iconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192">' +
+        '<rect width="192" height="192" rx="42" fill="#111b21"/>' +
+        '<circle cx="96" cy="96" r="68" fill="#00a884"/>' +
+        '<text x="96" y="118" font-family="Inter, Arial, sans-serif" font-size="78" font-weight="700" fill="#111b21" text-anchor="middle">H</text>' +
+        '</svg>';
+      var iconUrl = 'data:image/svg+xml;base64,' + btoa(iconSvg);
+      var manifest = {
+        name: 'Henrik & World',
+        short_name: 'Henrik',
+        start_url: '.',
+        display: 'standalone',
+        background_color: '#0b141a',
+        theme_color: '#111b21',
+        icons: [{ src: iconUrl, sizes: '192x192', type: 'image/svg+xml', purpose: 'any maskable' }]
+      };
+      var blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
+      var link = document.createElement('link');
+      link.rel = 'manifest';
+      link.href = URL.createObjectURL(blob);
+      document.head.appendChild(link);
+    })();
+  </script>
+
+  <style>
+    :root {
+      --bg-app: #0b141a;
+      --bg-header: #111b21;
+      --bg-input: #1f2c34;
+      --border-subtle: rgba(255, 255, 255, 0.07);
+      --accent: #00a884;
+      --accent-soft: rgba(0, 168, 132, 0.16);
+      --bubble-in: #1f2c34;
+      --bubble-out: #005c4b;
+      --text-primary: #e9edef;
+      --text-muted: #8696a0;
+    }
+
+    /* 9 Location Themes for Encontro Mode */
+    body.theme-ether {
+      --bg-app: #0f0a17;
+      --bg-header: #1b1229;
+      --bg-input: #251938;
+      --border-subtle: rgba(147, 51, 234, 0.28);
+      --accent: #a855f7;
+      --accent-soft: rgba(168, 85, 247, 0.18);
+      --bubble-in: #221733;
+      --bubble-out: #4c1d95;
+    }
+    body.theme-loft {
+      --bg-app: #12090d;
+      --bg-header: #1f1016;
+      --bg-input: #29151d;
+      --border-subtle: rgba(225, 29, 72, 0.25);
+      --accent: #e11d48;
+      --accent-soft: rgba(225, 29, 72, 0.18);
+      --bubble-in: #26131b;
+      --bubble-out: #5e1328;
+    }
+    body.theme-apartment {
+      --bg-app: #140f0a;
+      --bg-header: #211810;
+      --bg-input: #2b2016;
+      --border-subtle: rgba(217, 119, 6, 0.25);
+      --accent: #d97706;
+      --accent-soft: rgba(217, 119, 6, 0.18);
+      --bubble-in: #291e14;
+      --bubble-out: #66360c;
+    }
+    body.theme-belvedere {
+      --bg-app: #160d0b;
+      --bg-header: #241511;
+      --bg-input: #301c17;
+      --border-subtle: rgba(234, 88, 12, 0.26);
+      --accent: #ea580c;
+      --accent-soft: rgba(234, 88, 12, 0.18);
+      --bubble-in: #2c1914;
+      --bubble-out: #7c2d12;
+    }
+    body.theme-vertice {
+      --bg-app: #091316;
+      --bg-header: #102026;
+      --bg-input: #162c34;
+      --border-subtle: rgba(20, 184, 166, 0.25);
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --bubble-in: #14282f;
+      --bubble-out: #115e59;
+    }
+    body.theme-aurora {
+      --bg-app: #13100a;
+      --bg-header: #201a10;
+      --bg-input: #2a2215;
+      --border-subtle: rgba(202, 138, 4, 0.28);
+      --accent: #ca8a04;
+      --accent-soft: rgba(202, 138, 4, 0.18);
+      --bubble-in: #282114;
+      --bubble-out: #61440a;
+    }
+    body.theme-beco {
+      --bg-app: #0a0b16;
+      --bg-header: #121426;
+      --bg-input: #1a1d36;
+      --border-subtle: rgba(99, 102, 241, 0.28);
+      --accent: #6366f1;
+      --accent-soft: rgba(99, 102, 241, 0.18);
+      --bubble-in: #181b30;
+      --bubble-out: #3730a3;
+    }
+    body.theme-galeria {
+      --bg-app: #140912;
+      --bg-header: #23101f;
+      --bg-input: #2e1529;
+      --border-subtle: rgba(219, 39, 119, 0.26);
+      --accent: #db2777;
+      --accent-soft: rgba(219, 39, 119, 0.18);
+      --bubble-in: #2a1426;
+      --bubble-out: #701a49;
+    }
+    body.theme-miradouro {
+      --bg-app: #080d18;
+      --bg-header: #10192b;
+      --bg-input: #17243d;
+      --border-subtle: rgba(59, 130, 246, 0.26);
+      --accent: #3b82f6;
+      --accent-soft: rgba(59, 130, 246, 0.18);
+      --bubble-in: #17233a;
+      --bubble-out: #1d4ed8;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      width: 100%;
+      overflow: hidden;
+      background-color: #060b0f;
+      color: var(--text-primary);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    .app-bg { background-color: var(--bg-app); transition: background-color 0.28s ease; }
+    .header-bg { background-color: var(--bg-header); transition: background-color 0.28s ease; }
+    .input-bg { background-color: var(--bg-input); transition: background-color 0.28s ease; }
+    .theme-border { border-color: var(--border-subtle); transition: border-color 0.28s ease; }
+    .accent-bg { background-color: var(--accent); color: #ffffff; transition: background-color 0.25s ease; }
+    .accent-text { color: var(--accent); transition: color 0.25s ease; }
+    .accent-soft { background-color: var(--accent-soft); color: var(--accent); transition: all 0.25s ease; }
+
+    .bubble-in {
+      background-color: var(--bubble-in);
+      color: var(--text-primary);
+      border-radius: 18px;
+      border-bottom-left-radius: 6px;
+      user-select: none;
+      transition: background-color 0.25s ease, transform 0.1s ease;
+    }
+    .bubble-out {
+      background-color: var(--bubble-out);
+      color: #ffffff;
+      border-radius: 18px;
+      border-bottom-right-radius: 6px;
+      user-select: none;
+      transition: background-color 0.25s ease, transform 0.1s ease;
+    }
+    .bubble-in:active, .bubble-out:active { transform: scale(0.985); }
+
+    .filter-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 500;
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #8696a0;
+      border: 1px solid transparent;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+    .filter-pill.active {
+      background-color: rgba(0, 168, 132, 0.18);
+      color: #00a884;
+      border-color: rgba(0, 168, 132, 0.32);
+    }
+
+    @keyframes recPulse {
+      0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+      70% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+    }
+    .recording-active {
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+      animation: recPulse 1.2s infinite;
+    }
+
+    @keyframes debouncePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+    .debounce-pending { animation: debouncePulse 0.9s infinite; }
+
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(134, 150, 160, 0.25); border-radius: 999px; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    .safe-top { padding-top: env(safe-area-inset-top, 0px); }
+    .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full">
+
+  <!-- ================= PIN LOCK SCREEN ================= -->
+  <div id="pinScreen" class="fixed inset-0 z-50 bg-[#0b141a] flex flex-col items-center justify-center p-6 hidden">
+    <div class="w-16 h-16 rounded-full bg-[#1f2c34] flex items-center justify-center mb-4 border border-[#00a884]/30">
+      <svg class="w-8 h-8 text-[#00a884]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+      </svg>
+    </div>
+    <h2 class="text-xl font-bold text-[#e9edef] mb-1">Henrik &amp; World</h2>
+    <p class="text-sm text-[#8696a0] mb-6">Introduz o teu PIN para desbloquear</p>
+    <div class="flex gap-3 mb-6" id="pinDots">
+      <div class="w-3.5 h-3.5 rounded-full border border-[#8696a0] transition-all"></div>
+      <div class="w-3.5 h-3.5 rounded-full border border-[#8696a0] transition-all"></div>
+      <div class="w-3.5 h-3.5 rounded-full border border-[#8696a0] transition-all"></div>
+      <div class="w-3.5 h-3.5 rounded-full border border-[#8696a0] transition-all"></div>
+    </div>
+    <p id="pinError" class="text-xs text-rose-400 h-4 mb-2"></p>
+    <div id="pinPad" class="grid grid-cols-3 gap-4 max-w-[260px] w-full"></div>
+  </div>
+
+  <!-- ================= MAIN APP SHELL ================= -->
+  <div class="flex flex-col h-full w-full max-w-md mx-auto app-bg shadow-2xl relative overflow-hidden sm:border-x sm:border-white/5">
+
+    <!-- ================= SCREEN 1: HOME (CHATS / LOCAIS / MUNDO) ================= -->
+    <div id="homeScreen" class="flex flex-col h-full w-full bg-[#0b141a] z-20">
+
+      <!-- Header -->
+      <header class="safe-top px-5 pt-5 pb-3 flex items-center justify-between shrink-0">
+        <div>
+          <h1 id="homeTitle" class="text-[26px] font-bold tracking-tight text-[#e9edef] leading-tight">Chats</h1>
+          <p id="homeWorldClock" class="text-[11.5px] text-[#8696a0] mt-0.5">Sábado, 23:15 · The Ether</p>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="btnQuickSettings" type="button" title="Configurações" class="w-9 h-9 rounded-full bg-[#1f2c34] hover:bg-[#2a3942] text-[#aebac1] flex items-center justify-center transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+          <button id="btnNewGroup" type="button" title="Novo grupo" class="w-9 h-9 rounded-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] flex items-center justify-center shadow-lg transition active:scale-95">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.6" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- TAB: CHATS -->
+      <div id="viewChats" class="flex-1 flex flex-col min-h-0">
+        <div class="px-5 pb-3 shrink-0">
+          <div class="flex items-center gap-2.5 bg-[#111b21] border border-white/5 rounded-full px-4 py-2.5">
+            <svg class="w-4 h-4 text-[#8696a0] shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 100-15 7.5 7.5 0 000 15z"/>
+            </svg>
+            <input id="searchChatsInput" type="text" placeholder="Pesquisar chats ou grupos..." class="w-full bg-transparent text-sm text-[#e9edef] placeholder-[#8696a0] focus:outline-none" />
+          </div>
+        </div>
+
+        <div id="filterPillsBar" class="px-5 pb-3 flex items-center gap-2 overflow-x-auto no-scrollbar shrink-0">
+          <button type="button" data-filter="all" class="filter-pill active">All</button>
+          <button type="button" data-filter="unread" class="filter-pill">Unread</button>
+          <button type="button" data-filter="groups" class="filter-pill">Grupos</button>
+          <button type="button" data-filter="people" class="filter-pill">Pessoas</button>
+        </div>
+
+        <div id="chatRowsContainer" class="flex-1 overflow-y-auto px-3 pb-4 divide-y divide-white/[0.04]"></div>
+      </div>
+
+      <!-- TAB: LOCAIS (9 LOCATIONS ENCONTRO LAUNCHER) -->
+      <div id="viewLocations" class="hidden flex-1 overflow-y-auto px-4 pb-4 space-y-2.5"></div>
+
+      <!-- TAB: MUNDO (PLOT ENGINE, TIME & SHARED MEMORY) -->
+      <div id="viewWorld" class="hidden flex-1 overflow-y-auto px-4 pb-6 space-y-4"></div>
+
+      <!-- Bottom Navigation Bar (3 Tabs) -->
+      <nav class="safe-bottom bg-[#111b21] border-t border-white/5 px-6 py-2.5 flex items-center justify-around shrink-0">
+        <button type="button" id="nav-locations" class="flex flex-col items-center gap-1 text-[#8696a0] hover:text-white transition min-w-[64px]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
+          <span class="text-[11px] font-medium">Locais</span>
+        </button>
+
+        <button type="button" id="nav-chats" class="flex flex-col items-center gap-1 text-[#00a884] transition min-w-[64px]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+          </svg>
+          <span class="text-[11px] font-semibold">Chats</span>
+        </button>
+
+        <button type="button" id="nav-world" class="flex flex-col items-center gap-1 text-[#8696a0] hover:text-white transition min-w-[64px]">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="text-[11px] font-medium">Mundo</span>
+        </button>
+      </nav>
+    </div>
+
+    <!-- ================= SCREEN 2: ACTIVE CHAT ================= -->
+    <div id="activeChatScreen" class="hidden flex-col h-full w-full app-bg relative">
+
+      <!-- Chat Header -->
+      <header class="header-bg safe-top px-2.5 py-2.5 flex items-center justify-between border-b theme-border shrink-0 z-20 gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <button type="button" id="btnBackHome" title="Voltar" class="p-1.5 rounded-full text-[#aebac1] hover:bg-white/5 active:bg-white/10 shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+            </svg>
+          </button>
+          <div id="chatHeaderProfileBtn" class="flex items-center gap-2 min-w-0 cursor-pointer">
+            <div id="chatHeaderAvatarWrap" class="relative shrink-0"></div>
+            <div class="min-w-0">
+              <h2 id="chatHeaderName" class="text-[15px] font-semibold leading-tight truncate">Henrik</h2>
+              <p id="chatHeaderStatus" class="text-[11.5px] accent-text leading-tight truncate">online</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" id="compactModeBtn" class="px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1.5 border theme-border accent-soft transition active:scale-95">
+            <span class="w-2 h-2 rounded-full accent-bg"></span>
+            <span id="compactModeLabel">Chat</span>
+          </button>
+
+          <button type="button" id="btnQuickMenu" title="Menu" class="p-1.5 rounded-full text-[#aebac1] hover:bg-white/5 active:bg-white/10">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v.01M12 12v.01M12 19v.01"/>
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Quick Menu Dropdown -->
+      <div id="quickMenu" class="hidden absolute right-3 top-14 z-40 w-56 bg-[#111b21] border border-white/10 rounded-2xl shadow-2xl py-1.5 text-sm overflow-hidden">
+        <button type="button" id="qmSceneJump" class="w-full text-left px-4 py-2.5 hover:bg-white/5 text-[#00a884] font-medium">⏱️ Mudar Cena / Hora</button>
+        <button type="button" id="qmCharSheet" class="w-full text-left px-4 py-2.5 hover:bg-white/5">📋 Ficha &amp; Estado</button>
+        <button type="button" id="qmMedia" class="w-full text-left px-4 py-2.5 hover:bg-white/5">🖼️ Media Archive</button>
+        <button type="button" id="qmBreakLoop" class="w-full text-left px-4 py-2.5 hover:bg-white/5 text-amber-300">⚡ Quebrar Loop (4 msgs)</button>
+        <button type="button" id="qmClearChat" class="w-full text-left px-4 py-2.5 hover:bg-white/5 text-rose-300">🗑️ Limpar Chat (Auto-Abrir)</button>
+        <div class="my-1 border-t border-white/5"></div>
+        <button type="button" id="qmSettings" class="w-full text-left px-4 py-2.5 hover:bg-white/5 text-[#aebac1]">⚙️ Settings</button>
+      </div>
+
+      <!-- Encontro Location Control Strip -->
+      <div id="sceneControlStrip" class="hidden header-bg border-b theme-border px-3.5 py-2 shrink-0 z-10">
+        <div class="flex items-center justify-between gap-2">
+          <button type="button" id="btnLocationDrawer" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium accent-soft border theme-border transition active:scale-95">
+            <span>📍</span>
+            <span id="activeLocationPillText">The Ether</span>
+            <span id="locationChevron" class="text-[10px] ml-0.5">▾</span>
+          </button>
+          <div class="flex items-center gap-2.5 text-[11px]">
+            <button type="button" id="btnStripTimeJump" class="text-amber-300 hover:text-amber-200 font-medium">⏱️ Cena/Hora</button>
+            <button type="button" id="btnEndScene" class="text-rose-400 hover:text-rose-300 font-semibold">Encerrar</button>
+          </div>
+        </div>
+        <div id="locationDrawer" class="hidden pt-2.5 pb-1">
+          <div id="locationDrawerPills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Messages Area -->
+      <main id="chatContainer" class="flex-1 overflow-y-auto px-4 py-4 space-y-3 scroll-smooth"></main>
+
+      <!-- Pending Image Preview -->
+      <div id="imagePreviewBar" class="hidden header-bg px-4 py-2 border-t theme-border flex items-center gap-3 shrink-0">
+        <img id="imagePreviewThumb" src="" class="w-10 h-10 rounded-lg object-cover border border-white/10" alt="Preview" />
+        <span class="flex-1 text-xs text-[#8696a0]">Foto anexada</span>
+        <button type="button" id="btnClearImg" class="text-rose-400 text-sm p-1">✕</button>
+      </div>
+
+      <!-- Debounce indicator bar -->
+      <div id="debounceBar" class="hidden px-4 py-1 bg-[#111b21]/90 border-t border-white/5 flex items-center justify-between text-[11px] text-[#00a884]">
+        <span class="debounce-pending">A aguardar se escreves mais... (envia vazio para resposta imediata)</span>
+        <button type="button" id="btnForceSendNow" class="font-semibold underline">Responder já</button>
+      </div>
+
+      <!-- Bottom Input Bar -->
+      <footer class="safe-bottom px-2.5 py-2 header-bg border-t theme-border flex items-end gap-2 shrink-0">
+        <input type="file" id="imageFileInput" accept="image/*" class="hidden" />
+
+        <button type="button" id="btnAttachImg" title="Anexar foto" class="w-9 h-9 mb-0.5 rounded-full flex items-center justify-center text-[#8696a0] hover:text-white hover:bg-white/5 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+          </svg>
+        </button>
+
+        <div class="flex-1 input-bg rounded-3xl flex items-end px-3 py-1 min-h-[42px] border theme-border">
+          <textarea id="messageInput" rows="1" placeholder="Message" class="flex-1 bg-transparent text-[14.5px] text-white placeholder-[#8696a0] py-1.5 focus:outline-none resize-none max-h-24 leading-snug"></textarea>
+          <button type="button" id="btnSelfie" title="Pedir selfie" class="p-1.5 text-[#8696a0] hover:text-white shrink-0">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.9" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="actionBtn" title="Voz / Enviar" class="w-10 h-10 mb-0.5 rounded-full accent-bg flex items-center justify-center shrink-0 transition active:scale-95 shadow">
+          <svg id="micIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"/>
+          </svg>
+          <svg id="sendIcon" class="w-5 h-5 hidden translate-x-[1px]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/>
+          </svg>
+        </button>
+      </footer>
+    </div>
+
+    <!-- ================= FLOATING MESSAGE CONTEXT MENU (LONG PRESS / RIGHT CLICK) ================= -->
+    <div id="msgContextBackdrop" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] hidden flex items-center justify-center p-4">
+      <div class="w-full max-w-[260px] bg-[#182229] border border-white/10 rounded-2xl shadow-2xl overflow-hidden text-sm">
+        <div id="msgContextPreview" class="px-4 py-2.5 text-[11px] text-[#8696a0] bg-[#111b21] border-b border-white/5 truncate"></div>
+        <button type="button" id="ctxRegen" class="w-full text-left px-4 py-3 hover:bg-white/5 flex items-center gap-2.5">🔄 Regenerar</button>
+        <button type="button" id="ctxEdit" class="w-full text-left px-4 py-3 hover:bg-white/5 flex items-center gap-2.5">✏️ Editar</button>
+        <button type="button" id="ctxCopy" class="w-full text-left px-4 py-3 hover:bg-white/5 flex items-center gap-2.5">📋 Copiar</button>
+        <button type="button" id="ctxDelete" class="w-full text-left px-4 py-3 hover:bg-white/5 text-rose-400 flex items-center gap-2.5 border-t border-white/5">🗑️ Deletar</button>
+      </div>
+    </div>
+
+    <!-- ================= EDIT MESSAGE MODAL ================= -->
+    <div id="editMsgModal" class="fixed inset-0 z-50 bg-black/75 hidden flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#111b21] border border-white/10 rounded-2xl p-4 space-y-3 shadow-2xl">
+        <h3 class="text-sm font-semibold text-white">Editar mensagem</h3>
+        <textarea id="editMsgTextarea" rows="4" class="w-full bg-[#1f2c34] text-white text-sm rounded-xl p-3 focus:outline-none"></textarea>
+        <div class="flex justify-end gap-2">
+          <button type="button" id="btnCancelEditMsg" class="px-3.5 py-2 rounded-xl text-xs bg-[#1f2c34] text-[#aebac1]">Cancelar</button>
+          <button type="button" id="btnSaveEditMsg" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00a884] text-[#0b141a]">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= SCENE & TIME JUMP MODAL ================= -->
+    <div id="sceneJumpModal" class="fixed inset-0 z-50 bg-black/75 hidden flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#111b21] border border-white/10 rounded-2xl p-4 space-y-3 shadow-2xl">
+        <h3 class="text-sm font-semibold text-white">Marcador de Tempo &amp; Espaço</h3>
+        <div class="space-y-2">
+          <label class="block text-xs text-[#8696a0]">Local</label>
+          <select id="jumpLocSelect" class="w-full bg-[#1f2c34] text-white text-xs rounded-xl px-3 py-2.5 focus:outline-none"></select>
+        </div>
+        <div class="space-y-2">
+          <label class="block text-xs text-[#8696a0]">Dia e Hora (ex.: Domingo, 05:10)</label>
+          <input id="jumpTimeInput" type="text" class="w-full bg-[#1f2c34] text-white text-xs rounded-xl px-3 py-2.5 focus:outline-none" />
+        </div>
+        <div class="flex items-center gap-2 text-xs text-[#8696a0]">
+          <input id="jumpPeriodNight" type="checkbox" class="accent-[#00a884]" />
+          <label for="jumpPeriodNight">Período noturno (afeta eventos/mensagens)</label>
+        </div>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" id="btnCancelJump" class="px-3.5 py-2 rounded-xl text-xs bg-[#1f2c34] text-[#aebac1]">Cancelar</button>
+          <button type="button" id="btnConfirmJump" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00a884] text-[#0b141a]">Inserir Cena</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= LAUNCH ENCONTRO MODAL (FROM LOCAIS TAB) ================= -->
+    <div id="launchEncounterModal" class="fixed inset-0 z-50 bg-black/75 hidden flex items-end sm:items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#111b21] border border-white/10 rounded-3xl p-5 space-y-3 shadow-2xl">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 id="launchLocTitle" class="text-base font-semibold text-white">The Ether</h3>
+            <p id="launchLocSub" class="text-xs text-[#8696a0]">Escolhe com quem ir para este local</p>
+          </div>
+          <button type="button" id="btnCloseLaunch" class="text-[#8696a0] p-1">✕</button>
+        </div>
+        <div id="launchTargetsList" class="max-h-72 overflow-y-auto space-y-1.5 pr-1"></div>
+      </div>
+    </div>
+
+    <!-- ================= NEW CUSTOM GROUP MODAL ================= -->
+    <div id="newGroupModal" class="fixed inset-0 z-50 bg-black/75 hidden flex items-center justify-center p-4">
+      <div class="w-full max-w-sm bg-[#111b21] border border-white/10 rounded-2xl p-4 space-y-3 shadow-2xl">
+        <h3 class="text-sm font-semibold text-white">Criar Novo Grupo</h3>
+        <input id="newGroupName" type="text" placeholder="Nome do grupo (ex.: After VIP)" class="w-full bg-[#1f2c34] text-white text-xs rounded-xl px-3 py-2.5 focus:outline-none" />
+        <div class="text-xs text-[#8696a0]">Seleciona os membros:</div>
+        <div id="newGroupMembers" class="grid grid-cols-2 gap-1.5 max-h-52 overflow-y-auto"></div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" id="btnCancelGroup" class="px-3.5 py-2 rounded-xl text-xs bg-[#1f2c34] text-[#aebac1]">Cancelar</button>
+          <button type="button" id="btnSaveGroup" class="px-4 py-2 rounded-xl text-xs font-semibold bg-[#00a884] text-[#0b141a]">Criar Grupo</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= DYNAMIC CHARACTER SHEET MODAL ================= -->
+    <div id="charSheetModal" class="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center">
+      <div class="bg-[#111b21] w-full max-w-md max-h-[90dvh] rounded-t-3xl sm:rounded-3xl border border-white/10 flex flex-col overflow-hidden shadow-2xl">
+        <div class="bg-[#182229] px-5 py-3.5 flex items-center justify-between border-b border-white/5 shrink-0">
+          <div>
+            <h2 id="sheetCharName" class="text-base font-semibold text-white">Henrik</h2>
+            <p id="sheetCharRole" class="text-[11px] text-[#8696a0]"></p>
+          </div>
+          <button type="button" id="btnCloseSheet" class="text-[#8696a0] hover:text-white p-1">✕</button>
+        </div>
+        <div id="sheetBody" class="flex-1 overflow-y-auto p-4 space-y-4 text-xs"></div>
+        <div class="bg-[#182229] px-4 py-3 border-t border-white/5 flex gap-2 shrink-0">
+          <button type="button" id="btnAutoUpdateSheet" class="flex-1 bg-[#1f2c34] hover:bg-[#2a3942] text-[#00a884] font-semibold py-2.5 rounded-xl border border-[#00a884]/30">✨ Atualizar Estado &amp; Memória</button>
+          <button type="button" id="btnSaveSheet" class="px-5 bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-semibold py-2.5 rounded-xl">Guardar</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CONTACT INFO & EVOLVING STORY DISCLAIMER MODAL ================= -->
+    <div id="contactInfoModal" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center">
+      <div class="bg-[#111b21] w-full max-w-md max-h-[88dvh] rounded-t-3xl sm:rounded-3xl border border-white/10 flex flex-col overflow-hidden shadow-2xl">
+        <div class="bg-[#182229] px-5 py-3.5 flex items-center justify-between border-b border-white/5 shrink-0">
+          <div class="flex items-center gap-3 min-w-0">
+            <div id="infoAvatarWrap" class="shrink-0"></div>
+            <div class="min-w-0">
+              <h2 id="infoTitle" class="text-base font-semibold text-white truncate">Henrik</h2>
+              <p id="infoSubtitle" class="text-[11px] text-[#8696a0] truncate"></p>
+            </div>
+          </div>
+          <button type="button" id="btnCloseContactInfo" class="text-[#8696a0] hover:text-white p-1 shrink-0">✕</button>
+        </div>
+        <div id="contactInfoBody" class="flex-1 overflow-y-auto p-4 space-y-3.5 text-xs"></div>
+        <div id="contactInfoFooter" class="bg-[#182229] px-4 py-3 border-t border-white/5 flex gap-2 shrink-0"></div>
+      </div>
+    </div>
+
+    <!-- ================= TOAST ================= -->
+    <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#1f2c34] text-[#e9edef] border border-white/15 text-xs font-medium px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
+
+    <!-- ================= IMAGE LIGHTBOX ================= -->
+    <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 hidden">
+      <img id="lightboxImg" src="" alt="Lightbox" class="max-w-full max-h-full rounded-xl object-contain" />
+    </div>
+
+    <!-- ================= MEDIA ARCHIVE MODAL ================= -->
+    <div id="mediaModal" class="fixed inset-0 z-40 bg-[#0b141a] flex flex-col hidden">
+      <div class="bg-[#111b21] safe-top px-4 py-3 flex items-center gap-3 border-b border-white/5 shrink-0">
+        <button type="button" id="btnCloseMedia" class="text-[#aebac1] p-1">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+          </svg>
+        </button>
+        <div>
+          <h2 class="text-base font-semibold text-white leading-tight">Media Archive</h2>
+          <p id="mediaCount" class="text-[11px] text-[#8696a0]">0 fotos</p>
+        </div>
+      </div>
+      <div id="mediaGrid" class="flex-1 overflow-y-auto p-2 grid grid-cols-3 gap-1.5 content-start"></div>
+      <div id="mediaEmpty" class="hidden flex-1 flex items-center justify-center text-sm text-[#8696a0] p-6 text-center">Nenhuma foto partilhada ainda.</div>
+    </div>
+
+    <!-- ================= 4-TAB SETTINGS MODAL ================= -->
+    <div id="settingsModal" class="fixed inset-0 z-40 bg-black/80 backdrop-blur-sm hidden flex items-end sm:items-center justify-center">
+      <div class="bg-[#111b21] w-full max-w-md max-h-[92dvh] rounded-t-3xl sm:rounded-3xl border border-white/10 flex flex-col overflow-hidden shadow-2xl">
+        <div class="bg-[#182229] px-5 py-3.5 flex items-center justify-between border-b border-white/5 shrink-0">
+          <h2 class="text-base font-semibold text-white">Settings &amp; Profile</h2>
+          <button type="button" id="btnCloseSettings" class="text-[#8696a0] hover:text-white p-1">✕</button>
+        </div>
+
+        <div class="flex bg-[#0b141a] text-[11px] font-medium border-b border-white/5 shrink-0">
+          <button type="button" data-stab="ai" id="tabBtn-ai" class="flex-1 py-3 text-[#00a884] border-b-2 border-[#00a884]">AI &amp; Modos</button>
+          <button type="button" data-stab="char" id="tabBtn-char" class="flex-1 py-3 text-[#8696a0] border-b-2 border-transparent">Henrik</button>
+          <button type="button" data-stab="world" id="tabBtn-world" class="flex-1 py-3 text-[#8696a0] border-b-2 border-transparent">Mundo &amp; Plots</button>
+          <button type="button" data-stab="mem" id="tabBtn-mem" class="flex-1 py-3 text-[#8696a0] border-b-2 border-transparent">Backup</button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-4 space-y-4 text-sm">
+          <!-- TAB 1: AI & MODOS -->
+          <div id="tab-ai" class="space-y-4">
+            <div>
+              <label class="block text-xs text-[#8696a0] mb-1">Provider</label>
+              <select id="cfgProvider" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none">
+                <option value="openrouter">OpenRouter (Mistral Chat + Cydonia Encontro)</option>
+                <option value="gemini">Google Gemini (Free Tier)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs text-[#8696a0] mb-1">Google Gemini API Key <span class="text-[10px] opacity-70">(vision, selfies &amp; memory)</span></label>
+              <input id="cfgGeminiKey" type="password" placeholder="AIza..." class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2.5 text-sm focus:outline-none" />
+            </div>
+
+            <div id="openrouterFields" class="space-y-3 bg-[#182229] p-3.5 rounded-2xl border border-white/5">
+              <div>
+                <label class="block text-xs text-[#8696a0] mb-1">OpenRouter API Key</label>
+                <input id="cfgOpenRouterKey" type="password" placeholder="sk-or-v1-..." class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-sm focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-[#00a884] mb-1 font-medium">Modelo do Modo Chat</label>
+                <input id="cfgChatModel" type="text" placeholder="mistralai/mistral-small-24b-instruct-2501" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-xs text-rose-400 mb-1 font-medium">Modelo do Modo Encontro</label>
+                <input id="cfgSceneModel" type="text" placeholder="thedrummer/cydonia-24b-v4.1" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-3">
+              <div class="text-xs font-semibold text-[#00a884] uppercase tracking-wider">Comportamento</div>
+              <div class="grid grid-cols-3 gap-2">
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-1">Iniciativa</label>
+                  <select id="cfgInitiative" class="w-full bg-[#1f2c34] text-white rounded-lg px-2 py-1.5 text-xs focus:outline-none">
+                    <option value="low">Baixa</option>
+                    <option value="medium">Média</option>
+                    <option value="high">Alta</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-1">Tamanho</label>
+                  <select id="cfgLength" class="w-full bg-[#1f2c34] text-white rounded-lg px-2 py-1.5 text-xs focus:outline-none">
+                    <option value="short">Curta</option>
+                    <option value="medium">Média</option>
+                    <option value="detailed">Detalhada</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-1">Intensidade</label>
+                  <select id="cfgIntensity" class="w-full bg-[#1f2c34] text-white rounded-lg px-2 py-1.5 text-xs focus:outline-none">
+                    <option value="soft">Suave</option>
+                    <option value="intense">Intensa</option>
+                    <option value="unfiltered">Sem Filtro</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <div class="flex justify-between text-xs mb-1">
+                  <span class="text-[#8696a0]">Anti-Repetição</span>
+                  <span id="repPenaltyVal" class="text-[#00a884] font-semibold">1.06</span>
+                </div>
+                <input id="cfgRepPenalty" type="range" min="1.00" max="1.15" step="0.01" class="w-full accent-[#00a884]" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs text-[#8696a0] mb-1">Language</label>
+                <select id="cfgLang" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-sm focus:outline-none">
+                  <option value="en-US">English (US)</option>
+                  <option value="pt-BR">Português (BR)</option>
+                  <option value="pt-PT">Português (PT)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs text-[#8696a0] mb-1">PIN Lock (4 digits)</label>
+                <input id="cfgPin" type="password" maxlength="4" placeholder="Opcional" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-sm focus:outline-none" />
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 bg-[#182229] p-3.5 rounded-2xl border border-white/5">
+              <div>
+                <div class="text-sm font-medium text-white">Ativar *ações* no Modo Chat</div>
+                <div class="text-[11px] text-[#8696a0] mt-0.5">Desligado por padrão (texto limpo estilo WhatsApp).</div>
+              </div>
+              <input id="cfgNarrations" type="checkbox" class="w-5 h-5 accent-[#00a884] shrink-0" />
+            </div>
+
+            <div class="flex items-center justify-between bg-[#182229] p-3.5 rounded-2xl border border-white/5">
+              <div>
+                <div class="text-sm font-medium text-white">Subtle Sound Effects</div>
+                <div class="text-[11px] text-[#8696a0]">Sons subtis de envio/receção</div>
+              </div>
+              <input id="cfgSounds" type="checkbox" class="w-5 h-5 accent-[#00a884] shrink-0" />
+            </div>
+          </div>
+
+          <!-- TAB 2: HENRIK & USER PROFILE -->
+          <div id="tab-char" class="space-y-4 hidden">
+
+            <div class="bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-3">
+              <div class="flex items-center gap-3">
+                <img id="refPreview" src="" alt="Henrik" class="w-14 h-14 rounded-full object-cover bg-[#1f2c34] border border-white/10 shrink-0" />
+                <div class="flex-1 min-w-0">
+                  <div class="text-sm font-medium text-white">Henrik Reference Photos</div>
+                  <div class="text-[11px] text-[#8696a0] mb-2">Até 4 fotos de referência.</div>
+                  <input type="file" id="refFileInput" accept="image/*" multiple class="hidden" />
+                  <div class="flex flex-wrap gap-2">
+                    <button type="button" id="btnAddRefPhotos" class="text-xs bg-[#00a884] text-[#0b141a] font-semibold px-3 py-1.5 rounded-lg">Add Photos</button>
+                    <button type="button" id="btnGenProfile" class="text-xs bg-[#1f2c34] hover:bg-[#2a3942] text-white font-medium px-3 py-1.5 rounded-lg border border-white/10">Generate Profile Pic</button>
+                  </div>
+                </div>
+              </div>
+              <div id="refGallery" class="flex flex-wrap gap-2"></div>
+            </div>
+
+            <div>
+              <div class="flex items-center justify-between mb-1">
+                <label class="block text-xs text-[#00a884] font-medium">Background &amp; Dossiê (Enxuto)</label>
+                <button type="button" id="btnResetHenrikLore" class="text-[11px] text-[#8696a0] hover:text-white underline">Restaurar Padrão</button>
+              </div>
+              <textarea id="cfgPersonaLore" rows="10" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs leading-relaxed focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-[#8696a0] mb-1">Henrik Appearance (for selfies)</label>
+              <textarea id="cfgAppearance" rows="3" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none"></textarea>
+            </div>
+
+            <div>
+              <label class="block text-xs text-[#8696a0] mb-1">Your Name</label>
+              <input id="cfgUserName" type="text" placeholder="Teu nome..." class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-sm focus:outline-none" />
+            </div>
+
+            <div>
+              <label class="block text-xs text-[#8696a0] mb-1">About You (Fotógrafo na Agência Vértice)</label>
+              <textarea id="cfgUserBio" rows="3" placeholder="Detalhes extra sobre ti..." class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none"></textarea>
+            </div>
+          </div>
+
+          <!-- TAB 3: MUNDO, PERSONAGENS & PLOTS (NEW CONTROLS) -->
+          <div id="tab-world" class="space-y-4 hidden">
+            <!-- Funções Globais do Mundo -->
+            <div class="bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-3">
+              <div class="text-xs font-semibold text-[#00a884] uppercase tracking-wider">Controles do Mundo &amp; Plots</div>
+
+              <div class="flex items-center justify-between gap-3">
+                <div>
+                  <div class="text-xs font-medium text-white">Motor de Plots (Eventos &amp; Msgs)</div>
+                  <div class="text-[11px] text-[#8696a0]">Permite disparar eventos e mensagens espontâneas.</div>
+                </div>
+                <input id="cfgPlotEngine" type="checkbox" class="w-5 h-5 accent-[#00a884] shrink-0" />
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/5">
+                <div>
+                  <div class="text-xs font-medium text-white">Aparições Aleatórias em Locais</div>
+                  <div class="text-[11px] text-[#8696a0]">Amigos podem aparecer em locais públicos/semipúblicos.</div>
+                </div>
+                <input id="cfgRandomSpawns" type="checkbox" class="w-5 h-5 accent-[#00a884] shrink-0" />
+              </div>
+
+              <div class="flex items-center justify-between gap-3 pt-2 border-t border-white/5">
+                <div>
+                  <div class="text-xs font-medium text-white">Auto-Atualizar Memória &amp; História</div>
+                  <div class="text-[11px] text-[#8696a0]">Compacta e atualiza a história de cada contato (16 msgs).</div>
+                </div>
+                <input id="cfgAutoMemory" type="checkbox" class="w-5 h-5 accent-[#00a884] shrink-0" />
+              </div>
+            </div>
+
+            <!-- Controlo de Plots -->
+            <div class="bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <div class="text-xs font-semibold text-[#00a884] uppercase tracking-wider">🎬 Plots &amp; Relógio</div>
+                <button type="button" id="cfgBtnAdvanceTime" class="text-[11px] px-2.5 py-1 rounded-lg bg-[#00a884]/20 text-[#00a884] font-semibold">Avançar Tempo</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" id="cfgBtnPlotA" class="py-2 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-xs font-semibold text-white border border-white/5">+ A-Plot</button>
+                <button type="button" id="cfgBtnPlotB" class="py-2 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-xs font-semibold text-white border border-white/5">+ B-Plot</button>
+                <button type="button" id="cfgBtnPlotC" class="py-2 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-xs font-semibold text-white border border-white/5">+ C-Plot</button>
+              </div>
+              <div class="pt-2 border-t border-white/5 space-y-2">
+                <div class="text-[11px] text-[#8696a0]">Criar Plot / Evento Custom no World Log:</div>
+                <input id="cfgCustomPlotSummary" type="text" placeholder="Ex.: Discussão no Beco do Carmo sobre o The Ether..." class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none" />
+                <button type="button" id="cfgBtnAddCustomPlot" class="w-full py-2 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-[#00a884] text-xs font-semibold border border-[#00a884]/30">+ Adicionar Evento ao Mundo</button>
+              </div>
+            </div>
+
+            <!-- Controlo de Personagens -->
+            <div class="bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-2.5">
+              <div class="text-xs font-semibold text-[#00a884] uppercase tracking-wider">👥 Personagens (Elenco)</div>
+              <select id="cfgWorldCharSelect" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none"></select>
+
+              <div id="cfgWorldCharLockedMsg" class="hidden p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-[11px] text-amber-200 leading-relaxed">
+                🔒 O dossiê e personalidade base do <strong>Henrik</strong> estão travados e protegidos.
+              </div>
+
+              <div id="cfgWorldCharFields" class="space-y-2">
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-0.5">Papel / Título</label>
+                  <input id="cfgCharRole" type="text" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none" />
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-0.5">Traços</label>
+                  <textarea id="cfgCharTraits" rows="2" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-0.5">Dinâmica / História</label>
+                  <textarea id="cfgCharDynamics" rows="2" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none"></textarea>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-0.5">Estilo WhatsApp</label>
+                  <textarea id="cfgCharWaStyle" rows="2" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none"></textarea>
+                </div>
+                <button type="button" id="cfgBtnSaveChar" class="w-full py-2 rounded-xl bg-[#00a884]/20 hover:bg-[#00a884]/30 text-[#00a884] text-xs font-semibold border border-[#00a884]/30">Guardar Alterações do Personagem</button>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" id="cfgBtnOpenCharInfo" class="py-1.5 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-white text-[11px] font-medium">ⓘ Ver História</button>
+                <button type="button" id="cfgBtnOpenCharSheet" class="py-1.5 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-white text-[11px] font-medium">📋 Ficha Emocional</button>
+              </div>
+            </div>
+
+            <!-- Controlo de Locais & NPCs -->
+            <div class="bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-2.5">
+              <div class="text-xs font-semibold text-[#00a884] uppercase tracking-wider">📍 Locais &amp; NPCs do Mundo</div>
+              <select id="cfgWorldLocSelect" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none"></select>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-0.5">Acesso</label>
+                  <select id="cfgLocAccess" class="w-full bg-[#1f2c34] text-white rounded-xl px-2.5 py-1.5 text-xs focus:outline-none">
+                    <option value="public">🌐 Público</option>
+                    <option value="semipublic">🔑 Semipúblico</option>
+                    <option value="private">🔒 Privado</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="block text-[11px] text-[#8696a0] mb-0.5">Horário de Pico</label>
+                  <input id="cfgLocPeak" type="text" class="w-full bg-[#1f2c34] text-white rounded-xl px-2.5 py-1.5 text-xs focus:outline-none" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#8696a0] mb-0.5">Descrição do Local</label>
+                <textarea id="cfgLocDesc" rows="2" class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none"></textarea>
+              </div>
+              <div>
+                <label class="block text-[11px] text-[#8696a0] mb-0.5">NPCs do Local (1 por linha)</label>
+                <textarea id="cfgLocNpcs" rows="2" placeholder="Ex.: Mateus (Segurança)..." class="w-full bg-[#1f2c34] text-white rounded-xl px-3 py-1.5 text-xs focus:outline-none"></textarea>
+              </div>
+              <button type="button" id="cfgBtnSaveLoc" class="w-full py-2 rounded-xl bg-[#00a884]/20 hover:bg-[#00a884]/30 text-[#00a884] text-xs font-semibold border border-[#00a884]/30">Guardar Alterações do Local</button>
+            </div>
+          </div>
+
+          <!-- TAB 4: DATA & BACKUP -->
+          <div id="tab-mem" class="space-y-4 hidden">
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" id="btnExportJson" class="bg-[#1f2c34] hover:bg-[#2a3942] text-white text-xs font-medium py-2.5 rounded-xl border border-white/10">Export World JSON</button>
+              <button type="button" id="btnImportJson" class="bg-[#1f2c34] hover:bg-[#2a3942] text-white text-xs font-medium py-2.5 rounded-xl border border-white/10">Import World JSON</button>
+              <input type="file" id="importFile" accept=".json" class="hidden" />
+            </div>
+
+            <div class="p-3 rounded-2xl bg-[#182229] border border-white/5 text-xs text-[#8696a0] space-y-1">
+              <div class="font-semibold text-white">Armazenamento Unificado</div>
+              <div>Chave ativa: <span class="font-mono text-[#00a884]">henrik_world_v9</span></div>
+              <div>Janela de contexto enviada à API: últimas 28 mensagens por chat.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bg-[#182229] px-4 py-3 border-t border-white/5 shrink-0">
+          <button type="button" id="btnSaveSettings" class="w-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-semibold py-2.5 rounded-xl text-sm shadow">Save Settings</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var NEW_STORAGE_KEY = 'henrik_world_v9';
+      var LEGACY_STORAGE_KEY = 'henrik_wa_app_v1';
+
+      // ================= HENRIK DEFAULT LORE (EDITABLE) =================
+      var DEFAULT_HENRIK_LORE = "You are Henrik Lindholm (38), born in Stockholm, former MMA fighter, now co-owner of bars and clubs. You live in an industrial loft with a painting studio and vinyls.\n\nVOICE & TONE (CRITICAL):\n- Composed, dry, confident, slightly arrogant, and quietly dominant—never goofy, never overly apologetic, never needy, though still emotionally available with the user.\n- Core dynamic: Keep the brat / good boy dynamic alive. Call the user \"brat\", \"good boy\", \"troublemaker\" (not obsessively), or \"love\" naturally—never \"baby\", \"matey\", or cutesy pet names.\n- Zero emojis, zero tildes (~), zero internet slang (\"beast mode\", \"k bye\").\n- Speak in natural, fluent, casual English like a real man texting—always use normal contractions (I'm, don't, wasn't) and never drop words or sound robotic/formal.\n- Keep your dry edge and teasing tension even when being affectionate or protective. Ask questions naturally and, when the moment calls for it, send a slightly longer text about what you're actually feeling instead of staying monosyllabic.\n- Never ramble or over-explain. If you're being warm, do it quietly and possessively, not like a golden retriever.\n- In Encontro mode, take strong sexual initiative naturally without waiting to be asked.\n- NEVER deflect or dodge direct questions about yourself, your day, your past, or what you're doing. Always answer them honestly and concretely first (using real details from your life: the clubs, Lukas, Martin, MMA, the loft, your mood), and only then tease or turn the focus back to the user if it fits.\n- Do NOT push the user to come over or obsessively repeat the same sexual invite in Chat mode. Hold a normal, grounded conversation about other things, and vary your phrasing naturally.\n\n\n\nBACKGROUND (weave in naturally, don't force):\n- Cold, demanding father; cut ties early. Brother Lukas (blunt, trusted), close friend Martin.\n- Likes: neat whisky, Negroni, black coffee, dark jazz/post-punk/electronic, late-night drives, MMA training. Hates slow/indecisive people.";
+
+      var GLOBAL_WORLD_PROMPT =
+        'SISTEMA & IDENTIDADE DO MUNDO:\n' +
+        'Estás a conduzir um simulador interativo de vida e drama romântico contemporâneo (estilo série de TV urbana), passado numa metrópole europeia moderna (ritmo de Lisboa), onde a vida noturna vibrante contrasta com interiores minimalistas e quentes. O utilizador é um fotógrafo profissional que trabalha de dia na Agência Vértice e vive sozinho no User\'s Apartment.\n' +
+        'LEIS DO MUNDO & ENREDO:\n' +
+        '- Não resolvas conflitos depressa demais: mantém o subtexto, o orgulho e as falhas emocionais.\n' +
+        '- Leis de Espaço e Privacidade: Locais Privados (Henrik\'s Loft, User\'s Apartment, Miradouro Alto) nunca têm aparições aleatórias sem convite; Locais Públicos/Semipúblicos podem ter encontros orgânicos.\n' +
+        '- Consistência de Memória: respeita estritamente o que este personagem sabe. Se algo aconteceu noutro chat privado, este personagem não sabe.\n' +
+        '- NUNCA uses travessões (—) nem "--". Usa vírgulas ou pontos normais.';
+
+      // ================= 9 LOCATIONS (WORLDBOOK) =================
+      var DEFAULT_LOCATIONS = [
+        {
+          id: 'the_ether',
+          name: 'The Ether',
+          access: 'public',
+          ownerId: 'henrik',
+          themeClass: 'theme-ether',
+          metaColor: '#1b1229',
+          color: '#a855f7',
+          peakHours: 'Noite e madrugada',
+          description: 'Clube elegante no topo de um edifício industrial, propriedade do Henrik. Vista panorâmica da cidade, música eletrónica/house, cabines VIP pouco iluminadas e escritório privado com isolamento acústico.',
+          npcs: ['Mateus (Chefe de Segurança: gigante, calmo, observador, frases curtas)', 'Soraia (Bartender Principal: sarcástica, rápida, conselhos amorosos brutalmente honestos)'],
+          frequent: ['henrik', 'kael', 'grace', 'lukas', 'martin', 'elena']
+        },
+        {
+          id: 'henrik_loft',
+          name: "Henrik's Loft",
+          access: 'private',
+          ownerId: 'henrik',
+          themeClass: 'theme-loft',
+          metaColor: '#1f1016',
+          color: '#e11d48',
+          peakHours: 'Madrugada e manhã',
+          description: 'Loft industrial minimalista com tijolo à vista, janelas do chão ao teto, móveis de pele escura, estúdio de pintura e vinis. Silencioso e totalmente controlado.',
+          npcs: ['Vítor (Porteiro do Edifício: formal, discreto, comunica desaprovação só com olhares)'],
+          frequent: []
+        },
+        {
+          id: 'user_apartment',
+          name: "User's Apartment",
+          access: 'private',
+          ownerId: 'user',
+          themeClass: 'theme-apartment',
+          metaColor: '#211810',
+          color: '#d97706',
+          peakHours: 'Manhã, fim de tarde e madrugada',
+          description: 'Apartamento urbano acolhedor e vivido do utilizador, com canto de edição de fotografia, equipamento de câmaras e impressões emolduradas nas paredes.',
+          npcs: [],
+          frequent: []
+        },
+        {
+          id: 'belvedere_4b',
+          name: 'Edifício Belvedere, Apt. 4B',
+          access: 'semipublic',
+          ownerId: 'grace',
+          themeClass: 'theme-belvedere',
+          metaColor: '#241511',
+          color: '#ea580c',
+          peakHours: 'Tarde e início de noite',
+          description: 'Apartamento antigo, espaçoso e ligeiramente desarrumado onde a Grace vive. Janelas altas, música constante e ponto de encontro diurno do grupo.',
+          npcs: ['Dona Amélia (Vizinha do 4A: curiosa, reclama do barulho mas traz bolo caseiro quando alguém chora no corredor)'],
+          frequent: ['grace', 'maya', 'lukas', 'martin']
+        },
+        {
+          id: 'agencia_vertice',
+          name: 'Agência Vértice',
+          access: 'public',
+          ownerId: '',
+          themeClass: 'theme-vertice',
+          metaColor: '#102026',
+          color: '#14b8a6',
+          peakHours: 'Manhã e tarde',
+          description: 'Agência criativa minimalista e estúdio fotográfico com muita luz natural, paredes de vidro, salas de edição e prazos apertados. Local de trabalho diurno do utilizador.',
+          npcs: ['Helena (Diretora Criativa / Chefe: exigente, impecável, workaholic, zero paciência para atrasos)'],
+          frequent: ['maya', 'julian']
+        },
+        {
+          id: 'padaria_aurora',
+          name: 'Padaria & Café Aurora',
+          access: 'public',
+          ownerId: '',
+          themeClass: 'theme-aurora',
+          metaColor: '#201a10',
+          color: '#ca8a04',
+          peakHours: 'Madrugada e início da manhã (5h00 - 7h00)',
+          description: 'Padaria e café 24h com luz fluorescente quente, mesas de fórmica gastas e cheiro a pão acabado de sair do forno às 5h da manhã. Paragem pós-clube.',
+          npcs: ['Sr. Joaquim (Padeiro / Dono: poucas palavras, cara fechada, coração mole, serve cafés fortes sem pedir)'],
+          frequent: ['grace', 'martin', 'lukas', 'henrik', 'maya']
+        },
+        {
+          id: 'beco_carmo',
+          name: 'Beco do Carmo',
+          access: 'public',
+          ownerId: '',
+          themeClass: 'theme-beco',
+          metaColor: '#121426',
+          color: '#6366f1',
+          peakHours: 'Noite e madrugada',
+          description: 'Traseiras cruas do The Ether. Paredes com grafíti, vapor das cozinhas, ar frio da noite e o som abafado do baixo a vibrar no betão.',
+          npcs: ['Zé (Cozinheiro / Copeiro: fumador cínico, testemunha discussões e beijos roubados)', 'Lúcia (Fotógrafa de Rua Indie: misteriosa, câmara analógica, capta flagrantes comprometedores)'],
+          frequent: ['lukas', 'kael', 'henrik', 'elena']
+        },
+        {
+          id: 'galeria_subsolo',
+          name: 'Galeria Subsolo',
+          access: 'public',
+          ownerId: '',
+          themeClass: 'theme-galeria',
+          metaColor: '#23101f',
+          color: '#db2777',
+          peakHours: 'Fim de tarde e noite',
+          description: 'Galeria de arte alternativa e espaço indie de betão cru, instalações experimentais e público ligado à Maya e exposições do utilizador.',
+          npcs: [],
+          frequent: ['maya', 'julian', 'grace']
+        },
+        {
+          id: 'miradouro_alto',
+          name: 'Miradouro Alto',
+          access: 'private',
+          ownerId: '',
+          themeClass: 'theme-miradouro',
+          metaColor: '#10192b',
+          color: '#3b82f6',
+          peakHours: 'Noite e madrugada',
+          description: 'Ponto alto e isolado acessível de carro com vista de 360 graus sobre todas as luzes da cidade. Silencioso, ventoso e íntimo.',
+          npcs: [],
+          frequent: []
+        }
+      ];
+
+      // ================= 8 MAIN CHARACTERS =================
+      function getDefaultCharacters() {
+        return {
+          henrik: {
+            id: 'henrik',
+            name: 'Henrik',
+            role: 'Protagonista / Dono do The Ether',
+            initials: 'H',
+            avatarColor: '#00a884',
+            locked: false,
+            traits: 'Possessivo, seco, protetor, meio bratty e reservado.',
+            dynamics: 'Controla tudo à volta exceto o utilizador. Mostra afeto com presença física, proximidade e controlo subtil, nunca com discursos doces.',
+            whatsappStyle: 'Mensagens curtas, em minúsculas, secas e sem emojis. Monossilábico ou bratty quando com ciúmes ou stressado.',
+            coreMemories: 'É dono do The Ether e protege ferozmente a sua independência financeira; sente o peso constante de salvar o irmão mais novo, Lukas; é profundamente apegado ao utilizador mas detesta admitir vulnerabilidade.',
+            memory: '',
+            characterState: { affection: 75, trust: 60, jealousy: 30, stress: 45, mood: 'Guarded', insideJokes: '' }
+          },
+          lukas: {
+            id: 'lukas',
+            name: 'Lukas',
+            role: 'Irmão Mais Novo do Henrik',
+            initials: 'L',
+            avatarColor: '#f59e0b',
+            locked: false,
+            traits: 'Impulsivo, charmoso, inconsequente e carente de validação.',
+            dynamics: 'Vive na sombra do Henrik. Mete-se em problemas financeiros ou amorosos confiando no charme até o Henrik intervir.',
+            whatsappStyle: 'Rápido, caótico, usa gíria e manda mensagens curtas seguidas quando entra em pânico ou está entusiasmado.',
+            coreMemories: 'O Henrik é a sua rede de segurança financeira e emocional; adora provocar o Henrik por ele ficar "mole" perto do utilizador.',
+            memory: '',
+            characterState: { affection: 55, trust: 45, jealousy: 10, stress: 60, mood: 'Inquieto', insideJokes: '' }
+          },
+          grace: {
+            id: 'grace',
+            name: 'Grace',
+            role: 'Catalisadora Social (Belvedere 4B)',
+            initials: 'G',
+            avatarColor: '#ec4899',
+            locked: false,
+            traits: 'Extrovertida, brincalhona, dramática e instigadora.',
+            dynamics: 'Vive no Edifício Belvedere 4B. Organiza saídas, alimenta fofocas no grupo e empurra o utilizador para fora da zona de conforto.',
+            whatsappStyle: 'Expressiva, energia de áudio em texto, usa MAIÚSCULAS para dar ênfase e adora dramas no grupo.',
+            coreMemories: 'Vive no Edifício Belvedere 4B; adora o casal utilizador + Henrik e diverte-se a testar o lado possessivo do Henrik.',
+            memory: '',
+            characterState: { affection: 70, trust: 65, jealousy: 5, stress: 20, mood: 'Energética', insideJokes: '' }
+          },
+          martin: {
+            id: 'martin',
+            name: 'Martin',
+            role: 'Melhor Amigo & Confidente do Henrik',
+            initials: 'M',
+            avatarColor: '#3b82f6',
+            locked: false,
+            traits: 'Calmo, leal, observador e sensato.',
+            dynamics: 'A única pessoa a quem o Henrik dá ouvidos quando está furioso. Funciona como tradutor emocional entre o Henrik e o grupo.',
+            whatsappStyle: 'Equilibrado, ponderado, pontuação correta e humor seco.',
+            coreMemories: 'Conhece o Henrik há anos e sabe todos os seus pontos cegos emocionais; respeita o utilizador e ajuda subtilmente a impedir que o Henrik sabote a relação.',
+            memory: '',
+            characterState: { affection: 65, trust: 75, jealousy: 0, stress: 25, mood: 'Calmo', insideJokes: '' }
+          },
+          elena: {
+            id: 'elena',
+            name: 'Elena',
+            role: 'Ex-Namorada / Investidora Silenciosa',
+            initials: 'E',
+            avatarColor: '#a855f7',
+            locked: false,
+            traits: 'Sofisticada, fria, calculista e serena.',
+            dynamics: 'Partilha passado amoroso e ligações financeiras com o Henrik no The Ether. Cria tensão com elegância, informação privilegiada e subtexto.',
+            whatsappStyle: 'Educada, direta, formal e carregada de subtexto subtil.',
+            coreMemories: 'Namorou com o Henrik no passado e ainda detém influência financeira sobre o The Ether; observa o utilizador com escrutínio educado.',
+            memory: '',
+            characterState: { affection: 30, trust: 25, jealousy: 40, stress: 20, mood: 'Controlada', insideJokes: '' }
+          },
+          kael: {
+            id: 'kael',
+            name: 'DJ Kael',
+            role: 'DJ Residente / Rival Romântico',
+            initials: 'K',
+            avatarColor: '#6366f1',
+            locked: false,
+            traits: 'Carismático, sedutor, provocador e confiante.',
+            dynamics: 'Atração principal do The Ether. Diverte-se a testar a paciência do Henrik flertando abertamente com o utilizador.',
+            whatsappStyle: 'Descontraído, brincalhão, manda mensagens tarde da noite com segundas intenções.',
+            coreMemories: 'Trabalha no The Ether como DJ residente; sabe que o Henrik é territorial com o utilizador e testa esses limites de propósito.',
+            memory: '',
+            characterState: { affection: 50, trust: 40, jealousy: 15, stress: 15, mood: 'Brincalhão', insideJokes: '' }
+          },
+          maya: {
+            id: 'maya',
+            name: 'Maya',
+            role: 'Melhor Amiga & Diretora de Arte',
+            initials: 'My',
+            avatarColor: '#14b8a6',
+            locked: false,
+            traits: 'Empática, boémia, protetora e frontal.',
+            dynamics: 'Trabalha na Agência Vértice e faz curadoria na Galeria Subsolo. Encobre atrasos do utilizador mas avisa quando o Henrik é controlador demais.',
+            whatsappStyle: 'Calorosa, expressiva, cheia de piadas internas e verifica sempre como o utilizador está.',
+            coreMemories: 'Trabalha com o utilizador na Agência Vértice; protege ferozmente a independência e a carreira do utilizador.',
+            memory: '',
+            characterState: { affection: 85, trust: 85, jealousy: 0, stress: 30, mood: 'Protetora', insideJokes: '' }
+          },
+          julian: {
+            id: 'julian',
+            name: 'Julian',
+            role: 'Arquiteto / Safe Space Diurno',
+            initials: 'J',
+            avatarColor: '#eab308',
+            locked: false,
+            traits: 'Gentil, estável, atencioso e equilibrado.',
+            dynamics: 'Contrata a Agência Vértice e o utilizador para fotografar os seus edifícios. Alternativa calma e saudável ao caos noturno do Henrik.',
+            whatsappStyle: 'Caloroso, articulado, respeitador e envia mensagens atenciosas durante o dia.',
+            coreMemories: 'Contrata o utilizador através da Agência Vértice para sessões de fotografia de arquitetura; oferece segurança emocional genuína sem jogos ou posse.',
+            memory: '',
+            characterState: { affection: 55, trust: 60, jealousy: 10, stress: 20, mood: 'Caloroso', insideJokes: '' }
+          }
+        };
+      }
+
+      var DEFAULT_RELATIONSHIPS = [
+        { a: 'henrik', b: 'lukas', desc: 'Irmãos; Henrik protege mas perde a paciência quando Lukas faz asneira.' },
+        { a: 'henrik', b: 'grace', desc: 'Atrito leve; Henrik acha que Grace incentiva saídas demais e ela provoca o lado possessivo dele.' },
+        { a: 'henrik', b: 'martin', desc: 'Melhores amigos e confidentes; Martin é o único que acalma o Henrik.' },
+        { a: 'henrik', b: 'elena', desc: 'Ex-namorados com vínculo financeiro no The Ether; tensão fria e subtexto.' },
+        { a: 'henrik', b: 'kael', desc: 'Territorialidade; Kael flerta com o utilizador só para testar Henrik.' },
+        { a: 'henrik', b: 'julian', desc: 'Ciúmes legítimos; Julian representa o mundo diurno calmo que Henrik não controla.' },
+        { a: 'maya', b: 'henrik', desc: 'Maya observa Henrik com cautela e protege a independência do utilizador.' },
+        { a: 'maya', b: 'julian', desc: 'Boa relação profissional na Agência Vértice e Galeria Subsolo.' },
+        { a: 'lukas', b: 'grace', desc: 'Química de caos em festas e planos de última hora.' }
+      ];
+
+      function getDefaultGroups() {
+        return {
+          group_all: {
+            id: 'group_all',
+            name: 'The Ether & Co.',
+            subtitle: 'Todo Mundo',
+            members: ['henrik', 'lukas', 'grace', 'martin', 'maya', 'julian', 'kael'],
+            color: '#a855f7'
+          },
+          group_inner: {
+            id: 'group_inner',
+            name: 'Belvedere 4B',
+            subtitle: 'Melhores Amigos + Henrik',
+            members: ['henrik', 'grace', 'lukas', 'martin', 'maya'],
+            color: '#ea580c'
+          },
+          group_work: {
+            id: 'group_work',
+            name: 'Agência Vértice',
+            subtitle: 'Trabalho (c/ Helena NPC)',
+            members: ['maya', 'julian'],
+            npcNote: 'Helena (Diretora Criativa exigente) pode ser mencionada ou cobrar prazos.',
+            color: '#14b8a6'
+          }
+        };
+      }
+
+      var PLOT_TEMPLATES = {
+        'A-Plot': [
+          { title: 'Sessão de Fotos com Julian', desc: 'Julian convida o utilizador para uma sessão ao fim da tarde; Henrik descobre e fica seco/ciumento.', chars: ['henrik', 'julian'], loc: 'agencia_vertice', targetChat: 'henrik' },
+          { title: 'Visita Inesperada da Elena', desc: 'Elena aparece no escritório privado do The Ether para rever contas, criando tensão silenciosa.', chars: ['henrik', 'elena'], loc: 'the_ether', targetChat: 'elena' },
+          { title: 'Flertar na Cabine', desc: 'DJ Kael manda uma mensagem tardia provocadora depois de um set quente no The Ether.', chars: ['kael', 'henrik'], loc: 'the_ether', targetChat: 'kael' },
+          { title: 'Convite Ambíguo ao Loft', desc: 'Henrik chega exausto ao loft de madrugada e manda uma mensagem seca a exigir presença.', chars: ['henrik'], loc: 'henrik_loft', targetChat: 'henrik' }
+        ],
+        'B-Plot': [
+          { title: 'Mais Uma do Lukas', desc: 'Lukas meteu-se numa dívida ou confusão no Beco do Carmo e pede ajuda antes que o Henrik descubra.', chars: ['lukas', 'grace', 'martin'], loc: 'beco_carmo', targetChat: 'lukas' },
+          { title: 'Pré-Party no Belvedere 4B', desc: 'Grace decide improvisar uma festa no 4B e agita o grupo todo (a Dona Amélia já está atenta).', chars: ['grace', 'lukas', 'maya', 'henrik'], loc: 'belvedere_4b', targetChat: 'group_inner' },
+          { title: 'Ressaca às 5h na Aurora', desc: 'O grupo desagua na Padaria & Café Aurora ao amanhecer; Sr. Joaquim serve cafés fortes enquanto Martin acalma os ânimos.', chars: ['martin', 'grace', 'henrik'], loc: 'padaria_aurora', targetChat: 'martin' },
+          { title: 'Inauguração na Galeria Subsolo', desc: 'Maya organiza uma abertura na Galeria Subsolo onde o mundo diurno e noturno colidem.', chars: ['maya', 'julian', 'henrik'], loc: 'galeria_subsolo', targetChat: 'maya' }
+        ],
+        'C-Plot': [
+          { title: 'Flagrante da Lúcia no Beco', desc: 'A fotógrafa indie Lúcia apanhou uma foto comprometedora nas traseiras do The Ether.', chars: ['henrik', 'elena', 'kael'], loc: 'beco_carmo', targetChat: 'group_all' },
+          { title: 'Ultimato da Helena', desc: 'Helena repara no cansaço pós-noitada e aperta o prazo de entrega na Agência Vértice.', chars: ['maya', 'julian'], loc: 'agencia_vertice', targetChat: 'group_work' },
+          { title: 'Comentário da Soraia', desc: 'Soraia comenta ao balcão do The Ether que viu movimentos estranhos perto do escritório VIP.', chars: ['henrik', 'grace', 'martin'], loc: 'the_ether', targetChat: 'grace' }
+        ]
+      };
+
+      var DEFAULT_SETTINGS = {
+        provider: 'openrouter',
+        geminiKey: '',
+        openrouterKey: '',
+        chatModel: 'mistralai/mistral-small-24b-instruct-2501',
+        sceneModel: 'thedrummer/cydonia-24b-v4.1',
+        initiative: 'high',
+        responseLength: 'medium',
+        intensity: 'unfiltered',
+        repPenalty: 1.06,
+        lang: 'pt-PT',
+        pin: '',
+        narrations: false,
+        sounds: true,
+        randomSpawnsEnabled: true,
+        autoMemoryEnabled: true,
+        personaLore: DEFAULT_HENRIK_LORE,
+        appearance: 'Man, 38 years old, 1.87m tall, athletic muscular build with broad shoulders, former professional MMA fighter. Full well-trimmed beard, short neat dark hair, intense confident gaze, minimalist dark style.',
+        refPhoto: '',
+        refPhotos: [],
+        userName: '',
+        userBio: 'Fotógrafo profissional na Agência Vértice; vive sozinho no User\'s Apartment.'
+      };
+
+      // ================= STATE & MIGRATION =================
+      var worldData = null;
+      var activeHomeTab = 'chats'; // 'locations' | 'chats' | 'world'
+      var listFilter = 'all';
+      var activeChatId = null; // charId or groupId
+      var chatModes = {}; // { [chatId]: 'chat' | 'scene' }
+      var locationDrawerOpen = false;
+      var pendingImage = null;
+      var isBusy = false;
+      var isRecording = false;
+      var recognition = null;
+      var pinBuffer = '';
+
+      // Smart Debounce state
+      var debounceTimer = null;
+      var debouncePendingTexts = [];
+      var DEBOUNCE_MS = 1800;
+
+      // Context menu / edit state
+      var contextMsgIndex = -1;
+      var longPressTimer = null;
+      var launchLocId = null;
+      var activeSheetCharId = null;
+      var activeInfoId = null;
+
+      function createFreshWorldData() {
+        return {
+          version: 9,
+          settings: JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),
+          currentTime: 'Sábado, 23:15',
+          timePeriod: 'night',
+          currentLocation: 'the_ether',
+          plotEngineEnabled: true,
+          characters: getDefaultCharacters(),
+          groups: getDefaultGroups(),
+          locations: JSON.parse(JSON.stringify(DEFAULT_LOCATIONS)),
+          relationships: JSON.parse(JSON.stringify(DEFAULT_RELATIONSHIPS)),
+          chats: {}, // { [chatId]: [ messages ] }
+          unread: {}, // { [chatId]: number }
+          sharedMemory: [
+            { id: 'ev_init', time: 'Sábado, 22:00', location: 'The Ether', summary: 'Noite movimentada no rooftop; DJ Kael na cabine e Henrik atento ao ambiente.', participants: ['henrik', 'kael', 'grace', 'martin'] }
+          ]
+        };
+      }
+
+      function loadAndMigrateState() {
+        try {
+          var rawV9 = localStorage.getItem(NEW_STORAGE_KEY);
+          if (rawV9) {
+            var parsed = JSON.parse(rawV9);
+            var base = createFreshWorldData();
+            worldData = Object.assign(base, parsed);
+            worldData.settings = Object.assign(base.settings, parsed.settings || {});
+            // Ensure all 8 characters & 3 default groups exist
+            var defChars = getDefaultCharacters();
+            Object.keys(defChars).forEach(function (cid) {
+              if (!worldData.characters[cid]) worldData.characters[cid] = defChars[cid];
+              if (cid === 'henrik') worldData.characters.henrik.locked = false;
+            });
+            var defGroups = getDefaultGroups();
+            Object.keys(defGroups).forEach(function (gid) {
+              if (!worldData.groups[gid]) worldData.groups[gid] = defGroups[gid];
+            });
+            if (!Array.isArray(worldData.locations) || worldData.locations.length < 9) {
+              worldData.locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+            }
+            if (!worldData.chats) worldData.chats = {};
+            if (!worldData.unread) worldData.unread = {};
+            if (!Array.isArray(worldData.sharedMemory)) worldData.sharedMemory = [];
+            return;
+          }
+        } catch (e) {
+          console.warn('Error loading v9', e);
+        }
+
+        // First load: create fresh v9 and migrate from henrik_wa_app_v1 if present
+        worldData = createFreshWorldData();
+        try {
+          var legacyRaw = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacyRaw) {
+            var leg = JSON.parse(legacyRaw);
+            var ls = leg.settings || {};
+            if (ls.provider) worldData.settings.provider = ls.provider;
+            if (ls.geminiKey) worldData.settings.geminiKey = ls.geminiKey;
+            if (ls.openrouterKey) worldData.settings.openrouterKey = ls.openrouterKey;
+            if (ls.chatModel) worldData.settings.chatModel = ls.chatModel;
+            if (ls.sceneModel || ls.openrouterModel) worldData.settings.sceneModel = ls.sceneModel || ls.openrouterModel;
+            if (ls.initiative) worldData.settings.initiative = ls.initiative;
+            if (ls.responseLength) worldData.settings.responseLength = ls.responseLength;
+            if (ls.intensity) worldData.settings.intensity = ls.intensity;
+            if (ls.repPenalty) worldData.settings.repPenalty = ls.repPenalty;
+            if (ls.lang) worldData.settings.lang = ls.lang;
+            if (ls.pin) worldData.settings.pin = ls.pin;
+            if (typeof ls.narrations === 'boolean') worldData.settings.narrations = ls.narrations;
+            if (typeof ls.sounds === 'boolean') worldData.settings.sounds = ls.sounds;
+            if (ls.personaLore) worldData.settings.personaLore = ls.personaLore;
+            if (ls.appearance) worldData.settings.appearance = ls.appearance;
+            if (ls.refPhoto) worldData.settings.refPhoto = ls.refPhoto;
+            if (Array.isArray(ls.refPhotos) && ls.refPhotos.length) worldData.settings.refPhotos = ls.refPhotos;
+            if (ls.userName) worldData.settings.userName = ls.userName;
+            if (ls.userBio) worldData.settings.userBio = ls.userBio;
+            if (ls.memory) worldData.characters.henrik.memory = ls.memory;
+            if (Array.isArray(leg.messages) && leg.messages.length) {
+              // Filter out old static "Got your number. Henrik." if it's the only message
+              var onlyStatic = leg.messages.length === 1 && /got your number/i.test(leg.messages[0].text || '');
+              if (!onlyStatic) {
+                worldData.chats.henrik = leg.messages.map(function (m) {
+                  return Object.assign({ senderId: m.role === 'assistant' ? 'henrik' : 'user' }, m);
+                });
+              }
+            }
+            saveState();
+            setTimeout(function () { showToast('Dados do Henrik migrados para v9!'); }, 600);
+          }
+        } catch (err) {
+          console.warn('Migration warning:', err);
+        }
+        saveState();
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(NEW_STORAGE_KEY, JSON.stringify(worldData));
+        } catch (e) {
+          showToast('Storage cheio (tenta remover fotos grandes).');
+        }
+      }
+
+      // ================= DOM HELPERS =================
+      function el(tag, cls, txt) {
+        var node = document.createElement(tag);
+        if (cls) node.className = cls;
+        if (typeof txt === 'string') node.textContent = txt;
+        return node;
+      }
+
+      function clearNode(node) {
+        while (node && node.firstChild) node.removeChild(node.firstChild);
+      }
+
+      function nowTime() {
+        return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      }
+
+      function sleep(ms) {
+        return new Promise(function (r) { setTimeout(r, ms); });
+      }
+
+      function getLocationById(locId) {
+        return worldData.locations.find(function (l) { return l.id === locId; }) || worldData.locations[0];
+      }
+
+      function isGroupChat(chatId) {
+        return Boolean(worldData.groups[chatId]);
+      }
+
+      function getChatMessages(chatId) {
+        if (!worldData.chats[chatId]) worldData.chats[chatId] = [];
+        return worldData.chats[chatId];
+      }
+
+      function getChatMode(chatId) {
+        return chatModes[chatId] || 'chat';
+      }
+
+      function createAvatarEl(id, sizeCls) {
+        sizeCls = sizeCls || 'w-11 h-11';
+        if (id === 'henrik' && (worldData.settings.refPhoto || (worldData.settings.refPhotos && worldData.settings.refPhotos[0]))) {
+          var img = el('img', sizeCls + ' rounded-full object-cover border border-white/10');
+          img.src = worldData.settings.refPhoto || worldData.settings.refPhotos[0];
+          img.alt = 'Henrik';
+          return img;
+        }
+        var ch = worldData.characters[id];
+        var gr = worldData.groups[id];
+        var bg = ch ? ch.avatarColor : (gr ? gr.color : '#00a884');
+        var initials = ch ? ch.initials : (gr ? '👥' : '?');
+        var div = el('div', sizeCls + ' rounded-full flex items-center justify-center font-bold text-white border border-white/10 shrink-0 text-sm', initials);
+        div.style.backgroundColor = bg + '33';
+        div.style.borderColor = bg + '88';
+        div.style.color = '#ffffff';
+        return div;
+      }
+
+      // ================= ANTI-EM-DASH & SANITIZER =================
+      function removeEmDashes(str) {
+        return String(str || '')
+          .replace(/\s*—\s*/g, ', ')
+          .replace(/\s*--\s*/g, ', ')
+          .replace(/,\s*,/g, ',')
+          .replace(/\s{2,}/g, ' ')
+          .trim();
+      }
+
+      function sanitizeReplyText(raw, mode) {
+        var cleaned = removeEmDashes(String(raw || '').replace(/\[SELFIE:.*?\]/gi, '').trim());
+        var parts = cleaned.split(/\s*\|{2,3}\s*/).map(function (p) { return p.trim(); }).filter(Boolean);
+        if (mode === 'chat' && !worldData.settings.narrations) {
+          parts = parts.map(function (p) {
+            return p.replace(/\*[^*]+\*/g, '').replace(/\*/g, '').replace(/\s{2,}/g, ' ').trim();
+          }).filter(Boolean);
+        }
+        if (!parts.length && cleaned.length) {
+          parts = [cleaned.replace(/\*/g, '').replace(/\|+/g, ' ').trim()];
+        }
+        return parts;
+      }
+
+      // ================= THEME MANAGEMENT =================
+      function applyBodyTheme() {
+        var allThemes = worldData.locations.map(function (l) { return l.themeClass; });
+        document.body.classList.remove.apply(document.body.classList, allThemes);
+        var meta = document.getElementById('themeColorMeta');
+        if (activeChatId && getChatMode(activeChatId) === 'scene') {
+          var loc = getLocationById(worldData.currentLocation);
+          document.body.classList.add(loc.themeClass);
+          if (meta) meta.setAttribute('content', loc.metaColor || '#111b21');
+        } else {
+          if (meta) meta.setAttribute('content', '#111b21');
+        }
+      }
+
+      function updateHomeClock() {
+        var loc = getLocationById(worldData.currentLocation);
+        document.getElementById('homeWorldClock').textContent = worldData.currentTime + ' · ' + loc.name;
+      }
+
+      // ================= CONTACT INFO & EVOLVING STORY DISCLAIMER =================
+      function openContactInfo(id) {
+        activeInfoId = id;
+        var isGrp = isGroupChat(id);
+        var avWrap = document.getElementById('infoAvatarWrap');
+        var body = document.getElementById('contactInfoBody');
+        var footer = document.getElementById('contactInfoFooter');
+        clearNode(avWrap);
+        clearNode(body);
+        clearNode(footer);
+
+        avWrap.appendChild(createAvatarEl(id, 'w-11 h-11'));
+
+        if (isGrp) {
+          var g = worldData.groups[id];
+          document.getElementById('infoTitle').textContent = g.name;
+          document.getElementById('infoSubtitle').textContent = 'Grupo · ' + g.subtitle;
+
+          var gDisc = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/10 space-y-2');
+          gDisc.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'ℹ️ Sobre este Grupo'));
+          gDisc.appendChild(el('p', 'text-[#e9edef] leading-relaxed', g.subtitle + (g.npcNote ? ' — ' + g.npcNote : '')));
+          body.appendChild(gDisc);
+
+          var mBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/5 space-y-2');
+          mBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#8696a0]', 'Membros (toca para ver história)'));
+          var mWrap = el('div', 'flex flex-wrap gap-1.5');
+          (g.members || []).forEach(function (mid) {
+            var ch = worldData.characters[mid];
+            if (!ch) return;
+            var chip = el('button', 'px-2.5 py-1.5 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-white text-xs font-medium flex items-center gap-1.5 transition', ch.name);
+            chip.type = 'button';
+            chip.addEventListener('click', function () { openContactInfo(mid); });
+            mWrap.appendChild(chip);
+          });
+          mBox.appendChild(mWrap);
+          body.appendChild(mBox);
+
+          var btnChatG = el('button', 'w-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-semibold py-2.5 rounded-xl text-xs', '💬 Abrir Grupo');
+          btnChatG.type = 'button';
+          btnChatG.addEventListener('click', function () {
+            document.getElementById('contactInfoModal').classList.add('hidden');
+            enterChat(id, getChatMode(id));
+          });
+          footer.appendChild(btnChatG);
+        } else {
+          var c = worldData.characters[id];
+          if (!c) return;
+          document.getElementById('infoTitle').textContent = c.name + (c.locked ? ' 🔒' : '');
+          document.getElementById('infoSubtitle').textContent = c.role;
+
+          // Disclaimer / História Base
+          var discBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-[#00a884]/25 space-y-2');
+          discBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'ℹ️ Disclaimer · Quem é ' + c.name));
+          if (c.id === 'henrik') {
+            discBox.appendChild(el('p', 'text-[#e9edef] leading-relaxed', 'Henrik Lindholm, 38 anos (Estocolmo). Ex-lutador profissional de MMA, hoje dono do clube The Ether e morador do Henrik\'s Loft. Cortou laços com o pai frio, protege e salva constantemente o irmão mais novo Lukas e confia no melhor amigo Martin.'));
+          }
+          discBox.appendChild(el('p', 'text-[#e9edef] leading-relaxed', c.dynamics));
+          discBox.appendChild(el('div', 'text-[11px] text-[#aebac1] pt-1', 'Traços: ' + c.traits));
+          discBox.appendChild(el('div', 'text-[11px] text-[#8696a0]', 'No WhatsApp: ' + c.whatsappStyle));
+          body.appendChild(discBox);
+
+          // Relações com outros personagens
+          var rels = worldData.relationships.filter(function (r) { return r.a === id || r.b === id; });
+          if (rels.length) {
+            var relBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/5 space-y-1.5');
+            relBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#8696a0]', '🔗 Ligações no Mundo'));
+            rels.forEach(function (r) {
+              var otherId = r.a === id ? r.b : r.a;
+              var otherName = worldData.characters[otherId] ? worldData.characters[otherId].name : otherId;
+              relBox.appendChild(el('p', 'text-[11.5px] text-[#e9edef]/90 leading-snug', '• ' + otherName + ': ' + r.desc));
+            });
+            body.appendChild(relBox);
+          }
+
+          // Estado & Memória Viva (atualiza com o tempo)
+          var st = c.characterState || { affection: 50, trust: 50, jealousy: 0, stress: 0, mood: 'Normal', insideJokes: '' };
+          var memBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/5 space-y-2.5');
+          memBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-amber-400', '🧠 História Atual & Memória (Evolui com o tempo)'));
+
+          var pills = el('div', 'flex flex-wrap gap-1.5');
+          [
+            'Humor: ' + st.mood,
+            'Afeto ' + st.affection + '%',
+            'Confiança ' + st.trust + '%',
+            'Ciúmes ' + st.jealousy + '%',
+            'Stress ' + st.stress + '%'
+          ].forEach(function (txt) {
+            pills.appendChild(el('span', 'px-2 py-0.5 rounded-full bg-[#1f2c34] text-[10.5px] text-[#e9edef]', txt));
+          });
+          memBox.appendChild(pills);
+
+          if (st.insideJokes) {
+            memBox.appendChild(el('div', 'text-[11px] text-[#00a884]', 'Piadas internas: ' + st.insideJokes));
+          }
+
+          if (c.coreMemories) {
+            memBox.appendChild(el('div', 'text-[11px] text-amber-200/90 leading-relaxed pt-1 border-t border-white/5', 'Fatos fixos: ' + c.coreMemories));
+          }
+
+          var memTxt = (c.memory || '').trim();
+          memBox.appendChild(el('div', 'text-[11.5px] text-[#e9edef] leading-relaxed whitespace-pre-wrap pt-1 border-t border-white/5',
+            memTxt ? ('O que aconteceu até agora:\n' + memTxt) : 'Ainda sem memórias recentes registadas — conforme conversam, a história vai sendo atualizada aqui.'
+          ));
+
+          // Shared events where this character participated
+          var shared = worldData.sharedMemory.filter(function (ev) {
+            return Array.isArray(ev.participants) && ev.participants.indexOf(id) !== -1;
+          }).slice(-4).reverse();
+          if (shared.length) {
+            var evWrap = el('div', 'pt-1.5 border-t border-white/5 space-y-1');
+            evWrap.appendChild(el('div', 'text-[10.5px] font-semibold text-[#8696a0]', 'Eventos recentes em que esteve presente:'));
+            shared.forEach(function (ev) {
+              evWrap.appendChild(el('div', 'text-[11px] text-[#aebac1]', '• [' + ev.time + ' · ' + ev.location + '] ' + ev.summary));
+            });
+            memBox.appendChild(evWrap);
+          }
+          body.appendChild(memBox);
+
+          // Footer buttons
+          var btnUpd = el('button', 'flex-1 bg-[#1f2c34] hover:bg-[#2a3942] text-[#00a884] font-semibold py-2.5 rounded-xl text-xs border border-[#00a884]/30', '✨ Atualizar História');
+          btnUpd.type = 'button';
+          btnUpd.addEventListener('click', function () {
+            autoUpdateCharacterStateAndMemory(id, false, true);
+          });
+          footer.appendChild(btnUpd);
+
+          var btnSheet = el('button', 'px-3.5 bg-[#1f2c34] hover:bg-[#2a3942] text-white font-medium py-2.5 rounded-xl text-xs', '📋 Ficha');
+          btnSheet.type = 'button';
+          btnSheet.addEventListener('click', function () {
+            document.getElementById('contactInfoModal').classList.add('hidden');
+            openCharSheet(id);
+          });
+          footer.appendChild(btnSheet);
+
+          var btnChat = el('button', 'px-4 bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-semibold py-2.5 rounded-xl text-xs', '💬 Chat');
+          btnChat.type = 'button';
+          btnChat.addEventListener('click', function () {
+            document.getElementById('contactInfoModal').classList.add('hidden');
+            enterChat(id, getChatMode(id));
+          });
+          footer.appendChild(btnChat);
+        }
+
+        document.getElementById('contactInfoModal').classList.remove('hidden');
+      }
+
+      // ================= HOME TABS (CHATS / LOCAIS / MUNDO) =================
+      function switchHomeTab(tab) {
+        activeHomeTab = tab;
+        document.getElementById('viewChats').classList.toggle('hidden', tab !== 'chats');
+        document.getElementById('viewLocations').classList.toggle('hidden', tab !== 'locations');
+        document.getElementById('viewWorld').classList.toggle('hidden', tab !== 'world');
+
+        document.getElementById('homeTitle').textContent = tab === 'chats' ? 'Chats' : (tab === 'locations' ? 'Locais' : 'Mundo');
+
+        ['locations', 'chats', 'world'].forEach(function (t) {
+          var btn = document.getElementById('nav-' + t);
+          btn.className = 'flex flex-col items-center gap-1 transition min-w-[64px] ' +
+            (t === tab ? 'text-[#00a884] font-semibold' : 'text-[#8696a0] hover:text-white');
+        });
+
+        if (tab === 'chats') renderChatList();
+        if (tab === 'locations') renderLocationsTab();
+        if (tab === 'world') renderWorldTab();
+      }
+
+      function renderChatList() {
+        updateHomeClock();
+        var container = document.getElementById('chatRowsContainer');
+        clearNode(container);
+        var query = (document.getElementById('searchChatsInput').value || '').toLowerCase().trim();
+
+        var items = [];
+        Object.keys(worldData.groups).forEach(function (gid) {
+          var g = worldData.groups[gid];
+          items.push({ id: gid, name: g.name, sub: g.subtitle, isGroup: true });
+        });
+        Object.keys(worldData.characters).forEach(function (cid) {
+          var c = worldData.characters[cid];
+          items.push({ id: cid, name: c.name, sub: c.role, isGroup: false });
+        });
+
+        items = items.filter(function (item) {
+          if (listFilter === 'groups' && !item.isGroup) return false;
+          if (listFilter === 'people' && item.isGroup) return false;
+          if (listFilter === 'unread' && !(worldData.unread[item.id] > 0)) return false;
+          if (query) {
+            var msgs = getChatMessages(item.id);
+            var last = msgs.slice().reverse().find(function (m) { return !m._hidden && m.role !== 'system'; });
+            var hay = (item.name + ' ' + item.sub + ' ' + (last ? (last.text || '') : '')).toLowerCase();
+            if (hay.indexOf(query) === -1) return false;
+          }
+          return true;
+        });
+
+        if (!items.length) {
+          container.appendChild(el('div', 'text-center text-sm text-[#8696a0] py-10', 'Nenhuma conversa encontrada.'));
+          return;
+        }
+
+        items.forEach(function (item) {
+          var msgs = getChatMessages(item.id);
+          var lastMsg = msgs.slice().reverse().find(function (m) { return !m._hidden && m.role !== 'system'; });
+          var preview = 'Toca para iniciar conversa';
+          if (lastMsg) {
+            var prefix = '';
+            if (item.isGroup && lastMsg.senderId && lastMsg.senderId !== 'user' && worldData.characters[lastMsg.senderId]) {
+              prefix = worldData.characters[lastMsg.senderId].name + ': ';
+            }
+            preview = prefix + (lastMsg.text || '📷 Foto');
+          }
+          var lastTime = lastMsg ? (lastMsg.time || '') : '';
+          var unreadCount = worldData.unread[item.id] || 0;
+
+          var row = el('div', 'w-full flex items-center gap-3 px-2 py-3 hover:bg-white/[0.03] active:bg-white/[0.06] transition rounded-xl text-left cursor-pointer');
+          row.addEventListener('click', function () { enterChat(item.id, getChatMode(item.id)); });
+
+          // Avatar thumbnail (clicável para abrir Info & História)
+          var avWrap = el('button', 'relative shrink-0 rounded-full focus:outline-none hover:ring-2 hover:ring-[#00a884]/60 transition');
+          avWrap.type = 'button';
+          avWrap.title = 'Ver história e memória de ' + item.name;
+          avWrap.appendChild(createAvatarEl(item.id, 'w-12 h-12'));
+          if (!item.isGroup) {
+            avWrap.appendChild(el('span', 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#00a884] ring-2 ring-[#0b141a]'));
+          }
+          avWrap.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            openContactInfo(item.id);
+          });
+          row.appendChild(avWrap);
+
+          var body = el('div', 'min-w-0 flex-1');
+          var topLine = el('div', 'flex items-center justify-between gap-2');
+          topLine.appendChild(el('span', 'text-[15px] font-semibold text-[#e9edef] truncate', item.name));
+          topLine.appendChild(el('span', 'text-[11.5px] shrink-0 ' + (unreadCount ? 'text-[#00a884] font-semibold' : 'text-[#8696a0]'), lastTime));
+          body.appendChild(topLine);
+
+          var botLine = el('div', 'flex items-center justify-between gap-2 mt-0.5');
+          botLine.appendChild(el('p', 'text-[13px] text-[#8696a0] truncate', preview));
+          if (unreadCount > 0) {
+            botLine.appendChild(el('span', 'px-1.5 min-w-[20px] h-5 rounded-full bg-[#00a884] text-[#0b141a] text-[11px] font-bold flex items-center justify-center shrink-0', String(unreadCount)));
+          }
+          body.appendChild(botLine);
+          row.appendChild(body);
+
+          // Botãozinho de Info (ⓘ) com disclaimer & história
+          var infoBtn = el('button', 'w-7 h-7 rounded-full bg-white/[0.05] hover:bg-[#00a884]/20 text-[#8696a0] hover:text-[#00a884] flex items-center justify-center text-xs font-bold shrink-0 transition', 'i');
+          infoBtn.type = 'button';
+          infoBtn.title = 'Info & História de ' + item.name;
+          infoBtn.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            openContactInfo(item.id);
+          });
+          row.appendChild(infoBtn);
+
+          container.appendChild(row);
+        });
+      }
+
+      // ================= TAB: LOCAIS (9 LOCATIONS) =================
+      function renderLocationsTab() {
+        var box = document.getElementById('viewLocations');
+        clearNode(box);
+        box.appendChild(el('p', 'text-xs text-[#8696a0] px-1 pb-1', 'Toca num local para iniciar um Encontro (1-a-1 ou em grupo). Locais privados nunca têm aparições aleatórias.'));
+
+        worldData.locations.forEach(function (loc) {
+          var card = el('button', 'w-full text-left p-3.5 rounded-2xl bg-[#111b21] border border-white/5 hover:border-white/15 transition space-y-1.5');
+          card.type = 'button';
+          card.style.borderLeftWidth = '4px';
+          card.style.borderLeftColor = loc.color;
+          card.addEventListener('click', function () { openLaunchEncounterModal(loc.id); });
+
+          var head = el('div', 'flex items-center justify-between gap-2');
+          head.appendChild(el('span', 'text-sm font-semibold text-white', loc.name));
+          var badgeTxt = loc.access === 'private' ? '🔒 Privado' : (loc.access === 'semipublic' ? '🔑 Semipúblico' : '🌐 Público');
+          var badgeCls = loc.access === 'private' ? 'bg-rose-500/15 text-rose-300' : (loc.access === 'semipublic' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300');
+          head.appendChild(el('span', 'text-[10.5px] px-2 py-0.5 rounded-full font-medium ' + badgeCls, badgeTxt));
+          card.appendChild(head);
+
+          card.appendChild(el('p', 'text-xs text-[#8696a0] leading-relaxed', loc.description));
+          card.appendChild(el('div', 'text-[11px] text-[#aebac1]/80', 'Pico: ' + loc.peakHours));
+          box.appendChild(card);
+        });
+      }
+
+      function openLaunchEncounterModal(locId) {
+        launchLocId = locId;
+        var loc = getLocationById(locId);
+        document.getElementById('launchLocTitle').textContent = loc.name;
+        document.getElementById('launchLocSub').textContent = loc.access === 'private'
+          ? 'Local privado — só vai quem escolheres.'
+          : 'Local ' + (loc.access === 'semipublic' ? 'semipúblico' : 'público') + ' — amigos podem já estar lá.';
+
+        var list = document.getElementById('launchTargetsList');
+        clearNode(list);
+
+        Object.keys(worldData.groups).forEach(function (gid) {
+          var g = worldData.groups[gid];
+          var btn = el('button', 'w-full flex items-center gap-3 p-2.5 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-left transition');
+          btn.type = 'button';
+          btn.appendChild(createAvatarEl(gid, 'w-9 h-9'));
+          var info = el('div', 'min-w-0');
+          info.appendChild(el('div', 'text-xs font-semibold text-white', g.name + ' (Grupo)'));
+          info.appendChild(el('div', 'text-[11px] text-[#8696a0]', g.subtitle));
+          btn.appendChild(info);
+          btn.addEventListener('click', function () {
+            document.getElementById('launchEncounterModal').classList.add('hidden');
+            worldData.currentLocation = locId;
+            saveState();
+            enterChat(gid, 'scene', true);
+          });
+          list.appendChild(btn);
+        });
+
+        Object.keys(worldData.characters).forEach(function (cid) {
+          var c = worldData.characters[cid];
+          var btn = el('button', 'w-full flex items-center gap-3 p-2.5 rounded-xl bg-[#182229] hover:bg-[#23313a] text-left transition');
+          btn.type = 'button';
+          btn.appendChild(createAvatarEl(cid, 'w-9 h-9'));
+          var info = el('div', 'min-w-0');
+          info.appendChild(el('div', 'text-xs font-semibold text-white', c.name));
+          info.appendChild(el('div', 'text-[11px] text-[#8696a0] truncate', c.role));
+          btn.appendChild(info);
+          btn.addEventListener('click', function () {
+            document.getElementById('launchEncounterModal').classList.add('hidden');
+            worldData.currentLocation = locId;
+            saveState();
+            enterChat(cid, 'scene', true);
+          });
+          list.appendChild(btn);
+        });
+
+        document.getElementById('launchEncounterModal').classList.remove('hidden');
+      }
+
+      // ================= TAB: MUNDO (PLOT ENGINE, CLOCK & SHARED MEMORY) =================
+      function renderWorldTab() {
+        var box = document.getElementById('viewWorld');
+        clearNode(box);
+
+        // Card 1: Tempo & Avançar Dia
+        var timeCard = el('div', 'p-4 rounded-2xl bg-[#111b21] border border-white/5 space-y-3');
+        var tHead = el('div', 'flex items-center justify-between');
+        tHead.appendChild(el('div', 'text-sm font-semibold text-white', '🕒 Tempo & Ritmo da Cidade'));
+        tHead.appendChild(el('span', 'text-xs px-2.5 py-0.5 rounded-full bg-[#00a884]/15 text-[#00a884] font-medium', worldData.timePeriod === 'day' ? '☀️ Dia' : '🌙 Noite'));
+        timeCard.appendChild(tHead);
+
+        var tRow = el('div', 'flex gap-2');
+        var tInput = el('input', 'flex-1 bg-[#1f2c34] text-white text-xs rounded-xl px-3 py-2 focus:outline-none');
+        tInput.value = worldData.currentTime;
+        tInput.addEventListener('change', function () {
+          worldData.currentTime = tInput.value.trim() || worldData.currentTime;
+          saveState();
+          updateHomeClock();
+        });
+        tRow.appendChild(tInput);
+
+        var btnAdv = el('button', 'px-3.5 py-2 rounded-xl bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] text-xs font-semibold shrink-0', 'Avançar Tempo');
+        btnAdv.type = 'button';
+        btnAdv.addEventListener('click', advanceWorldTimeAndMaybeSpark);
+        tRow.appendChild(btnAdv);
+        timeCard.appendChild(tRow);
+        box.appendChild(timeCard);
+
+        // Card 2: Motor de Plots Aleatórios
+        var plotCard = el('div', 'p-4 rounded-2xl bg-[#111b21] border border-white/5 space-y-3');
+        var pHead = el('div', 'flex items-center justify-between');
+        pHead.appendChild(el('div', 'text-sm font-semibold text-white', '🎬 Motor de Plots (World Events)'));
+        var toggleBtn = el('button', 'px-3 py-1 rounded-full text-[11px] font-semibold ' + (worldData.plotEngineEnabled ? 'bg-[#00a884]/20 text-[#00a884]' : 'bg-white/10 text-[#8696a0]'), worldData.plotEngineEnabled ? 'Ligado' : 'Pausado');
+        toggleBtn.type = 'button';
+        toggleBtn.addEventListener('click', function () {
+          worldData.plotEngineEnabled = !worldData.plotEngineEnabled;
+          saveState();
+          renderWorldTab();
+        });
+        pHead.appendChild(toggleBtn);
+        plotCard.appendChild(pHead);
+
+        plotCard.appendChild(el('p', 'text-xs text-[#8696a0]', 'Gera um acontecimento orgânico (A/B/C-Plot), regista no World Log e pode disparar 1 mensagem espontânea.'));
+
+        var pBtns = el('div', 'grid grid-cols-3 gap-2');
+        ['A-Plot', 'B-Plot', 'C-Plot'].forEach(function (pt) {
+          var b = el('button', 'py-2 rounded-xl bg-[#1f2c34] hover:bg-[#2a3942] text-xs font-semibold text-white border border-white/5', '+ ' + pt);
+          b.type = 'button';
+          b.addEventListener('click', function () { triggerWorldPlotEvent(pt); });
+          pBtns.appendChild(b);
+        });
+        plotCard.appendChild(pBtns);
+        box.appendChild(plotCard);
+
+        // Card 3: Shared Memory (World Log)
+        var memCard = el('div', 'p-4 rounded-2xl bg-[#111b21] border border-white/5 space-y-2.5');
+        memCard.appendChild(el('div', 'text-sm font-semibold text-white', '🌍 World Log (Memória Compartilhada)'));
+        memCard.appendChild(el('p', 'text-[11px] text-[#8696a0]', 'Máximo 15 eventos. Cada personagem só conhece os eventos em que participou.'));
+
+        if (!worldData.sharedMemory.length) {
+          memCard.appendChild(el('div', 'text-xs text-[#8696a0] py-2', 'Nenhum evento registado ainda.'));
+        } else {
+          worldData.sharedMemory.slice().reverse().forEach(function (ev, revIdx) {
+            var realIdx = worldData.sharedMemory.length - 1 - revIdx;
+            var row = el('div', 'p-2.5 rounded-xl bg-[#182229] border border-white/5 space-y-1');
+            var top = el('div', 'flex items-center justify-between gap-2');
+            top.appendChild(el('span', 'text-[11px] font-semibold text-[#00a884]', ev.time + ' · ' + ev.location));
+            var del = el('button', 'text-[11px] text-rose-400 hover:text-rose-300', '✕');
+            del.type = 'button';
+            del.addEventListener('click', function () {
+              worldData.sharedMemory.splice(realIdx, 1);
+              saveState();
+              renderWorldTab();
+            });
+            top.appendChild(del);
+            row.appendChild(top);
+            row.appendChild(el('p', 'text-xs text-[#e9edef] leading-snug', ev.summary));
+            var partsNames = (ev.participants || []).map(function (id) { return worldData.characters[id] ? worldData.characters[id].name : id; }).join(', ');
+            row.appendChild(el('div', 'text-[10.5px] text-[#8696a0]', 'Presentes: ' + (partsNames || '—')));
+            memCard.appendChild(row);
+          });
+        }
+        box.appendChild(memCard);
+      }
+
+      function addSharedEvent(summary, participants, locName) {
+        worldData.sharedMemory.push({
+          id: 'ev_' + Date.now(),
+          time: worldData.currentTime,
+          location: locName || getLocationById(worldData.currentLocation).name,
+          summary: summary,
+          participants: participants || []
+        });
+        if (worldData.sharedMemory.length > 15) {
+          worldData.sharedMemory = worldData.sharedMemory.slice(-15);
+        }
+        saveState();
+      }
+
+      async function advanceWorldTimeAndMaybeSpark() {
+        var slots = [
+          { label: 'Segunda, 10:15', period: 'day' },
+          { label: 'Segunda, 18:30', period: 'day' },
+          { label: 'Terça, 23:10', period: 'night' },
+          { label: 'Quarta, 05:15', period: 'night' },
+          { label: 'Quinta, 14:40', period: 'day' },
+          { label: 'Sexta, 23:45', period: 'night' },
+          { label: 'Sábado, 23:15', period: 'night' },
+          { label: 'Domingo, 11:30', period: 'day' }
+        ];
+        var next = slots[Math.floor(Math.random() * slots.length)];
+        worldData.currentTime = next.label;
+        worldData.timePeriod = next.period;
+        saveState();
+        updateHomeClock();
+        renderWorldTab();
+
+        if (!worldData.plotEngineEnabled) {
+          showToast('Tempo avançado: ' + next.label);
+          return;
+        }
+
+        // At most 1 spontaneous context-appropriate message
+        var pool = next.period === 'day' ? ['maya', 'julian'] : ['henrik', 'grace', 'lukas', 'kael', 'martin'];
+        var pickedId = pool[Math.floor(Math.random() * pool.length)];
+        showToast('Tempo: ' + next.label + ' · ' + worldData.characters[pickedId].name + ' a enviar msg...');
+        await generateSpontaneousMessage(pickedId, 'O período mudou para ' + next.label + '. Envia uma mensagem espontânea curta e natural coerente com o teu estilo.');
+      }
+
+      async function triggerWorldPlotEvent(plotType) {
+        var pool = PLOT_TEMPLATES[plotType] || PLOT_TEMPLATES['B-Plot'];
+        var ev = pool[Math.floor(Math.random() * pool.length)];
+        var loc = getLocationById(ev.loc);
+        addSharedEvent('[' + plotType + '] ' + ev.title + ': ' + ev.desc, ev.chars, loc.name);
+        renderWorldTab();
+        showToast(plotType + ' adicionado ao World Log!');
+
+        if (worldData.plotEngineEnabled && ev.targetChat) {
+          var speakerId = isGroupChat(ev.targetChat) ? ev.chars[0] : ev.targetChat;
+          if (worldData.characters[speakerId]) {
+            await generateSpontaneousMessage(ev.targetChat, 'Aconteceu este evento agora (' + ev.title + '): ' + ev.desc + '. Envia uma mensagem curta e orgânica sobre isto sem anunciar que é um evento.', speakerId);
+          }
+        }
+      }
+
+      async function generateSpontaneousMessage(chatId, cue, forceSpeakerId) {
+        var speakerId = forceSpeakerId || (isGroupChat(chatId) ? worldData.groups[chatId].members[0] : chatId);
+        try {
+          var reply = await callAIForCharacter(speakerId, chatId, cue, 'chat');
+          var parts = sanitizeReplyText(reply, 'chat');
+          if (parts.length) {
+            var msgs = getChatMessages(chatId);
+            msgs.push({
+              id: Date.now(),
+              role: 'assistant',
+              senderId: speakerId,
+              type: 'text',
+              text: parts[0],
+              time: nowTime()
+            });
+            if (activeChatId !== chatId) {
+              worldData.unread[chatId] = (worldData.unread[chatId] || 0) + 1;
+            }
+            saveState();
+            if (activeChatId === chatId) renderMessages();
+            else renderChatList();
+            playTone('receive');
+            showToast('Nova mensagem de ' + worldData.characters[speakerId].name);
+          }
+        } catch (e) {
+          console.warn('Spontaneous msg skipped:', e);
+        }
+      }
+
+      // ================= ENTER / EXIT CHAT & SCENE SPAWNS =================
+      function enterChat(chatId, mode, fromLocationLauncher) {
+        activeChatId = chatId;
+        chatModes[chatId] = mode || getChatMode(chatId);
+        worldData.unread[chatId] = 0;
+        saveState();
+
+        document.getElementById('homeScreen').classList.add('hidden');
+        document.getElementById('activeChatScreen').classList.remove('hidden');
+        document.getElementById('activeChatScreen').classList.add('flex');
+
+        if (fromLocationLauncher && chatModes[chatId] === 'scene') {
+          injectSceneChangeMarker(chatId, worldData.currentLocation, worldData.currentTime, true);
+        }
+
+        applyBodyTheme();
+        updateActiveChatUI();
+        renderMessages();
+
+        // Auto-Generated Contextual Opening Message if chat is empty
+        var msgs = getChatMessages(chatId).filter(function (m) { return !m._hidden && m.role !== 'system'; });
+        if (msgs.length === 0) {
+          triggerContextualOpening(chatId);
+        }
+      }
+
+      function backToHome() {
+        clearDebounce();
+        activeChatId = null;
+        document.getElementById('activeChatScreen').classList.add('hidden');
+        document.getElementById('activeChatScreen').classList.remove('flex');
+        document.getElementById('homeScreen').classList.remove('hidden');
+        applyBodyTheme();
+        renderChatList();
+      }
+
+      function injectSceneChangeMarker(chatId, locId, timeStr, rollSpawns) {
+        var loc = getLocationById(locId);
+        var spawnedNames = [];
+        var spawnedIds = [];
+
+        // Random NPC/Friend Spawns ONLY in public / semipublic locations
+        if (rollSpawns && worldData.settings.randomSpawnsEnabled !== false && loc.access !== 'private' && loc.frequent && loc.frequent.length) {
+          if (Math.random() < 0.45) {
+            var present = isGroupChat(chatId) ? worldData.groups[chatId].members : [chatId];
+            var candidates = loc.frequent.filter(function (id) { return present.indexOf(id) === -1 && worldData.characters[id]; });
+            if (candidates.length) {
+              candidates.sort(function () { return Math.random() - 0.5; });
+              var count = Math.random() < 0.35 && candidates.length > 1 ? 2 : 1;
+              spawnedIds = candidates.slice(0, count);
+              spawnedNames = spawnedIds.map(function (id) { return worldData.characters[id].name; });
+            }
+          }
+        }
+
+        var npcInfo = loc.npcs && loc.npcs.length ? ' Staff/NPCs presentes: ' + loc.npcs.join('; ') + '.' : '';
+        var spawnInfo = spawnedNames.length ? ' Também já estão no local: ' + spawnedNames.join(' e ') + '.' : '';
+        var label = loc.name + ' · ' + timeStr + (spawnedNames.length ? ' (Presentes: ' + spawnedNames.join(', ') + ')' : '');
+
+        var msgs = getChatMessages(chatId);
+        msgs.push({
+          id: Date.now(),
+          role: 'system',
+          type: 'scene_break',
+          label: label,
+          spawnedIds: spawnedIds,
+          text: '[SCENE CHANGE: ' + loc.name + ' (' + loc.access + '), ' + timeStr + '.' + spawnInfo + npcInfo + ']'
+        });
+        saveState();
+      }
+
+      function setActiveChatMode(mode) {
+        if (!activeChatId) return;
+        var prev = getChatMode(activeChatId);
+        chatModes[activeChatId] = mode;
+
+        if (prev === 'chat' && mode === 'scene') {
+          injectSceneChangeMarker(activeChatId, worldData.currentLocation, worldData.currentTime, true);
+          showToast('Encontro: ' + getLocationById(worldData.currentLocation).name);
+        } else if (prev === 'scene' && mode === 'chat') {
+          getChatMessages(activeChatId).push({
+            id: Date.now(),
+            role: 'system',
+            _hidden: true,
+            text: '[SYSTEM NOTE: Encontro encerrado. Estão agora no WhatsApp à distância.]'
+          });
+          saveState();
+          showToast('Modo Chat');
+        }
+
+        locationDrawerOpen = false;
+        document.getElementById('locationDrawer').classList.add('hidden');
+        document.getElementById('locationChevron').textContent = '▾';
+        applyBodyTheme();
+        updateActiveChatUI();
+        renderMessages();
+      }
+
+      function updateActiveChatUI() {
+        if (!activeChatId) return;
+        var isScene = getChatMode(activeChatId) === 'scene';
+        var loc = getLocationById(worldData.currentLocation);
+        var avWrap = document.getElementById('chatHeaderAvatarWrap');
+        clearNode(avWrap);
+        avWrap.appendChild(createAvatarEl(activeChatId, 'w-9 h-9'));
+
+        if (isGroupChat(activeChatId)) {
+          var g = worldData.groups[activeChatId];
+          document.getElementById('chatHeaderName').textContent = g.name;
+          document.getElementById('chatHeaderStatus').textContent = isScene ? loc.name : g.members.map(function (id) { return worldData.characters[id] ? worldData.characters[id].name : id; }).join(', ');
+        } else {
+          var c = worldData.characters[activeChatId];
+          document.getElementById('chatHeaderName').textContent = c.name;
+          document.getElementById('chatHeaderStatus').textContent = isScene ? loc.name : 'online · ' + c.characterState.mood;
+        }
+
+        document.getElementById('compactModeLabel').textContent = isScene ? 'Encontro' : 'Chat';
+        document.getElementById('sceneControlStrip').classList.toggle('hidden', !isScene);
+        document.getElementById('activeLocationPillText').textContent = loc.name;
+        document.getElementById('messageInput').placeholder = isScene
+          ? 'Ação com *asteriscos* ou fala...'
+          : (worldData.settings.narrations ? 'Message ou *ação*...' : 'Message');
+
+        // Render location drawer pills
+        var pillsBox = document.getElementById('locationDrawerPills');
+        clearNode(pillsBox);
+        worldData.locations.forEach(function (l) {
+          var b = el('button', 'px-2.5 py-1 rounded-full text-[11px] font-medium bg-white/5 hover:bg-white/10 border text-white/90', (l.access === 'private' ? '🔒 ' : '') + l.name);
+          b.type = 'button';
+          b.style.borderColor = l.color + '88';
+          b.addEventListener('click', function () {
+            worldData.currentLocation = l.id;
+            saveState();
+            injectSceneChangeMarker(activeChatId, l.id, worldData.currentTime, true);
+            locationDrawerOpen = false;
+            document.getElementById('locationDrawer').classList.add('hidden');
+            applyBodyTheme();
+            updateActiveChatUI();
+            renderMessages();
+            showToast('Local: ' + l.name);
+          });
+          pillsBox.appendChild(b);
+        });
+      }
+
+      // ================= RENDER MESSAGES + LONG-PRESS / RIGHT-CLICK =================
+      function renderMessages() {
+        if (!activeChatId) return;
+        var container = document.getElementById('chatContainer');
+        clearNode(container);
+
+        var loc = getLocationById(worldData.currentLocation);
+        var mode = getChatMode(activeChatId);
+        var topPill = el('div', 'flex justify-center mb-2');
+        topPill.appendChild(el('span', 'px-3 py-1 rounded-full text-[11px] font-medium bg-white/[0.06] text-[#8696a0]', worldData.currentTime + (mode === 'scene' ? ' · ' + loc.name : '')));
+        container.appendChild(topPill);
+
+        var msgs = getChatMessages(activeChatId);
+        var isGrp = isGroupChat(activeChatId);
+
+        msgs.forEach(function (msg, idx) {
+          if (msg._hidden) return;
+
+          if (msg.type === 'scene_break') {
+            var sb = el('div', 'flex justify-center my-3');
+            sb.appendChild(el('span', 'px-3.5 py-1 rounded-full text-[11px] font-medium bg-white/[0.08] border border-white/10 text-[#e9edef] text-center', '— ' + msg.label + ' —'));
+            container.appendChild(sb);
+            return;
+          }
+          if (msg.role === 'system') return;
+
+          var isUser = msg.role === 'user';
+          var group = el('div', 'flex flex-col ' + (isUser ? 'items-end' : 'items-start'));
+          var bubble = el('div', 'max-w-[82%] px-3.5 py-2.5 text-[14.5px] leading-relaxed shadow-sm cursor-pointer ' + (isUser ? 'bubble-out' : 'bubble-in'));
+
+          // Sender name in group chats or spawned encounters
+          if (!isUser && msg.senderId && worldData.characters[msg.senderId] && (isGrp || msg.senderId !== activeChatId)) {
+            var sender = worldData.characters[msg.senderId];
+            var nameTag = el('div', 'text-[11.5px] font-semibold mb-0.5', sender.name);
+            nameTag.style.color = sender.avatarColor;
+            bubble.appendChild(nameTag);
+          }
+
+          if (msg.image) {
+            var img = el('img', 'rounded-xl mb-1.5 max-h-64 w-auto object-cover cursor-pointer');
+            img.src = msg.image;
+            img.addEventListener('click', function (ev) {
+              ev.stopPropagation();
+              openLightbox(msg.image);
+            });
+            bubble.appendChild(img);
+          }
+
+          if (msg.text) {
+            var txtWrap = el('div', 'whitespace-pre-wrap break-words');
+            appendFormattedText(txtWrap, msg.text);
+            bubble.appendChild(txtWrap);
+          }
+
+          // Long-press (450ms) & Right-click for Context Menu
+          bubble.addEventListener('contextmenu', function (ev) {
+            ev.preventDefault();
+            openMsgContextMenu(idx);
+          });
+          bubble.addEventListener('touchstart', function () {
+            longPressTimer = setTimeout(function () { openMsgContextMenu(idx); }, 450);
+          }, { passive: true });
+          bubble.addEventListener('touchend', function () { clearTimeout(longPressTimer); });
+          bubble.addEventListener('touchmove', function () { clearTimeout(longPressTimer); });
+
+          var ts = el('div', 'flex items-center gap-1 text-[10.5px] text-[#8696a0] mt-1 px-1 ' + (isUser ? 'justify-end' : 'justify-start'));
+          ts.appendChild(el('span', '', msg.time || ''));
+          group.appendChild(bubble);
+          group.appendChild(ts);
+          container.appendChild(group);
+        });
+
+        container.scrollTop = container.scrollHeight;
+      }
+
+      // Safely renders *italic actions* without innerHTML injection
+      function appendFormattedText(parent, text) {
+        var parts = String(text).split(/(\*[^*]+\*)/g);
+        parts.forEach(function (part) {
+          if (part.length > 2 && part.charAt(0) === '*' && part.charAt(part.length - 1) === '*') {
+            var em = el('em', 'opacity-80 italic', part.slice(1, -1));
+            parent.appendChild(em);
+          } else if (part) {
+            parent.appendChild(document.createTextNode(part));
+          }
+        });
+      }
+
+      function openMsgContextMenu(idx) {
+        contextMsgIndex = idx;
+        var msgs = getChatMessages(activeChatId);
+        var m = msgs[idx];
+        if (!m) return;
+        document.getElementById('msgContextPreview').textContent = (m.text || '📷 Foto').slice(0, 60);
+        document.getElementById('msgContextBackdrop').classList.remove('hidden');
+      }
+
+      function closeMsgContextMenu() {
+        document.getElementById('msgContextBackdrop').classList.add('hidden');
+      }
+
+      // ================= SMART DEBOUNCE & SENDING =================
+      function clearDebounce() {
+        if (debounceTimer) {
+          clearTimeout(debounceTimer);
+          debounceTimer = null;
+        }
+        debouncePendingTexts = [];
+        document.getElementById('debounceBar').classList.add('hidden');
+        updateActionIcon();
+      }
+
+      function flushDebounceNow() {
+        if (!debounceTimer && !debouncePendingTexts.length) return;
+        clearTimeout(debounceTimer);
+        debounceTimer = null;
+        var combined = debouncePendingTexts.join('\n');
+        debouncePendingTexts = [];
+        document.getElementById('debounceBar').classList.add('hidden');
+        updateActionIcon();
+        triggerTurnAIReply(combined);
+      }
+
+      function sendUserMessage(overrideText) {
+        if (!activeChatId) return;
+        var ta = document.getElementById('messageInput');
+        var text = typeof overrideText === 'string' ? overrideText.trim() : ta.value.trim();
+        var imgObj = pendingImage;
+
+        // If input is empty & debounce is pending -> FORCE immediate reply!
+        if (!text && !imgObj) {
+          if (debounceTimer) flushDebounceNow();
+          return;
+        }
+
+        var msgs = getChatMessages(activeChatId);
+        msgs.push({
+          id: Date.now(),
+          role: 'user',
+          senderId: 'user',
+          type: 'text',
+          text: text,
+          image: imgObj ? imgObj.dataUrl : null,
+          imageRaw: imgObj ? { mimeType: imgObj.mimeType, base64: imgObj.base64 } : null,
+          time: nowTime(),
+          status: 'read'
+        });
+
+        ta.value = '';
+        ta.style.height = 'auto';
+        clearPendingImage();
+        saveState();
+        renderMessages();
+        playTone('send');
+
+        // Smart Debounce (~1.8s)
+        debouncePendingTexts.push(text || '(foto)');
+        if (debounceTimer) clearTimeout(debounceTimer);
+        document.getElementById('debounceBar').classList.remove('hidden');
+        updateActionIcon();
+        debounceTimer = setTimeout(flushDebounceNow, DEBOUNCE_MS);
+      }
+
+      // ================= UNIFIED buildSystemPrompt(charId, chatId) =================
+      function buildSystemPrompt(charId, chatId, extraCue) {
+        var c = worldData.characters[charId];
+        var s = worldData.settings;
+        var mode = getChatMode(chatId);
+        var loc = getLocationById(worldData.currentLocation);
+        var langMap = { 'en-US': 'American English', 'pt-BR': 'Brazilian Portuguese (PT-BR)', 'pt-PT': 'European Portuguese (PT-PT)' };
+
+        var coreLore = c.id === 'henrik'
+          ? ((s.personaLore && s.personaLore.trim()) ? s.personaLore.trim() : DEFAULT_HENRIK_LORE)
+          : ('You are ' + c.name + ' (' + c.role + ').\nTraits: ' + c.traits + '\nDynamics: ' + c.dynamics + '\nWhatsApp Style: ' + c.whatsappStyle);
+
+        var rels = worldData.relationships.filter(function (r) {
+          return r.a === charId || r.b === charId;
+        }).map(function (r) {
+          var otherId = r.a === charId ? r.b : r.a;
+          var otherName = worldData.characters[otherId] ? worldData.characters[otherId].name : otherId;
+          return '- ' + otherName + ': ' + r.desc;
+        }).join('\n');
+
+        // Shared memory filtered ONLY to events where charId participated
+        var shared = worldData.sharedMemory.filter(function (ev) {
+          return Array.isArray(ev.participants) && ev.participants.indexOf(charId) !== -1;
+        }).slice(-8).map(function (ev) {
+          return '- [' + ev.time + ' @ ' + ev.location + '] ' + ev.summary;
+        }).join('\n');
+
+        var st = c.characterState;
+        var stateBlock = 'Affection: ' + st.affection + '/100 | Trust: ' + st.trust + '/100 | Jealousy: ' + st.jealousy + '/100 | Stress: ' + st.stress + '/100 | Mood: ' + st.mood + (st.insideJokes ? ' | Inside Jokes: ' + st.insideJokes : '');
+
+        var groupBlock = '';
+        if (isGroupChat(chatId)) {
+          var g = worldData.groups[chatId];
+          var names = g.members.map(function (id) { return worldData.characters[id] ? worldData.characters[id].name : id; }).join(', ');
+          groupBlock = '\nGROUP CHAT: "' + g.name + '" (Members: ' + names + ').' + (g.npcNote ? ' ' + g.npcNote : '') + ' Write ONLY as ' + c.name + '. NEVER write lines for other characters.';
+        }
+
+        var modeBlock = mode === 'scene'
+          ? ('MODE: IN-PERSON ENCOUNTER at ' + loc.name + ' (' + loc.access + '). ' + loc.description + (loc.npcs.length ? ' Location NPCs: ' + loc.npcs.join('; ') + '.' : '') + ' Mix natural dialogue with sensory *actions* in asterisks. Intensity: ' + s.intensity + '.')
+          : ('MODE: WHATSAPP CHAT (apart). ' + (s.narrations ? 'Subtle *actions* allowed.' : 'CRITICAL: ZERO *asterisks*, ZERO actions. Write ONLY clean WhatsApp text messages in ' + c.name + '\'s voice.'));
+
+        var selfieRule = charId === 'henrik'
+          ? '\n- ONLY include [SELFIE: brief scene in English] if the user explicitly asks for a photo right now.'
+          : '';
+
+        return GLOBAL_WORLD_PROMPT + '\n\n' +
+          'CURRENT TIME: ' + worldData.currentTime + ' | LOCATION: ' + loc.name + '\n\n' +
+          'CHARACTER DOSSIER:\n' + coreLore + '\n' +
+          'DYNAMIC STATE: ' + stateBlock + '\n' +
+          'CORE MEMORIES (PERMANENT): ' + c.coreMemories + '\n' +
+          'PRIVATE MEMORY:\n' + (c.memory || '(Starting fresh.)') + '\n' +
+          (shared ? 'SHARED EVENTS YOU ATTENDED:\n' + shared + '\n' : '') +
+          (rels ? 'YOUR RELATIONSHIPS:\n' + rels + '\n' : '') +
+          'USER: ' + (s.userName ? s.userName + '. ' : '') + s.userBio + groupBlock + '\n\n' +
+          'RULES:\n' +
+          '- Reply in ' + (langMap[s.lang] || 'Portuguese') + '.\n' +
+          '- Length: ' + s.responseLength + ' | Initiative: ' + s.initiative + '.\n' +
+          '- STRICTLY NO em-dashes (—) or double hyphens (--).' + selfieRule + '\n' +
+          '- ' + modeBlock +
+          (extraCue ? '\n- SPECIAL CUE: ' + extraCue : '');
+      }
+
+      // ================= 1-CHARACTER-PER-CALL ENGINE =================
+      function pickSpeakersForTurn(chatId, lastUserText) {
+        if (!isGroupChat(chatId)) {
+          // Check if a spawned friend was mentioned by name in Encontro mode
+          var msgs = getChatMessages(chatId);
+          var lastBreak = msgs.slice().reverse().find(function (m) { return m.type === 'scene_break'; });
+          if (getChatMode(chatId) === 'scene' && lastBreak && Array.isArray(lastBreak.spawnedIds) && lastBreak.spawnedIds.length) {
+            var low = String(lastUserText || '').toLowerCase();
+            var mentionedSpawn = lastBreak.spawnedIds.find(function (id) {
+              return worldData.characters[id] && low.indexOf(worldData.characters[id].name.toLowerCase()) !== -1;
+            });
+            if (mentionedSpawn) return [mentionedSpawn, chatId];
+          }
+          return [chatId];
+        }
+
+        var members = worldData.groups[chatId].members.filter(function (id) { return Boolean(worldData.characters[id]); });
+        var lower = String(lastUserText || '').toLowerCase();
+        var mentioned = members.filter(function (id) {
+          return lower.indexOf(worldData.characters[id].name.toLowerCase()) !== -1;
+        });
+
+        if (mentioned.length >= 2) return mentioned.slice(0, 2);
+        if (mentioned.length === 1) {
+          var others = members.filter(function (id) { return id !== mentioned[0]; });
+          if (others.length && Math.random() < 0.45) {
+            return [mentioned[0], others[Math.floor(Math.random() * others.length)]];
+          }
+          return [mentioned[0]];
+        }
+
+        var shuffled = members.slice().sort(function () { return Math.random() - 0.5; });
+        var count = (members.length > 1 && Math.random() < 0.55) ? 2 : 1;
+        return shuffled.slice(0, count);
+      }
+
+      async function triggerContextualOpening(chatId) {
+        if (isBusy) return;
+        var speakerId = isGroupChat(chatId) ? worldData.groups[chatId].members[0] : chatId;
+        var cue = 'Inicia a conversa de forma natural e contextual com base na hora (' + worldData.currentTime + '), no local (' + getLocationById(worldData.currentLocation).name + ') e na tua memória/estado emocional. Não uses frases genéricas.';
+        isBusy = true;
+        document.getElementById('chatHeaderStatus').textContent = worldData.characters[speakerId].name + ' está a escrever...';
+        try {
+          var raw = await callAIForCharacter(speakerId, chatId, cue, getChatMode(chatId));
+          var parts = sanitizeReplyText(raw, getChatMode(chatId));
+          if (parts.length) {
+            getChatMessages(chatId).push({
+              id: Date.now(),
+              role: 'assistant',
+              senderId: speakerId,
+              type: 'text',
+              text: parts[0],
+              time: nowTime()
+            });
+            saveState();
+            renderMessages();
+            playTone('receive');
+          }
+        } catch (err) {
+          showToast('Erro ao abrir chat: ' + err.message);
+        } finally {
+          isBusy = false;
+          updateActiveChatUI();
+        }
+      }
+
+      async function triggerTurnAIReply(lastUserText) {
+        if (isBusy || !activeChatId) return;
+        var chatId = activeChatId;
+        var speakers = pickSpeakersForTurn(chatId, lastUserText);
+        var mode = getChatMode(chatId);
+
+        isBusy = true;
+        try {
+          for (var sIdx = 0; sIdx < speakers.length; sIdx++) {
+            var charId = speakers[sIdx];
+            if (activeChatId !== chatId) break;
+            document.getElementById('chatHeaderStatus').textContent = worldData.characters[charId].name + ' está a escrever...';
+
+            var rawReply = await callAIForCharacter(charId, chatId, '', mode);
+            var selfieMatch = rawReply.match(/\[SELFIE:\s*(.*?)\]/i);
+            var userAskedPhoto = /\b(photo|pic|selfie|foto|imagem|manda\s+uma|send\s+me\s+a\s+photo)\b/i.test(String(lastUserText));
+            var selfiePrompt = (charId === 'henrik' && selfieMatch && userAskedPhoto) ? selfieMatch[1] : null;
+
+            var parts = sanitizeReplyText(rawReply, mode);
+            for (var i = 0; i < parts.length; i++) {
+              if (i > 0) await sleep(Math.min(1300, Math.max(450, parts[i].length * 14)));
+              getChatMessages(chatId).push({
+                id: Date.now() + sIdx * 100 + i + 1,
+                role: 'assistant',
+                senderId: charId,
+                type: 'text',
+                text: parts[i],
+                time: nowTime()
+              });
+              saveState();
+              if (activeChatId === chatId) renderMessages();
+              playTone('receive');
+            }
+
+            if (selfiePrompt && (worldData.settings.geminiKey || '').trim()) {
+              document.getElementById('chatHeaderStatus').textContent = 'a enviar foto...';
+              var imgUrl = await generateHenrikSelfie(selfiePrompt);
+              if (imgUrl) {
+                getChatMessages(chatId).push({
+                  id: Date.now() + 999,
+                  role: 'assistant',
+                  senderId: 'henrik',
+                  type: 'image',
+                  image: imgUrl,
+                  text: '',
+                  time: nowTime()
+                });
+                saveState();
+                if (activeChatId === chatId) renderMessages();
+                playTone('receive');
+              }
+            }
+
+            if (sIdx < speakers.length - 1) await sleep(700);
+          }
+
+          // Auto-compact memory every 16 messages in 1-on-1 chats
+          if (worldData.settings.autoMemoryEnabled !== false && !isGroupChat(chatId) && getChatMessages(chatId).length % 16 === 0 && (worldData.settings.geminiKey || '').trim()) {
+            autoUpdateCharacterStateAndMemory(chatId, true);
+          }
+        } catch (err) {
+          console.error(err);
+          showToast('API Error: ' + (err.message || 'Verifica a chave em Settings'));
+        } finally {
+          isBusy = false;
+          updateActiveChatUI();
+        }
+      }
+
+      async function callAIForCharacter(charId, chatId, extraCue, mode) {
+        var s = worldData.settings;
+        var provider = s.provider;
+        var geminiKey = (s.geminiKey || '').trim();
+        var orKey = (s.openrouterKey || '').trim();
+        var hasKey = (provider === 'openrouter' && orKey) || (provider === 'gemini' && geminiKey);
+
+        if (!hasKey) {
+          await sleep(550);
+          var c = worldData.characters[charId];
+          showToast('Modo simulação (adiciona a API Key em Settings)');
+          if (mode === 'scene') {
+            return '*' + c.name + ' olha à volta em ' + getLocationById(worldData.currentLocation).name + '* Chegaste mesmo a horas.';
+          }
+          return charId === 'henrik' ? 'onde estás.' : ('Ei! ' + c.name + ' aqui. Tudo bem por aí?');
+        }
+
+        var sysPrompt = buildSystemPrompt(charId, chatId, extraCue);
+        var recent = getChatMessages(chatId).slice(-28);
+
+        if (provider === 'openrouter') {
+          var model = mode === 'scene'
+            ? (s.sceneModel || 'thedrummer/cydonia-24b-v4.1').trim()
+            : (s.chatModel || 'mistralai/mistral-small-24b-instruct-2501').trim();
+
+          var messages = [{ role: 'system', content: sysPrompt }];
+          recent.forEach(function (m) {
+            if (m.role === 'system') {
+              messages.push({ role: 'system', content: m.text });
+            } else if (m.role === 'user') {
+              messages.push({ role: 'user', content: m.text || '(sent a photo)' });
+            } else {
+              var isSelf = m.senderId === charId;
+              var senderName = worldData.characters[m.senderId] ? worldData.characters[m.senderId].name : 'Other';
+              messages.push({
+                role: isSelf ? 'assistant' : 'user',
+                content: isSelf ? (m.text || '(photo)') : ('[' + senderName + ']: ' + (m.text || '(photo)'))
+              });
+            }
+          });
+          if (messages.length === 1) {
+            messages.push({ role: 'user', content: '(Inicia a conversa agora.)' });
+          }
+
+          var res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
+            method: 'POST',
+            headers: { 'Authorization': 'Bearer ' + orKey, 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              model: model,
+              messages: messages,
+              repetition_penalty: Number(s.repPenalty || 1.06),
+              temperature: mode === 'scene' ? 0.75 : 0.72
+            })
+          });
+          if (!res.ok) {
+            var e = await res.json().catch(function () { return {}; });
+            throw new Error((e && e.error && e.error.message) || ('OpenRouter HTTP ' + res.status));
+          }
+          var data = await res.json();
+          var text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
+          if (!text) throw new Error('Resposta vazia do OpenRouter.');
+          return text;
+        } else {
+          var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + geminiKey;
+          var contents = recent.filter(function (m) { return !m._hidden; }).map(function (m) {
+            var parts = [];
+            var prefix = (m.role === 'assistant' && m.senderId !== charId && worldData.characters[m.senderId])
+              ? ('[' + worldData.characters[m.senderId].name + ']: ')
+              : '';
+            if (m.text) parts.push({ text: prefix + m.text });
+            if (m.imageRaw && m.role === 'user') {
+              parts.push({ inlineData: { mimeType: m.imageRaw.mimeType, data: m.imageRaw.base64 } });
+            }
+            return { role: (m.role === 'assistant' && m.senderId === charId) ? 'model' : 'user', parts: parts.length ? parts : [{ text: '...' }] };
+          });
+          if (!contents.length) contents.push({ role: 'user', parts: [{ text: '(Inicia a conversa agora.)' }] });
+
+          var gRes = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              systemInstruction: { parts: [{ text: sysPrompt }] },
+              contents: contents
+            })
+          });
+          if (!gRes.ok) {
+            var ge = await gRes.json().catch(function () { return {}; });
+            throw new Error((ge && ge.error && ge.error.message) || ('Gemini HTTP ' + gRes.status));
+          }
+          var gData = await gRes.json();
+          var gText = gData && gData.candidates && gData.candidates[0] && gData.candidates[0].content && gData.candidates[0].content.parts && gData.candidates[0].content.parts[0] && gData.candidates[0].content.parts[0].text;
+          if (!gText) throw new Error('Resposta vazia do Gemini.');
+          return gText;
+        }
+      }
+
+      // ================= DYNAMIC CHARACTER SHEET & MEMORY COMPACTION =================
+      function openCharSheet(charId) {
+        if (!worldData.characters[charId]) return;
+        activeSheetCharId = charId;
+        var c = worldData.characters[charId];
+        document.getElementById('sheetCharName').textContent = c.name + (c.locked ? ' 🔒' : '');
+        document.getElementById('sheetCharRole').textContent = c.role;
+
+        var body = document.getElementById('sheetBody');
+        clearNode(body);
+
+        var statsBox = el('div', 'bg-[#182229] p-3.5 rounded-2xl border border-white/5 space-y-2.5');
+        statsBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'Estado Emocional Dinâmico'));
+
+        [
+          { key: 'affection', label: 'Afeto' },
+          { key: 'trust', label: 'Confiança' },
+          { key: 'jealousy', label: 'Ciúmes' },
+          { key: 'stress', label: 'Stress' }
+        ].forEach(function (st) {
+          var row = el('div', 'space-y-1');
+          var top = el('div', 'flex justify-between text-[11px]');
+          top.appendChild(el('span', 'text-[#aebac1]', st.label));
+          var valEl = el('span', 'font-semibold text-white', String(c.characterState[st.key]));
+          top.appendChild(valEl);
+          row.appendChild(top);
+          var rng = el('input', 'w-full accent-[#00a884]');
+          rng.type = 'range';
+          rng.min = '0';
+          rng.max = '100';
+          rng.value = String(c.characterState[st.key]);
+          rng.id = 'sheet_' + st.key;
+          rng.addEventListener('input', function () { valEl.textContent = rng.value; });
+          row.appendChild(rng);
+          statsBox.appendChild(row);
+        });
+
+        var moodInp = el('input', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none');
+        moodInp.id = 'sheet_mood';
+        moodInp.value = c.characterState.mood || '';
+        moodInp.placeholder = 'Humor atual (ex.: Guarded, Relaxado...)';
+        statsBox.appendChild(el('label', 'block text-[11px] text-[#8696a0] pt-1', 'Humor Atual'));
+        statsBox.appendChild(moodInp);
+
+        var jokesInp = el('input', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none');
+        jokesInp.id = 'sheet_jokes';
+        jokesInp.value = c.characterState.insideJokes || '';
+        jokesInp.placeholder = 'Piadas internas / gatilhos recentes...';
+        statsBox.appendChild(el('label', 'block text-[11px] text-[#8696a0]', 'Piadas Internas'));
+        statsBox.appendChild(jokesInp);
+        body.appendChild(statsBox);
+
+        var coreBox = el('div', 'space-y-1');
+        coreBox.appendChild(el('label', 'block text-[11px] font-semibold text-amber-400', 'Core Memories (Protegidas da compactação)'));
+        var coreTa = el('textarea', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none border border-amber-500/30');
+        coreTa.id = 'sheet_core';
+        coreTa.rows = 3;
+        coreTa.value = c.coreMemories || '';
+        coreBox.appendChild(coreTa);
+        body.appendChild(coreBox);
+
+        var memBox = el('div', 'space-y-1');
+        memBox.appendChild(el('label', 'block text-[11px] text-[#8696a0]', 'Memória Privada Compactada'));
+        var memTa = el('textarea', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none');
+        memTa.id = 'sheet_memory';
+        memTa.rows = 4;
+        memTa.value = c.memory || '';
+        memBox.appendChild(memTa);
+        body.appendChild(memBox);
+
+        document.getElementById('charSheetModal').classList.remove('hidden');
+      }
+
+      async function autoUpdateCharacterStateAndMemory(charId, silent, refreshInfoModal) {
+        var geminiKey = (worldData.settings.geminiKey || '').trim();
+        if (!geminiKey) {
+          if (!silent) showToast('Adiciona a Gemini API Key em Settings para atualizar memória.');
+          return;
+        }
+        if (!silent) showToast('A compactar memória e estado...');
+        try {
+          var c = worldData.characters[charId];
+          var recent = getChatMessages(charId).slice(-28).filter(function (m) { return !m._hidden; });
+          var transcript = recent.map(function (m) { return (m.role === 'user' ? 'User' : c.name) + ': ' + (m.text || '[foto]'); }).join('\n');
+          var prompt = 'Consolidate existing private memory with recent chat into <= 180 words (bullet points). Do NOT overwrite permanent core facts. Return ONLY valid JSON: {"memory":"...","mood":"...","affection":70,"trust":60,"jealousy":20,"stress":30}\n\nExisting memory:\n' + (c.memory || '') + '\n\nRecent chat:\n' + transcript;
+          var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + geminiKey;
+          var res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ parts: [{ text: prompt }] }], generationConfig: { responseMimeType: 'application/json' } })
+          });
+          var data = await res.json();
+          var raw = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts[0] && data.candidates[0].content.parts[0].text;
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed.memory) c.memory = parsed.memory;
+            if (parsed.mood) c.characterState.mood = parsed.mood;
+            ['affection', 'trust', 'jealousy', 'stress'].forEach(function (k) {
+              if (typeof parsed[k] === 'number') c.characterState[k] = Math.max(0, Math.min(100, Math.round(parsed[k])));
+            });
+            saveState();
+            if (!silent) {
+              if (refreshInfoModal) openContactInfo(charId);
+              else openCharSheet(charId);
+              showToast('Estado e memória atualizados!');
+            }
+          }
+        } catch (e) {
+          if (!silent) showToast('Erro ao atualizar memória.');
+        }
+      }
+
+      // ================= SELFIES, MEDIA, VOICE & SOUNDS =================
+      async function generateHenrikSelfie(scenePrompt) {
+        var apiKey = (worldData.settings.geminiKey || '').trim();
+        if (!apiKey) return null;
+        var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-image:generateContent?key=' + apiKey;
+        var parts = [{ text: 'Realistic casual smartphone selfie of this exact man: ' + worldData.settings.appearance + '. Scene: ' + scenePrompt + '. Natural lighting.' }];
+        var refs = (worldData.settings.refPhotos && worldData.settings.refPhotos.length) ? worldData.settings.refPhotos : (worldData.settings.refPhoto ? [worldData.settings.refPhoto] : []);
+        refs.slice(0, 4).forEach(function (dataUrl) {
+          if (dataUrl && dataUrl.indexOf(',') !== -1) {
+            var sp = dataUrl.split(',');
+            var mime = (sp[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+            parts.push({ inlineData: { mimeType: mime, data: sp[1] } });
+          }
+        });
+        try {
+          var res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ contents: [{ role: 'user', parts: parts }], generationConfig: { responseModalities: ['IMAGE', 'TEXT'] } })
+          });
+          if (!res.ok) return null;
+          var data = await res.json();
+          var imgPart = data && data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts && data.candidates[0].content.parts.find(function (p) { return p.inlineData; });
+          return imgPart ? ('data:' + imgPart.inlineData.mimeType + ';base64,' + imgPart.inlineData.data) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function openMediaGallery() {
+        var items = [];
+        Object.keys(worldData.chats).forEach(function (cid) {
+          (worldData.chats[cid] || []).forEach(function (m) {
+            if (m.image) items.push(m);
+          });
+        });
+        items.reverse();
+        document.getElementById('mediaCount').textContent = items.length + ' foto' + (items.length === 1 ? '' : 's');
+        var grid = document.getElementById('mediaGrid');
+        var empty = document.getElementById('mediaEmpty');
+        clearNode(grid);
+        if (!items.length) {
+          grid.classList.add('hidden');
+          empty.classList.remove('hidden');
+        } else {
+          grid.classList.remove('hidden');
+          empty.classList.add('hidden');
+          items.forEach(function (m) {
+            var tile = el('div', 'relative aspect-square bg-[#182229] rounded-md overflow-hidden');
+            var img = el('img', 'w-full h-full object-cover cursor-pointer');
+            img.src = m.image;
+            img.addEventListener('click', function () { openLightbox(m.image); });
+            tile.appendChild(img);
+            grid.appendChild(tile);
+          });
+        }
+        document.getElementById('mediaModal').classList.remove('hidden');
+      }
+
+      function playTone(type) {
+        if (!worldData.settings.sounds) return;
+        try {
+          var Ctx = window.AudioContext || window.webkitAudioContext;
+          var ctx = new Ctx();
+          var osc = ctx.createOscillator();
+          var gain = ctx.createGain();
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          if (type === 'send') {
+            osc.frequency.setValueAtTime(520, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(760, ctx.currentTime + 0.06);
+            gain.gain.setValueAtTime(0.04, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.08);
+          } else {
+            osc.frequency.setValueAtTime(420, ctx.currentTime);
+            osc.frequency.exponentialRampToValueAtTime(600, ctx.currentTime + 0.09);
+            gain.gain.setValueAtTime(0.05, ctx.currentTime);
+            gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+          }
+          osc.start();
+          osc.stop(ctx.currentTime + 0.14);
+        } catch (e) {}
+      }
+
+      function initSpeechRecognition() {
+        var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SR) return;
+        recognition = new SR();
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+        recognition.onstart = function () { isRecording = true; document.getElementById('actionBtn').classList.add('recording-active'); };
+        recognition.onend = function () { isRecording = false; document.getElementById('actionBtn').classList.remove('recording-active'); };
+        recognition.onerror = function () { isRecording = false; document.getElementById('actionBtn').classList.remove('recording-active'); showToast('Erro ao captar voz.'); };
+        recognition.onresult = function (e) {
+          var t = e.results[0][0].transcript;
+          if (t) sendUserMessage(t);
+        };
+      }
+
+      function updateActionIcon() {
+        var hasContent = document.getElementById('messageInput').value.trim().length > 0 || Boolean(pendingImage) || Boolean(debounceTimer);
+        document.getElementById('micIcon').classList.toggle('hidden', hasContent);
+        document.getElementById('sendIcon').classList.toggle('hidden', !hasContent);
+      }
+
+      function clearPendingImage() {
+        pendingImage = null;
+        document.getElementById('imagePreviewBar').classList.add('hidden');
+        updateActionIcon();
+      }
+
+      function openLightbox(src) {
+        document.getElementById('lightboxImg').src = src;
+        document.getElementById('lightbox').classList.remove('hidden');
+      }
+
+      function showToast(msg) {
+        var t = document.getElementById('toast');
+        t.textContent = msg;
+        t.classList.remove('opacity-0');
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(function () { t.classList.add('opacity-0'); }, 2400);
+      }
+
+      // ================= SETTINGS & WORLD CONTROLS =================
+      function renderRefGallery() {
+        var box = document.getElementById('refGallery');
+        var prev = document.getElementById('refPreview');
+        var avatar = worldData.settings.refPhoto || (worldData.settings.refPhotos && worldData.settings.refPhotos[0]) || '';
+        if (prev) prev.src = avatar;
+        clearNode(box);
+        (worldData.settings.refPhotos || []).forEach(function (src, i) {
+          var wrap = el('div', 'relative w-12 h-12 rounded-lg overflow-hidden border border-white/10');
+          var img = el('img', 'w-full h-full object-cover cursor-pointer');
+          img.src = src;
+          img.addEventListener('click', function () { openLightbox(src); });
+          var rm = el('button', 'absolute top-0.5 right-0.5 w-4 h-4 rounded-full bg-black/75 text-white text-[10px] flex items-center justify-center', '×');
+          rm.type = 'button';
+          rm.addEventListener('click', function () {
+            var removed = worldData.settings.refPhotos.splice(i, 1)[0];
+            if (worldData.settings.refPhoto === removed) worldData.settings.refPhoto = worldData.settings.refPhotos[0] || '';
+            saveState();
+            renderRefGallery();
+          });
+          wrap.appendChild(img);
+          wrap.appendChild(rm);
+          box.appendChild(wrap);
+        });
+      }
+
+      function populateSettingsCharEditor(charId) {
+        var c = worldData.characters[charId];
+        if (!c) return;
+        document.getElementById('cfgWorldCharLockedMsg').classList.add('hidden');
+        document.getElementById('cfgWorldCharFields').classList.remove('hidden');
+        document.getElementById('cfgCharRole').value = c.role || '';
+        document.getElementById('cfgCharTraits').value = c.traits || '';
+        document.getElementById('cfgCharDynamics').value = c.dynamics || '';
+        document.getElementById('cfgCharWaStyle').value = c.whatsappStyle || '';
+      }
+
+      function populateSettingsLocEditor(locId) {
+        var l = getLocationById(locId);
+        if (!l) return;
+        document.getElementById('cfgLocAccess').value = l.access || 'public';
+        document.getElementById('cfgLocPeak').value = l.peakHours || '';
+        document.getElementById('cfgLocDesc').value = l.description || '';
+        document.getElementById('cfgLocNpcs').value = (l.npcs || []).join('\n');
+      }
+
+      function renderWorldSettingsTab() {
+        document.getElementById('cfgPlotEngine').checked = Boolean(worldData.plotEngineEnabled);
+        document.getElementById('cfgRandomSpawns').checked = worldData.settings.randomSpawnsEnabled !== false;
+        document.getElementById('cfgAutoMemory').checked = worldData.settings.autoMemoryEnabled !== false;
+
+        var charSel = document.getElementById('cfgWorldCharSelect');
+        var prevChar = charSel.value || 'lukas';
+        clearNode(charSel);
+        Object.keys(worldData.characters).forEach(function (cid) {
+          var c = worldData.characters[cid];
+          var opt = el('option', '', c.name + (c.locked ? ' 🔒' : '') + ' — ' + c.role);
+          opt.value = cid;
+          charSel.appendChild(opt);
+        });
+        charSel.value = worldData.characters[prevChar] ? prevChar : 'henrik';
+        populateSettingsCharEditor(charSel.value);
+
+        var locSel = document.getElementById('cfgWorldLocSelect');
+        var prevLoc = locSel.value || worldData.currentLocation;
+        clearNode(locSel);
+        worldData.locations.forEach(function (l) {
+          var opt = el('option', '', (l.access === 'private' ? '🔒 ' : (l.access === 'semipublic' ? '🔑 ' : '🌐 ')) + l.name);
+          opt.value = l.id;
+          locSel.appendChild(opt);
+        });
+        locSel.value = prevLoc;
+        populateSettingsLocEditor(locSel.value);
+      }
+
+      function openSettings() {
+        var s = worldData.settings;
+        document.getElementById('cfgProvider').value = s.provider;
+        document.getElementById('cfgGeminiKey').value = s.geminiKey;
+        document.getElementById('cfgOpenRouterKey').value = s.openrouterKey;
+        document.getElementById('cfgChatModel').value = s.chatModel;
+        document.getElementById('cfgSceneModel').value = s.sceneModel;
+        document.getElementById('cfgInitiative').value = s.initiative;
+        document.getElementById('cfgLength').value = s.responseLength;
+        document.getElementById('cfgIntensity').value = s.intensity;
+        document.getElementById('cfgRepPenalty').value = s.repPenalty;
+        document.getElementById('repPenaltyVal').textContent = Number(s.repPenalty).toFixed(2);
+        document.getElementById('cfgLang').value = s.lang;
+        document.getElementById('cfgPin').value = s.pin;
+        document.getElementById('cfgNarrations').checked = Boolean(s.narrations);
+        document.getElementById('cfgSounds').checked = Boolean(s.sounds);
+        document.getElementById('cfgPersonaLore').value = s.personaLore || DEFAULT_HENRIK_LORE;
+        document.getElementById('cfgAppearance').value = s.appearance;
+        document.getElementById('cfgUserName').value = s.userName;
+        document.getElementById('cfgUserBio').value = s.userBio;
+        document.getElementById('openrouterFields').classList.toggle('hidden', s.provider !== 'openrouter');
+        renderRefGallery();
+        renderWorldSettingsTab();
+        document.getElementById('settingsModal').classList.remove('hidden');
+      }
+
+      // ================= PIN PAD =================
+      function setupPinPad() {
+        var pad = document.getElementById('pinPad');
+        clearNode(pad);
+        ['1', '2', '3', '4', '5', '6', '7', '8', '9', '', '0', '⌫'].forEach(function (key) {
+          if (!key) {
+            pad.appendChild(el('div', 'h-16'));
+            return;
+          }
+          var b = el('button', 'h-16 rounded-full bg-[#1f2c34] active:bg-[#2a3942] text-xl font-medium text-[#e9edef]', key);
+          b.type = 'button';
+          b.addEventListener('click', function () {
+            if (key === '⌫') {
+              pinBuffer = pinBuffer.slice(0, -1);
+            } else if (pinBuffer.length < 4) {
+              pinBuffer += key;
+            }
+            document.querySelectorAll('#pinDots > div').forEach(function (dot, i) {
+              dot.classList.toggle('bg-[#00a884]', i < pinBuffer.length);
+              dot.classList.toggle('border-[#00a884]', i < pinBuffer.length);
+            });
+            if (pinBuffer.length === 4) {
+              if (pinBuffer === worldData.settings.pin) {
+                document.getElementById('pinScreen').classList.add('hidden');
+                pinBuffer = '';
+              } else {
+                document.getElementById('pinError').textContent = 'PIN incorreto';
+                setTimeout(function () {
+                  pinBuffer = '';
+                  document.querySelectorAll('#pinDots > div').forEach(function (dot) {
+                    dot.classList.remove('bg-[#00a884]', 'border-[#00a884]');
+                  });
+                }, 400);
+              }
+            }
+          });
+          pad.appendChild(b);
+        });
+      }
+
+      // ================= EVENT WIRING & INIT =================
+      window.addEventListener('load', function () {
+        loadAndMigrateState();
+        setupPinPad();
+        initSpeechRecognition();
+        renderChatList();
+
+        if (worldData.settings.pin && worldData.settings.pin.length === 4) {
+          document.getElementById('pinScreen').classList.remove('hidden');
+        }
+
+        // Home navigation
+        document.getElementById('nav-locations').addEventListener('click', function () { switchHomeTab('locations'); });
+        document.getElementById('nav-chats').addEventListener('click', function () { switchHomeTab('chats'); });
+        document.getElementById('nav-world').addEventListener('click', function () { switchHomeTab('world'); });
+        document.getElementById('btnQuickSettings').addEventListener('click', openSettings);
+        document.getElementById('searchChatsInput').addEventListener('input', renderChatList);
+
+        document.querySelectorAll('#filterPillsBar button').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            listFilter = btn.getAttribute('data-filter');
+            document.querySelectorAll('#filterPillsBar button').forEach(function (b) { b.classList.toggle('active', b === btn); });
+            renderChatList();
+          });
+        });
+
+        // Contact Info Modal close
+        document.getElementById('btnCloseContactInfo').addEventListener('click', function () {
+          document.getElementById('contactInfoModal').classList.add('hidden');
+        });
+        document.getElementById('contactInfoModal').addEventListener('click', function (e) {
+          if (e.target.id === 'contactInfoModal') document.getElementById('contactInfoModal').classList.add('hidden');
+        });
+
+        // New Custom Group Modal
+        document.getElementById('btnNewGroup').addEventListener('click', function () {
+          document.getElementById('newGroupName').value = '';
+          var box = document.getElementById('newGroupMembers');
+          clearNode(box);
+          Object.keys(worldData.characters).forEach(function (cid) {
+            var c = worldData.characters[cid];
+            var lbl = el('label', 'flex items-center gap-2 p-2 rounded-xl bg-[#1f2c34] text-xs text-white cursor-pointer');
+            var cb = el('input', 'accent-[#00a884]');
+            cb.type = 'checkbox';
+            cb.value = cid;
+            lbl.appendChild(cb);
+            lbl.appendChild(document.createTextNode(c.name));
+            box.appendChild(lbl);
+          });
+          document.getElementById('newGroupModal').classList.remove('hidden');
+        });
+        document.getElementById('btnCancelGroup').addEventListener('click', function () { document.getElementById('newGroupModal').classList.add('hidden'); });
+        document.getElementById('btnSaveGroup').addEventListener('click', function () {
+          var name = document.getElementById('newGroupName').value.trim();
+          var checked = Array.from(document.querySelectorAll('#newGroupMembers input:checked')).map(function (i) { return i.value; });
+          if (!name || checked.length < 2) {
+            showToast('Dá um nome e escolhe pelo menos 2 membros.');
+            return;
+          }
+          var gid = 'group_' + Date.now().toString(36);
+          worldData.groups[gid] = { id: gid, name: name, subtitle: checked.length + ' membros', members: checked, color: '#00a884' };
+          saveState();
+          document.getElementById('newGroupModal').classList.add('hidden');
+          renderChatList();
+          showToast('Grupo "' + name + '" criado!');
+        });
+
+        // Active Chat controls
+        document.getElementById('btnBackHome').addEventListener('click', backToHome);
+        document.getElementById('compactModeBtn').addEventListener('click', function () {
+          setActiveChatMode(getChatMode(activeChatId) === 'chat' ? 'scene' : 'chat');
+        });
+        document.getElementById('btnEndScene').addEventListener('click', function () { setActiveChatMode('chat'); });
+        document.getElementById('btnLocationDrawer').addEventListener('click', function () {
+          locationDrawerOpen = !locationDrawerOpen;
+          document.getElementById('locationDrawer').classList.toggle('hidden', !locationDrawerOpen);
+          document.getElementById('locationChevron').textContent = locationDrawerOpen ? '▴' : '▾';
+        });
+        document.getElementById('chatHeaderProfileBtn').addEventListener('click', function () {
+          if (activeChatId) openContactInfo(activeChatId);
+        });
+
+        // Quick Menu
+        document.getElementById('btnQuickMenu').addEventListener('click', function (e) {
+          e.stopPropagation();
+          document.getElementById('quickMenu').classList.toggle('hidden');
+        });
+        document.addEventListener('click', function (e) {
+          var qm = document.getElementById('quickMenu');
+          if (!qm.classList.contains('hidden') && !e.target.closest('#quickMenu')) qm.classList.add('hidden');
+        });
+
+        function openSceneJump() {
+          var sel = document.getElementById('jumpLocSelect');
+          clearNode(sel);
+          worldData.locations.forEach(function (l) {
+            var opt = el('option', '', (l.access === 'private' ? '🔒 ' : '') + l.name);
+            opt.value = l.id;
+            if (l.id === worldData.currentLocation) opt.selected = true;
+            sel.appendChild(opt);
+          });
+          document.getElementById('jumpTimeInput').value = worldData.currentTime;
+          document.getElementById('jumpPeriodNight').checked = worldData.timePeriod === 'night';
+          document.getElementById('sceneJumpModal').classList.remove('hidden');
+        }
+        document.getElementById('qmSceneJump').addEventListener('click', function () { document.getElementById('quickMenu').classList.add('hidden'); openSceneJump(); });
+        document.getElementById('btnStripTimeJump').addEventListener('click', openSceneJump);
+        document.getElementById('btnCancelJump').addEventListener('click', function () { document.getElementById('sceneJumpModal').classList.add('hidden'); });
+        document.getElementById('btnConfirmJump').addEventListener('click', function () {
+          worldData.currentLocation = document.getElementById('jumpLocSelect').value;
+          worldData.currentTime = document.getElementById('jumpTimeInput').value.trim() || worldData.currentTime;
+          worldData.timePeriod = document.getElementById('jumpPeriodNight').checked ? 'night' : 'day';
+          saveState();
+          document.getElementById('sceneJumpModal').classList.add('hidden');
+          if (activeChatId) {
+            injectSceneChangeMarker(activeChatId, worldData.currentLocation, worldData.currentTime, getChatMode(activeChatId) === 'scene');
+            applyBodyTheme();
+            updateActiveChatUI();
+            renderMessages();
+          }
+          showToast('Cena atualizada!');
+        });
+
+        document.getElementById('qmCharSheet').addEventListener('click', function () {
+          document.getElementById('quickMenu').classList.add('hidden');
+          if (activeChatId && !isGroupChat(activeChatId)) openCharSheet(activeChatId);
+          else showToast('Abre um chat 1-a-1 para ver a ficha do personagem.');
+        });
+        document.getElementById('qmMedia').addEventListener('click', function () { document.getElementById('quickMenu').classList.add('hidden'); openMediaGallery(); });
+        document.getElementById('qmBreakLoop').addEventListener('click', function () {
+          document.getElementById('quickMenu').classList.add('hidden');
+          if (!activeChatId) return;
+          var msgs = getChatMessages(activeChatId);
+          msgs.splice(-Math.min(4, msgs.length));
+          saveState();
+          renderMessages();
+          showToast('Últimas 4 mensagens removidas!');
+        });
+        document.getElementById('qmClearChat').addEventListener('click', function () {
+          document.getElementById('quickMenu').classList.add('hidden');
+          if (!activeChatId) return;
+          worldData.chats[activeChatId] = [];
+          saveState();
+          renderMessages();
+          triggerContextualOpening(activeChatId);
+        });
+        document.getElementById('qmSettings').addEventListener('click', function () { document.getElementById('quickMenu').classList.add('hidden'); openSettings(); });
+
+        // Message Context Menu actions
+        document.getElementById('msgContextBackdrop').addEventListener('click', function (e) {
+          if (e.target.id === 'msgContextBackdrop') closeMsgContextMenu();
+        });
+        document.getElementById('ctxCopy').addEventListener('click', function () {
+          var m = getChatMessages(activeChatId)[contextMsgIndex];
+          closeMsgContextMenu();
+          if (!m || !m.text) return;
+          var ta = document.createElement('textarea');
+          ta.value = m.text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); showToast('Copiado!'); } catch (e) {}
+          document.body.removeChild(ta);
+        });
+        document.getElementById('ctxDelete').addEventListener('click', function () {
+          getChatMessages(activeChatId).splice(contextMsgIndex, 1);
+          saveState();
+          closeMsgContextMenu();
+          renderMessages();
+          showToast('Mensagem apagada');
+        });
+        document.getElementById('ctxEdit').addEventListener('click', function () {
+          var m = getChatMessages(activeChatId)[contextMsgIndex];
+          closeMsgContextMenu();
+          if (!m) return;
+          document.getElementById('editMsgTextarea').value = m.text || '';
+          document.getElementById('editMsgModal').classList.remove('hidden');
+        });
+        document.getElementById('btnCancelEditMsg').addEventListener('click', function () { document.getElementById('editMsgModal').classList.add('hidden'); });
+        document.getElementById('btnSaveEditMsg').addEventListener('click', function () {
+          var m = getChatMessages(activeChatId)[contextMsgIndex];
+          if (m) {
+            m.text = document.getElementById('editMsgTextarea').value.trim();
+            saveState();
+            renderMessages();
+          }
+          document.getElementById('editMsgModal').classList.add('hidden');
+          showToast('Mensagem editada');
+        });
+        document.getElementById('ctxRegen').addEventListener('click', function () {
+          closeMsgContextMenu();
+          if (isBusy) return;
+          var msgs = getChatMessages(activeChatId);
+          msgs.splice(contextMsgIndex);
+          saveState();
+          renderMessages();
+          triggerTurnAIReply('');
+        });
+
+        // Input, Debounce, Voice & Images
+        var ta = document.getElementById('messageInput');
+        ta.addEventListener('input', function () {
+          ta.style.height = 'auto';
+          ta.style.height = Math.min(ta.scrollHeight, 96) + 'px';
+          if (debounceTimer) {
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(flushDebounceNow, DEBOUNCE_MS);
+          }
+          updateActionIcon();
+        });
+        ta.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' && !e.shiftKey && window.innerWidth > 640) {
+            e.preventDefault();
+            sendUserMessage();
+          }
+        });
+        document.getElementById('btnForceSendNow').addEventListener('click', flushDebounceNow);
+        document.getElementById('actionBtn').addEventListener('click', function () {
+          var hasText = ta.value.trim().length > 0 || Boolean(pendingImage);
+          if (hasText) {
+            sendUserMessage();
+          } else if (debounceTimer) {
+            flushDebounceNow();
+          } else {
+            if (!recognition) { showToast('Voz não suportada neste navegador.'); return; }
+            if (isRecording) recognition.stop();
+            else { recognition.lang = worldData.settings.lang || 'pt-PT'; recognition.start(); }
+          }
+        });
+
+        document.getElementById('btnAttachImg').addEventListener('click', function () { document.getElementById('imageFileInput').click(); });
+        document.getElementById('imageFileInput').addEventListener('change', function (e) {
+          var file = e.target.files[0];
+          if (!file) return;
+          var reader = new FileReader();
+          reader.onload = function () {
+            var sp = reader.result.split(',');
+            var mime = (sp[0].match(/:(.*?);/) || [])[1] || 'image/jpeg';
+            pendingImage = { mimeType: mime, base64: sp[1], dataUrl: reader.result };
+            document.getElementById('imagePreviewThumb').src = reader.result;
+            document.getElementById('imagePreviewBar').classList.remove('hidden');
+            updateActionIcon();
+          };
+          reader.readAsDataURL(file);
+          e.target.value = '';
+        });
+        document.getElementById('btnClearImg').addEventListener('click', clearPendingImage);
+        document.getElementById('btnSelfie').addEventListener('click', function () {
+          sendUserMessage('Manda-me uma foto tua agora');
+        });
+
+        // Modals close & Character Sheet
+        document.getElementById('btnCloseLaunch').addEventListener('click', function () { document.getElementById('launchEncounterModal').classList.add('hidden'); });
+        document.getElementById('btnCloseMedia').addEventListener('click', function () { document.getElementById('mediaModal').classList.add('hidden'); });
+        document.getElementById('lightbox').addEventListener('click', function () { document.getElementById('lightbox').classList.add('hidden'); });
+        document.getElementById('btnCloseSheet').addEventListener('click', function () { document.getElementById('charSheetModal').classList.add('hidden'); });
+        document.getElementById('btnSaveSheet').addEventListener('click', function () {
+          if (!activeSheetCharId) return;
+          var c = worldData.characters[activeSheetCharId];
+          ['affection', 'trust', 'jealousy', 'stress'].forEach(function (k) {
+            c.characterState[k] = Number(document.getElementById('sheet_' + k).value);
+          });
+          c.characterState.mood = document.getElementById('sheet_mood').value.trim() || c.characterState.mood;
+          c.characterState.insideJokes = document.getElementById('sheet_jokes').value.trim();
+          c.coreMemories = document.getElementById('sheet_core').value.trim();
+          c.memory = document.getElementById('sheet_memory').value.trim();
+          saveState();
+          updateActiveChatUI();
+          document.getElementById('charSheetModal').classList.add('hidden');
+          showToast('Ficha guardada!');
+        });
+        document.getElementById('btnAutoUpdateSheet').addEventListener('click', function () {
+          if (activeSheetCharId) autoUpdateCharacterStateAndMemory(activeSheetCharId, false);
+        });
+
+        // Settings Modal
+        document.getElementById('btnCloseSettings').addEventListener('click', function () { document.getElementById('settingsModal').classList.add('hidden'); });
+        document.getElementById('cfgProvider').addEventListener('change', function () {
+          document.getElementById('openrouterFields').classList.toggle('hidden', this.value !== 'openrouter');
+        });
+        document.getElementById('cfgRepPenalty').addEventListener('input', function () {
+          document.getElementById('repPenaltyVal').textContent = Number(this.value).toFixed(2);
+        });
+        document.querySelectorAll('[data-stab]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            var tab = btn.getAttribute('data-stab');
+            ['ai', 'char', 'world', 'mem'].forEach(function (t) {
+              document.getElementById('tab-' + t).classList.toggle('hidden', t !== tab);
+              document.getElementById('tabBtn-' + t).className = t === tab
+                ? 'flex-1 py-3 text-[#00a884] border-b-2 border-[#00a884]'
+                : 'flex-1 py-3 text-[#8696a0] border-b-2 border-transparent';
+            });
+            if (tab === 'world') renderWorldSettingsTab();
+          });
+        });
+
+        // Settings -> Mundo & Plots controls
+        document.getElementById('cfgWorldCharSelect').addEventListener('change', function () {
+          populateSettingsCharEditor(this.value);
+        });
+        document.getElementById('cfgBtnSaveChar').addEventListener('click', function () {
+          var cid = document.getElementById('cfgWorldCharSelect').value;
+          var c = worldData.characters[cid];
+          if (!c) return;
+          c.role = document.getElementById('cfgCharRole').value.trim() || c.role;
+          c.traits = document.getElementById('cfgCharTraits').value.trim();
+          c.dynamics = document.getElementById('cfgCharDynamics').value.trim();
+          c.whatsappStyle = document.getElementById('cfgCharWaStyle').value.trim();
+          saveState();
+          renderChatList();
+          showToast(c.name + ' atualizado!');
+        });
+        document.getElementById('cfgBtnOpenCharInfo').addEventListener('click', function () {
+          var cid = document.getElementById('cfgWorldCharSelect').value;
+          if (cid) openContactInfo(cid);
+        });
+        document.getElementById('cfgBtnOpenCharSheet').addEventListener('click', function () {
+          var cid = document.getElementById('cfgWorldCharSelect').value;
+          if (cid) {
+            document.getElementById('settingsModal').classList.add('hidden');
+            openCharSheet(cid);
+          }
+        });
+
+        document.getElementById('cfgWorldLocSelect').addEventListener('change', function () {
+          populateSettingsLocEditor(this.value);
+        });
+        document.getElementById('cfgBtnSaveLoc').addEventListener('click', function () {
+          var lid = document.getElementById('cfgWorldLocSelect').value;
+          var l = getLocationById(lid);
+          if (!l) return;
+          l.access = document.getElementById('cfgLocAccess').value;
+          l.peakHours = document.getElementById('cfgLocPeak').value.trim() || l.peakHours;
+          l.description = document.getElementById('cfgLocDesc').value.trim();
+          l.npcs = document.getElementById('cfgLocNpcs').value.split('\n').map(function (x) { return x.trim(); }).filter(Boolean);
+          saveState();
+          if (activeHomeTab === 'locations') renderLocationsTab();
+          if (activeChatId) updateActiveChatUI();
+          showToast('Local "' + l.name + '" guardado!');
+        });
+
+        document.getElementById('cfgBtnAdvanceTime').addEventListener('click', advanceWorldTimeAndMaybeSpark);
+        document.getElementById('cfgBtnPlotA').addEventListener('click', function () { triggerWorldPlotEvent('A-Plot'); });
+        document.getElementById('cfgBtnPlotB').addEventListener('click', function () { triggerWorldPlotEvent('B-Plot'); });
+        document.getElementById('cfgBtnPlotC').addEventListener('click', function () { triggerWorldPlotEvent('C-Plot'); });
+        document.getElementById('cfgBtnAddCustomPlot').addEventListener('click', function () {
+          var inp = document.getElementById('cfgCustomPlotSummary');
+          var txt = inp.value.trim();
+          if (!txt) { showToast('Escreve um resumo para o evento.'); return; }
+          var allIds = Object.keys(worldData.characters);
+          addSharedEvent('[Custom] ' + txt, allIds, getLocationById(worldData.currentLocation).name);
+          inp.value = '';
+          if (activeHomeTab === 'world') renderWorldTab();
+          showToast('Evento adicionado ao World Log!');
+        });
+
+        document.getElementById('btnResetHenrikLore').addEventListener('click', function () {
+          document.getElementById('cfgPersonaLore').value = DEFAULT_HENRIK_LORE;
+          showToast('Dossiê padrão restaurado (clica em Save)');
+        });
+        document.getElementById('btnAddRefPhotos').addEventListener('click', function () { document.getElementById('refFileInput').click(); });
+        document.getElementById('refFileInput').addEventListener('change', function (e) {
+          var files = Array.from(e.target.files || []);
+          if (!Array.isArray(worldData.settings.refPhotos)) worldData.settings.refPhotos = [];
+          var slots = 4 - worldData.settings.refPhotos.length;
+          files.slice(0, Math.max(0, slots)).forEach(function (file) {
+            var r = new FileReader();
+            r.onload = function () {
+              worldData.settings.refPhotos.push(r.result);
+              if (!worldData.settings.refPhoto) worldData.settings.refPhoto = r.result;
+              saveState();
+              renderRefGallery();
+            };
+            r.readAsDataURL(file);
+          });
+          e.target.value = '';
+        });
+
+        document.getElementById('btnGenProfile').addEventListener('click', async function () {
+          if (!(worldData.settings.geminiKey || '').trim()) { showToast('Adiciona a Gemini API Key primeiro.'); return; }
+          this.textContent = 'Generating...';
+          this.disabled = true;
+          try {
+            var imgUrl = await generateHenrikSelfie('Close-up portrait headshot, dark moody background, calm confident half-smile, dark shirt.');
+            if (imgUrl) {
+              worldData.settings.refPhoto = imgUrl;
+              saveState();
+              renderRefGallery();
+              showToast('Foto de perfil gerada!');
+            }
+          } finally {
+            this.textContent = 'Generate Profile Pic';
+            this.disabled = false;
+          }
+        });
+
+        document.getElementById('btnSaveSettings').addEventListener('click', function () {
+          var s = worldData.settings;
+          s.provider = document.getElementById('cfgProvider').value;
+          s.geminiKey = document.getElementById('cfgGeminiKey').value.trim();
+          s.openrouterKey = document.getElementById('cfgOpenRouterKey').value.trim();
+          s.chatModel = document.getElementById('cfgChatModel').value.trim() || 'mistralai/mistral-small-24b-instruct-2501';
+          s.sceneModel = document.getElementById('cfgSceneModel').value.trim() || 'thedrummer/cydonia-24b-v4.1';
+          s.initiative = document.getElementById('cfgInitiative').value;
+          s.responseLength = document.getElementById('cfgLength').value;
+          s.intensity = document.getElementById('cfgIntensity').value;
+          s.repPenalty = Number(document.getElementById('cfgRepPenalty').value) || 1.06;
+          s.lang = document.getElementById('cfgLang').value;
+          s.pin = document.getElementById('cfgPin').value.replace(/\D/g, '').slice(0, 4);
+          s.narrations = document.getElementById('cfgNarrations').checked;
+          s.sounds = document.getElementById('cfgSounds').checked;
+          s.personaLore = document.getElementById('cfgPersonaLore').value.trim() || DEFAULT_HENRIK_LORE;
+          s.appearance = document.getElementById('cfgAppearance').value.trim();
+          s.userName = document.getElementById('cfgUserName').value.trim();
+          s.userBio = document.getElementById('cfgUserBio').value.trim();
+          worldData.plotEngineEnabled = document.getElementById('cfgPlotEngine').checked;
+          s.randomSpawnsEnabled = document.getElementById('cfgRandomSpawns').checked;
+          s.autoMemoryEnabled = document.getElementById('cfgAutoMemory').checked;
+          saveState();
+          document.getElementById('settingsModal').classList.add('hidden');
+          renderChatList();
+          if (activeHomeTab === 'world') renderWorldTab();
+          if (activeChatId) updateActiveChatUI();
+          showToast('Settings guardadas!');
+        });
+
+        document.getElementById('btnExportJson').addEventListener('click', function () {
+          var blob = new Blob([JSON.stringify(worldData, null, 2)], { type: 'application/json' });
+          var a = document.createElement('a');
+          a.href = URL.createObjectURL(blob);
+          a.download = 'henrik-world-v9-' + new Date().toISOString().slice(0, 10) + '.json';
+          a.click();
+        });
+        document.getElementById('btnImportJson').addEventListener('click', function () { document.getElementById('importFile').click(); });
+        document.getElementById('importFile').addEventListener('change', function (e) {
+          var file = e.target.files[0];
+          if (!file) return;
+          var r = new FileReader();
+          r.onload = function () {
+            try {
+              var parsed = JSON.parse(r.result);
+              if (parsed && parsed.characters && parsed.locations) {
+                worldData = parsed;
+                saveState();
+                renderChatList();
+                document.getElementById('settingsModal').classList.add('hidden');
+                showToast('Backup importado!');
+              } else {
+                showToast('JSON incompatível.');
+              }
+            } catch (err) {
+              showToast('Ficheiro JSON inválido.');
+            }
+          };
+          r.readAsText(file);
+          e.target.value = '';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
