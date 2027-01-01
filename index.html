@@ -259,7 +259,7 @@
       <header class="safe-top px-5 pt-5 pb-3 flex items-center justify-between shrink-0">
         <div>
           <h1 id="homeTitle" class="text-[26px] font-bold tracking-tight text-[#e9edef] leading-tight">Chats</h1>
-          <p id="homeWorldClock" class="text-[11.5px] text-[#8696a0] mt-0.5">Sábado, 23:15 · The Ether</p>
+          <p id="homeWorldClock" class="text-[11.5px] text-[#8696a0] mt-0.5">Saturday, 23:15 · The Ether</p>
         </div>
         <div class="flex items-center gap-2">
           <button id="btnQuickSettings" type="button" title="Settings" class="w-9 h-9 rounded-full bg-[#1f2c34] hover:bg-[#2a3942] text-[#aebac1] flex items-center justify-center transition">
@@ -1436,7 +1436,7 @@
               }
             }
             saveState();
-            setTimeout(function () { showToast('Dados do Henrik migrados para v9!'); }, 600);
+            setTimeout(function () { showToast('Henrik data migrated to v9!'); }, 600);
           }
         } catch (err) {
           console.warn('Migration warning:', err);
@@ -1448,7 +1448,7 @@
         try {
           localStorage.setItem(NEW_STORAGE_KEY, JSON.stringify(worldData));
         } catch (e) {
-          showToast('Storage cheio (tenta remover fotos grandes).');
+          showToast('Storage full (try removing large photos).');
         }
       }
 
@@ -1567,15 +1567,15 @@
         if (isGrp) {
           var g = worldData.groups[id];
           document.getElementById('infoTitle').textContent = g.name;
-          document.getElementById('infoSubtitle').textContent = 'Grupo · ' + g.subtitle;
+          document.getElementById('infoSubtitle').textContent = 'Group · ' + g.subtitle;
 
           var gDisc = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/10 space-y-2');
-          gDisc.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'ℹ️ Sobre este Grupo'));
+          gDisc.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'ℹ️ About this Group'));
           gDisc.appendChild(el('p', 'text-[#e9edef] leading-relaxed', g.subtitle + (g.npcNote ? ' — ' + g.npcNote : '')));
           body.appendChild(gDisc);
 
           var mBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/5 space-y-2');
-          mBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#8696a0]', 'Membros (toca para ver história)'));
+          mBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#8696a0]', 'Members (tap to view story)'));
           var mWrap = el('div', 'flex flex-wrap gap-1.5');
           (g.members || []).forEach(function (mid) {
             var ch = worldData.characters[mid];
@@ -1588,7 +1588,7 @@
           mBox.appendChild(mWrap);
           body.appendChild(mBox);
 
-          var btnChatG = el('button', 'w-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-semibold py-2.5 rounded-xl text-xs', '💬 Abrir Grupo');
+          var btnChatG = el('button', 'w-full bg-[#00a884] hover:bg-[#06cf9c] text-[#0b141a] font-semibold py-2.5 rounded-xl text-xs', '💬 Open Group');
           btnChatG.type = 'button';
           btnChatG.addEventListener('click', function () {
             document.getElementById('contactInfoModal').classList.add('hidden');
@@ -1603,20 +1603,20 @@
 
           // Disclaimer / História Base
           var discBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-[#00a884]/25 space-y-2');
-          discBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'ℹ️ Disclaimer · Quem é ' + c.name));
+          discBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'ℹ️ Disclaimer · Who is ' + c.name));
           if (c.id === 'henrik') {
-            discBox.appendChild(el('p', 'text-[#e9edef] leading-relaxed', 'Henrik Lindholm, 38 anos (Estocolmo). Ex-lutador profissional de MMA, hoje dono do clube The Ether e morador do Henrik\'s Loft. Cortou laços com o pai frio, protege e salva constantemente o irmão mais novo Lukas e confia no melhor amigo Martin.'));
+            discBox.appendChild(el('p', 'text-[#e9edef] leading-relaxed', 'Henrik Lindholm, 38 (Stockholm). Former professional MMA fighter, now owner of The Ether club and living at Henrik\'s Loft. Cut ties with his cold father, constantly protects and bails out his younger brother Lukas, and trusts his best friend Martin.'));
           }
           discBox.appendChild(el('p', 'text-[#e9edef] leading-relaxed', c.dynamics));
-          discBox.appendChild(el('div', 'text-[11px] text-[#aebac1] pt-1', 'Traços: ' + c.traits));
-          discBox.appendChild(el('div', 'text-[11px] text-[#8696a0]', 'No WhatsApp: ' + c.whatsappStyle));
+          discBox.appendChild(el('div', 'text-[11px] text-[#aebac1] pt-1', 'Traits: ' + c.traits));
+          discBox.appendChild(el('div', 'text-[11px] text-[#8696a0]', 'On WhatsApp: ' + c.whatsappStyle));
           body.appendChild(discBox);
 
           // Relações com outros personagens
           var rels = worldData.relationships.filter(function (r) { return r.a === id || r.b === id; });
           if (rels.length) {
             var relBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/5 space-y-1.5');
-            relBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#8696a0]', '🔗 Ligações no Mundo'));
+            relBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#8696a0]', '🔗 World Connections'));
             rels.forEach(function (r) {
               var otherId = r.a === id ? r.b : r.a;
               var otherName = worldData.characters[otherId] ? worldData.characters[otherId].name : otherId;
@@ -1628,14 +1628,14 @@
           // Estado & Memória Viva (atualiza com o tempo)
           var st = c.characterState || { affection: 50, trust: 50, jealousy: 0, stress: 0, mood: 'Normal', insideJokes: '' };
           var memBox = el('div', 'p-3.5 rounded-2xl bg-[#182229] border border-white/5 space-y-2.5');
-          memBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-amber-400', '🧠 História Atual & Memória (Evolui com o tempo)'));
+          memBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-amber-400', '🧠 Current Story & Memory (Evolves over time)'));
 
           var pills = el('div', 'flex flex-wrap gap-1.5');
           [
-            'Humor: ' + st.mood,
-            'Afeto ' + st.affection + '%',
-            'Confiança ' + st.trust + '%',
-            'Ciúmes ' + st.jealousy + '%',
+            'Mood: ' + st.mood,
+            'Affection ' + st.affection + '%',
+            'Trust ' + st.trust + '%',
+            'Jealousy ' + st.jealousy + '%',
             'Stress ' + st.stress + '%'
           ].forEach(function (txt) {
             pills.appendChild(el('span', 'px-2 py-0.5 rounded-full bg-[#1f2c34] text-[10.5px] text-[#e9edef]', txt));
@@ -1643,16 +1643,16 @@
           memBox.appendChild(pills);
 
           if (st.insideJokes) {
-            memBox.appendChild(el('div', 'text-[11px] text-[#00a884]', 'Piadas internas: ' + st.insideJokes));
+            memBox.appendChild(el('div', 'text-[11px] text-[#00a884]', 'Inside jokes: ' + st.insideJokes));
           }
 
           if (c.coreMemories) {
-            memBox.appendChild(el('div', 'text-[11px] text-amber-200/90 leading-relaxed pt-1 border-t border-white/5', 'Fatos fixos: ' + c.coreMemories));
+            memBox.appendChild(el('div', 'text-[11px] text-amber-200/90 leading-relaxed pt-1 border-t border-white/5', 'Core facts: ' + c.coreMemories));
           }
 
           var memTxt = (c.memory || '').trim();
           memBox.appendChild(el('div', 'text-[11.5px] text-[#e9edef] leading-relaxed whitespace-pre-wrap pt-1 border-t border-white/5',
-            memTxt ? ('O que aconteceu até agora:\n' + memTxt) : 'Ainda sem memórias recentes registadas — conforme conversam, a história vai sendo atualizada aqui.'
+            memTxt ? ('What happened so far:\n' + memTxt) : 'No recent memories logged yet — as you chat, the story will update here.'
           ));
 
           // Shared events where this character participated
@@ -1661,7 +1661,7 @@
           }).slice(-4).reverse();
           if (shared.length) {
             var evWrap = el('div', 'pt-1.5 border-t border-white/5 space-y-1');
-            evWrap.appendChild(el('div', 'text-[10.5px] font-semibold text-[#8696a0]', 'Eventos recentes em que esteve presente:'));
+            evWrap.appendChild(el('div', 'text-[10.5px] font-semibold text-[#8696a0]', 'Recent events attended:'));
             shared.forEach(function (ev) {
               evWrap.appendChild(el('div', 'text-[11px] text-[#aebac1]', '• [' + ev.time + ' · ' + ev.location + '] ' + ev.summary));
             });
@@ -1670,14 +1670,14 @@
           body.appendChild(memBox);
 
           // Footer buttons
-          var btnUpd = el('button', 'flex-1 bg-[#1f2c34] hover:bg-[#2a3942] text-[#00a884] font-semibold py-2.5 rounded-xl text-xs border border-[#00a884]/30', '✨ Atualizar História');
+          var btnUpd = el('button', 'flex-1 bg-[#1f2c34] hover:bg-[#2a3942] text-[#00a884] font-semibold py-2.5 rounded-xl text-xs border border-[#00a884]/30', '✨ Update Story');
           btnUpd.type = 'button';
           btnUpd.addEventListener('click', function () {
             autoUpdateCharacterStateAndMemory(id, false, true);
           });
           footer.appendChild(btnUpd);
 
-          var btnSheet = el('button', 'px-3.5 bg-[#1f2c34] hover:bg-[#2a3942] text-white font-medium py-2.5 rounded-xl text-xs', '📋 Ficha');
+          var btnSheet = el('button', 'px-3.5 bg-[#1f2c34] hover:bg-[#2a3942] text-white font-medium py-2.5 rounded-xl text-xs', '📋 Sheet');
           btnSheet.type = 'button';
           btnSheet.addEventListener('click', function () {
             document.getElementById('contactInfoModal').classList.add('hidden');
@@ -1768,7 +1768,7 @@
             if (item.isGroup && lastMsg.senderId && lastMsg.senderId !== 'user' && worldData.characters[lastMsg.senderId]) {
               prefix = worldData.characters[lastMsg.senderId].name + ': ';
             }
-            preview = prefix + (lastMsg.text || '📷 Foto');
+            preview = prefix + (lastMsg.text || '📷 Photo');
           }
           var lastTime = lastMsg ? (lastMsg.time || '') : '';
           var unreadCount = worldData.unread[item.id] || 0;
@@ -1779,7 +1779,7 @@
           // Avatar thumbnail (clicável para abrir Info & História)
           var avWrap = el('button', 'relative shrink-0 rounded-full focus:outline-none hover:ring-2 hover:ring-[#00a884]/60 transition');
           avWrap.type = 'button';
-          avWrap.title = 'Ver história e memória de ' + item.name;
+          avWrap.title = 'View story and memory for ' + item.name;
           avWrap.appendChild(createAvatarEl(item.id, 'w-12 h-12'));
           if (!item.isGroup) {
             avWrap.appendChild(el('span', 'absolute bottom-0 right-0 w-3 h-3 rounded-full bg-[#00a884] ring-2 ring-[#0b141a]'));
@@ -1807,7 +1807,7 @@
           // Botãozinho de Info (ⓘ) com disclaimer & história
           var infoBtn = el('button', 'w-7 h-7 rounded-full bg-white/[0.05] hover:bg-[#00a884]/20 text-[#8696a0] hover:text-[#00a884] flex items-center justify-center text-xs font-bold shrink-0 transition', 'i');
           infoBtn.type = 'button';
-          infoBtn.title = 'Info & História de ' + item.name;
+          infoBtn.title = 'Info & Story for ' + item.name;
           infoBtn.addEventListener('click', function (ev) {
             ev.stopPropagation();
             openContactInfo(item.id);
@@ -1822,7 +1822,7 @@
       function renderLocationsTab() {
         var box = document.getElementById('viewLocations');
         clearNode(box);
-        box.appendChild(el('p', 'text-xs text-[#8696a0] px-1 pb-1', 'Toca num local para iniciar um Encontro (1-a-1 ou em grupo). Locais privados nunca têm aparições aleatórias.'));
+        box.appendChild(el('p', 'text-xs text-[#8696a0] px-1 pb-1', 'Tap a place to start an Encounter (1-on-1 or group). Private places never have random spawns.'));
 
         worldData.locations.forEach(function (loc) {
           var card = el('button', 'w-full text-left p-3.5 rounded-2xl bg-[#111b21] border border-white/5 hover:border-white/15 transition space-y-1.5');
@@ -1833,13 +1833,13 @@
 
           var head = el('div', 'flex items-center justify-between gap-2');
           head.appendChild(el('span', 'text-sm font-semibold text-white', loc.name));
-          var badgeTxt = loc.access === 'private' ? '🔒 Privado' : (loc.access === 'semipublic' ? '🔑 Semipúblico' : '🌐 Público');
+          var badgeTxt = loc.access === 'private' ? '🔒 Private' : (loc.access === 'semipublic' ? '🔑 Semipublic' : '🌐 Public');
           var badgeCls = loc.access === 'private' ? 'bg-rose-500/15 text-rose-300' : (loc.access === 'semipublic' ? 'bg-amber-500/15 text-amber-300' : 'bg-emerald-500/15 text-emerald-300');
           head.appendChild(el('span', 'text-[10.5px] px-2 py-0.5 rounded-full font-medium ' + badgeCls, badgeTxt));
           card.appendChild(head);
 
           card.appendChild(el('p', 'text-xs text-[#8696a0] leading-relaxed', loc.description));
-          card.appendChild(el('div', 'text-[11px] text-[#aebac1]/80', 'Pico: ' + loc.peakHours));
+          card.appendChild(el('div', 'text-[11px] text-[#aebac1]/80', 'Peak: ' + loc.peakHours));
           box.appendChild(card);
         });
       }
@@ -1849,8 +1849,8 @@
         var loc = getLocationById(locId);
         document.getElementById('launchLocTitle').textContent = loc.name;
         document.getElementById('launchLocSub').textContent = loc.access === 'private'
-          ? 'Local privado — só vai quem escolheres.'
-          : 'Local ' + (loc.access === 'semipublic' ? 'semipúblico' : 'público') + ' — amigos podem já estar lá.';
+          ? 'Private place — only whoever you invite.'
+          : (loc.access === 'semipublic' ? 'Semipublic' : 'Public') + ' place — friends might already be there.';
 
         var list = document.getElementById('launchTargetsList');
         clearNode(list);
@@ -1861,7 +1861,7 @@
           btn.type = 'button';
           btn.appendChild(createAvatarEl(gid, 'w-9 h-9'));
           var info = el('div', 'min-w-0');
-          info.appendChild(el('div', 'text-xs font-semibold text-white', g.name + ' (Grupo)'));
+          info.appendChild(el('div', 'text-xs font-semibold text-white', g.name + ' (Group)'));
           info.appendChild(el('div', 'text-[11px] text-[#8696a0]', g.subtitle));
           btn.appendChild(info);
           btn.addEventListener('click', function () {
@@ -2002,14 +2002,14 @@
 
       async function advanceWorldTimeAndMaybeSpark() {
         var slots = [
-          { label: 'Segunda, 10:15', period: 'day' },
-          { label: 'Segunda, 18:30', period: 'day' },
-          { label: 'Terça, 23:10', period: 'night' },
-          { label: 'Quarta, 05:15', period: 'night' },
-          { label: 'Quinta, 14:40', period: 'day' },
-          { label: 'Sexta, 23:45', period: 'night' },
-          { label: 'Sábado, 23:15', period: 'night' },
-          { label: 'Domingo, 11:30', period: 'day' }
+          { label: 'Monday, 10:15', period: 'day' },
+          { label: 'Monday, 18:30', period: 'day' },
+          { label: 'Tuesday, 23:10', period: 'night' },
+          { label: 'Wednesday, 05:15', period: 'night' },
+          { label: 'Thursday, 14:40', period: 'day' },
+          { label: 'Friday, 23:45', period: 'night' },
+          { label: 'Saturday, 23:15', period: 'night' },
+          { label: 'Sunday, 11:30', period: 'day' }
         ];
         var next = slots[Math.floor(Math.random() * slots.length)];
         worldData.currentTime = next.label;
@@ -2019,15 +2019,15 @@
         renderWorldTab();
 
         if (!worldData.plotEngineEnabled) {
-          showToast('Tempo avançado: ' + next.label);
+          showToast('Time advanced: ' + next.label);
           return;
         }
 
         // At most 1 spontaneous context-appropriate message
         var pool = next.period === 'day' ? ['maya', 'julian'] : ['henrik', 'grace', 'lukas', 'kael', 'martin'];
         var pickedId = pool[Math.floor(Math.random() * pool.length)];
-        showToast('Tempo: ' + next.label + ' · ' + worldData.characters[pickedId].name + ' a enviar msg...');
-        await generateSpontaneousMessage(pickedId, 'O período mudou para ' + next.label + '. Envia uma mensagem espontânea curta e natural coerente com o teu estilo.');
+        showToast('Time: ' + next.label + ' · ' + worldData.characters[pickedId].name + ' texting...');
+        await generateSpontaneousMessage(pickedId, 'Time moved to ' + next.label + '. Send a short, natural spontaneous text in your own voice.');
       }
 
       async function triggerWorldPlotEvent(plotType) {
@@ -2036,7 +2036,7 @@
         var loc = getLocationById(ev.loc);
         addSharedEvent('[' + plotType + '] ' + ev.title + ': ' + ev.desc, ev.chars, loc.name);
         renderWorldTab();
-        showToast(plotType + ' adicionado ao World Log!');
+        showToast(plotType + ' added to World Log!');
 
         if (worldData.plotEngineEnabled && ev.targetChat) {
           var speakerId = isGroupChat(ev.targetChat) ? ev.chars[0] : ev.targetChat;
@@ -2134,9 +2134,9 @@
           }
         }
 
-        var npcInfo = loc.npcs && loc.npcs.length ? ' Staff/NPCs presentes: ' + loc.npcs.join('; ') + '.' : '';
-        var spawnInfo = spawnedNames.length ? ' Também já estão no local: ' + spawnedNames.join(' e ') + '.' : '';
-        var label = loc.name + ' · ' + timeStr + (spawnedNames.length ? ' (Presentes: ' + spawnedNames.join(', ') + ')' : '');
+        var npcInfo = loc.npcs && loc.npcs.length ? ' Staff/NPCs present: ' + loc.npcs.join('; ') + '.' : '';
+        var spawnInfo = spawnedNames.length ? ' Also already here: ' + spawnedNames.join(' and ') + '.' : '';
+        var label = loc.name + ' · ' + timeStr + (spawnedNames.length ? ' (Present: ' + spawnedNames.join(', ') + ')' : '');
 
         var msgs = getChatMessages(chatId);
         msgs.push({
@@ -2157,13 +2157,13 @@
 
         if (prev === 'chat' && mode === 'scene') {
           injectSceneChangeMarker(activeChatId, worldData.currentLocation, worldData.currentTime, true);
-          showToast('Encontro: ' + getLocationById(worldData.currentLocation).name);
+          showToast('Encounter: ' + getLocationById(worldData.currentLocation).name);
         } else if (prev === 'scene' && mode === 'chat') {
           getChatMessages(activeChatId).push({
             id: Date.now(),
             role: 'system',
             _hidden: true,
-            text: '[SYSTEM NOTE: Encontro encerrado. Estão agora no WhatsApp à distância.]'
+            text: '[SYSTEM NOTE: Encounter ended. You are now texting on WhatsApp from separate places.]'
           });
           saveState();
           showToast('Chat Mode');
@@ -2218,7 +2218,7 @@
             applyBodyTheme();
             updateActiveChatUI();
             renderMessages();
-            showToast('Local: ' + l.name);
+            showToast('Location: ' + l.name);
           });
           pillsBox.appendChild(b);
         });
@@ -2322,7 +2322,7 @@
         var msgs = getChatMessages(activeChatId);
         var m = msgs[idx];
         if (!m) return;
-        document.getElementById('msgContextPreview').textContent = (m.text || '📷 Foto').slice(0, 60);
+        document.getElementById('msgContextPreview').textContent = (m.text || '📷 Photo').slice(0, 60);
         document.getElementById('msgContextBackdrop').classList.remove('hidden');
       }
 
@@ -2385,7 +2385,7 @@
         playTone('send');
 
         // Smart Debounce (~1.8s)
-        debouncePendingTexts.push(text || '(foto)');
+        debouncePendingTexts.push(text || '(photo)');
         if (debounceTimer) clearTimeout(debounceTimer);
         document.getElementById('debounceBar').classList.remove('hidden');
         updateActionIcon();
@@ -2533,7 +2533,7 @@
       async function triggerContextualOpening(chatId) {
         if (isBusy) return;
         var speakerId = isGroupChat(chatId) ? worldData.groups[chatId].members[0] : chatId;
-        var cue = 'Inicia a conversa de forma natural e contextual com base na hora (' + worldData.currentTime + '), no local (' + getLocationById(worldData.currentLocation).name + ') e na tua memória/estado emocional. Não uses frases genéricas.';
+        var cue = 'Start the conversation naturally based on the current time (' + worldData.currentTime + '), location (' + getLocationById(worldData.currentLocation).name + '), and your memory. Avoid generic openers.';
         isBusy = true;
         document.getElementById('chatHeaderStatus').textContent = worldData.characters[speakerId].name + ' is typing...';
         try {
@@ -2553,7 +2553,7 @@
             playTone('receive');
           }
         } catch (err) {
-          showToast('Erro ao abrir chat: ' + err.message);
+          showToast('Error opening chat: ' + err.message);
         } finally {
           isBusy = false;
           updateActiveChatUI();
@@ -2627,7 +2627,7 @@
           }
         } catch (err) {
           console.error(err);
-          showToast('API Error: ' + (err.message || 'Verifica a chave em Settings'));
+          showToast('API Error: ' + (err.message || 'Check your key in Settings'));
         } finally {
           isBusy = false;
           updateActiveChatUI();
@@ -2644,11 +2644,11 @@
         if (!hasKey) {
           await sleep(550);
           var c = worldData.characters[charId];
-          showToast('Modo simulação (adiciona a API Key em Settings)');
+          showToast('Simulation mode (add API Key in Settings)');
           if (mode === 'scene') {
-            return '*' + c.name + ' olha à volta em ' + getLocationById(worldData.currentLocation).name + '* Chegaste mesmo a horas.';
+            return '*I glance around ' + getLocationById(worldData.currentLocation).name + '.* You got here right on time.';
           }
-          return charId === 'henrik' ? 'onde estás.' : ('Ei! ' + c.name + ' aqui. Tudo bem por aí?');
+          return charId === 'henrik' ? 'where are you.' : ('Hey! ' + c.name + ' here. Everything good?');
         }
 
         var sysPrompt = buildSystemPrompt(charId, chatId, extraCue);
@@ -2675,7 +2675,7 @@
             }
           });
           if (messages.length === 1) {
-            messages.push({ role: 'user', content: '(Inicia a conversa agora.)' });
+            messages.push({ role: 'user', content: '(Start the conversation now.)' });
           }
 
           var res = await fetch('https://openrouter.ai/api/v1/chat/completions', {
@@ -2694,7 +2694,7 @@
           }
           var data = await res.json();
           var text = data && data.choices && data.choices[0] && data.choices[0].message && data.choices[0].message.content;
-          if (!text) throw new Error('Resposta vazia do OpenRouter.');
+          if (!text) throw new Error('Empty response from OpenRouter.');
           return text;
         } else {
           var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + geminiKey;
@@ -2709,7 +2709,7 @@
             }
             return { role: (m.role === 'assistant' && m.senderId === charId) ? 'model' : 'user', parts: parts.length ? parts : [{ text: '...' }] };
           });
-          if (!contents.length) contents.push({ role: 'user', parts: [{ text: '(Inicia a conversa agora.)' }] });
+          if (!contents.length) contents.push({ role: 'user', parts: [{ text: '(Start the conversation now.)' }] });
 
           var gRes = await fetch(url, {
             method: 'POST',
@@ -2725,7 +2725,7 @@
           }
           var gData = await gRes.json();
           var gText = gData && gData.candidates && gData.candidates[0] && gData.candidates[0].content && gData.candidates[0].content.parts && gData.candidates[0].content.parts[0] && gData.candidates[0].content.parts[0].text;
-          if (!gText) throw new Error('Resposta vazia do Gemini.');
+          if (!gText) throw new Error('Empty response from Gemini.');
           return gText;
         }
       }
@@ -2746,9 +2746,9 @@
         statsBox.appendChild(el('div', 'text-[11px] font-semibold uppercase tracking-wider text-[#00a884]', 'Dynamic Emotional State'));
 
         [
-          { key: 'affection', label: 'Afeto' },
-          { key: 'trust', label: 'Confiança' },
-          { key: 'jealousy', label: 'Ciúmes' },
+          { key: 'affection', label: 'Affection' },
+          { key: 'trust', label: 'Trust' },
+          { key: 'jealousy', label: 'Jealousy' },
           { key: 'stress', label: 'Stress' }
         ].forEach(function (st) {
           var row = el('div', 'space-y-1');
@@ -2771,21 +2771,21 @@
         var moodInp = el('input', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none');
         moodInp.id = 'sheet_mood';
         moodInp.value = c.characterState.mood || '';
-        moodInp.placeholder = 'Humor atual (ex.: Guarded, Relaxado...)';
-        statsBox.appendChild(el('label', 'block text-[11px] text-[#8696a0] pt-1', 'Humor Atual'));
+        moodInp.placeholder = 'Current mood (e.g., Guarded, Relaxed...)';
+        statsBox.appendChild(el('label', 'block text-[11px] text-[#8696a0] pt-1', 'Current Mood'));
         statsBox.appendChild(moodInp);
 
         var jokesInp = el('input', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none');
         jokesInp.id = 'sheet_jokes';
         jokesInp.value = c.characterState.insideJokes || '';
-        jokesInp.placeholder = 'Piadas internas / gatilhos recentes...';
-        statsBox.appendChild(el('label', 'block text-[11px] text-[#8696a0]', 'Piadas Internas'));
+        jokesInp.placeholder = 'Inside jokes / recent triggers...';
+        statsBox.appendChild(el('label', 'block text-[11px] text-[#8696a0]', 'Inside Jokes'));
         statsBox.appendChild(jokesInp);
         body.appendChild(statsBox);
         }
 
         var coreBox = el('div', 'space-y-1');
-        coreBox.appendChild(el('label', 'block text-[11px] font-semibold text-amber-400', 'Core Memories (Protegidas da compactação)'));
+        coreBox.appendChild(el('label', 'block text-[11px] font-semibold text-amber-400', 'Core Memories (Protected from compaction)'));
         var coreTa = el('textarea', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none border border-amber-500/30');
         coreTa.id = 'sheet_core';
         coreTa.rows = 3;
@@ -2794,7 +2794,7 @@
         body.appendChild(coreBox);
 
         var memBox = el('div', 'space-y-1');
-        memBox.appendChild(el('label', 'block text-[11px] text-[#8696a0]', 'Memória Privada Compactada'));
+        memBox.appendChild(el('label', 'block text-[11px] text-[#8696a0]', 'Compacted Private Memory'));
         var memTa = el('textarea', 'w-full bg-[#1f2c34] text-white rounded-xl px-3 py-2 text-xs focus:outline-none');
         memTa.id = 'sheet_memory';
         memTa.rows = 4;
@@ -2808,14 +2808,14 @@
       async function autoUpdateCharacterStateAndMemory(charId, silent, refreshInfoModal) {
         var geminiKey = (worldData.settings.geminiKey || '').trim();
         if (!geminiKey) {
-          if (!silent) showToast('Adiciona a Gemini API Key em Settings para atualizar memória.');
+          if (!silent) showToast('Add your Gemini API Key in Settings to update memory.');
           return;
         }
-        if (!silent) showToast('A compactar memória e estado...');
+        if (!silent) showToast('Compacting memory and state...');
         try {
           var c = worldData.characters[charId];
           var recent = getChatMessages(charId).slice(-28).filter(function (m) { return !m._hidden; });
-          var transcript = recent.map(function (m) { return (m.role === 'user' ? 'User' : c.name) + ': ' + (m.text || '[foto]'); }).join('\n');
+          var transcript = recent.map(function (m) { return (m.role === 'user' ? 'User' : c.name) + ': ' + (m.text || '[photo]'); }).join('\n');
           var prompt = 'Consolidate existing private memory with recent chat into <= 180 words (bullet points). Do NOT overwrite permanent core facts. Return ONLY valid JSON: {"memory":"...","mood":"...","affection":70,"trust":60,"jealousy":20,"stress":30}\n\nExisting memory:\n' + (c.memory || '') + '\n\nRecent chat:\n' + transcript;
           var url = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=' + geminiKey;
           var res = await fetch(url, {
@@ -2836,11 +2836,11 @@
             if (!silent) {
               if (refreshInfoModal) openContactInfo(charId);
               else openCharSheet(charId);
-              showToast('Estado e memória atualizados!');
+              showToast('State and memory updated!');
             }
           }
         } catch (e) {
-          if (!silent) showToast('Erro ao atualizar memória.');
+          if (!silent) showToast('Error updating memory.');
         }
       }
 
@@ -2881,7 +2881,7 @@
           });
         });
         items.reverse();
-        document.getElementById('mediaCount').textContent = items.length + ' foto' + (items.length === 1 ? '' : 's');
+        document.getElementById('mediaCount').textContent = items.length + ' photo' + (items.length === 1 ? '' : 's');
         var grid = document.getElementById('mediaGrid');
         var empty = document.getElementById('mediaEmpty');
         clearNode(grid);
@@ -2936,7 +2936,7 @@
         recognition.maxAlternatives = 1;
         recognition.onstart = function () { isRecording = true; document.getElementById('actionBtn').classList.add('recording-active'); };
         recognition.onend = function () { isRecording = false; document.getElementById('actionBtn').classList.remove('recording-active'); };
-        recognition.onerror = function () { isRecording = false; document.getElementById('actionBtn').classList.remove('recording-active'); showToast('Erro ao captar voz.'); };
+        recognition.onerror = function () { isRecording = false; document.getElementById('actionBtn').classList.remove('recording-active'); showToast('Voice recognition error.'); };
         recognition.onresult = function (e) {
           var t = e.results[0][0].transcript;
           if (t) sendUserMessage(t);
@@ -3185,15 +3185,15 @@
           var name = document.getElementById('newGroupName').value.trim();
           var checked = Array.from(document.querySelectorAll('#newGroupMembers input:checked')).map(function (i) { return i.value; });
           if (!name || checked.length < 2) {
-            showToast('Dá um nome e escolhe pelo menos 2 membros.');
+            showToast('Give it a name and pick at least 2 members.');
             return;
           }
           var gid = 'group_' + Date.now().toString(36);
-          worldData.groups[gid] = { id: gid, name: name, subtitle: checked.length + ' membros', members: checked, color: '#00a884' };
+          worldData.groups[gid] = { id: gid, name: name, subtitle: checked.length + ' members', members: checked, color: '#00a884' };
           saveState();
           document.getElementById('newGroupModal').classList.add('hidden');
           renderChatList();
-          showToast('Grupo "' + name + '" criado!');
+          showToast('Group "' + name + '" created!');
         });
 
         // Active Chat controls
@@ -3249,13 +3249,13 @@
             updateActiveChatUI();
             renderMessages();
           }
-          showToast('Cena atualizada!');
+          showToast('Scene updated!');
         });
 
         document.getElementById('qmCharSheet').addEventListener('click', function () {
           document.getElementById('quickMenu').classList.add('hidden');
           if (activeChatId && !isGroupChat(activeChatId)) openCharSheet(activeChatId);
-          else showToast('Abre um chat 1-a-1 para ver a ficha do personagem.');
+          else showToast('Open a 1-on-1 chat to view the character sheet.');
         });
         document.getElementById('qmMedia').addEventListener('click', function () { document.getElementById('quickMenu').classList.add('hidden'); openMediaGallery(); });
         document.getElementById('qmBreakLoop').addEventListener('click', function () {
@@ -3265,7 +3265,7 @@
           msgs.splice(-Math.min(4, msgs.length));
           saveState();
           renderMessages();
-          showToast('Últimas 4 mensagens removidas!');
+          showToast('Last 4 messages removed!');
         });
         document.getElementById('qmClearChat').addEventListener('click', function () {
           document.getElementById('quickMenu').classList.add('hidden');
@@ -3354,7 +3354,7 @@
           } else if (debounceTimer) {
             flushDebounceNow();
           } else {
-            if (!recognition) { showToast('Voz não suportada neste navegador.'); return; }
+            if (!recognition) { showToast('Voice not supported in this browser.'); return; }
             if (isRecording) recognition.stop();
             else { recognition.lang = worldData.settings.lang || 'pt-PT'; recognition.start(); }
           }
@@ -3445,7 +3445,7 @@
           c.whatsappStyle = document.getElementById('cfgCharWaStyle').value.trim();
           saveState();
           renderChatList();
-          showToast(c.name + ' atualizado!');
+          showToast(c.name + ' updated!');
         });
         document.getElementById('cfgBtnOpenCharInfo').addEventListener('click', function () {
           var cid = document.getElementById('cfgWorldCharSelect').value;
@@ -3473,7 +3473,7 @@
           saveState();
           if (activeHomeTab === 'locations') renderLocationsTab();
           if (activeChatId) updateActiveChatUI();
-          showToast('Local "' + l.name + '" guardado!');
+          showToast('Location "' + l.name + '" saved!');
         });
 
         document.getElementById('cfgBtnAdvanceTime').addEventListener('click', advanceWorldTimeAndMaybeSpark);
@@ -3483,17 +3483,17 @@
         document.getElementById('cfgBtnAddCustomPlot').addEventListener('click', function () {
           var inp = document.getElementById('cfgCustomPlotSummary');
           var txt = inp.value.trim();
-          if (!txt) { showToast('Escreve um resumo para o evento.'); return; }
+          if (!txt) { showToast('Write a summary for the event.'); return; }
           var allIds = Object.keys(worldData.characters);
           addSharedEvent('[Custom] ' + txt, allIds, getLocationById(worldData.currentLocation).name);
           inp.value = '';
           if (activeHomeTab === 'world') renderWorldTab();
-          showToast('Evento adicionado ao World Log!');
+          showToast('Event added to World Log!');
         });
 
         document.getElementById('btnResetHenrikLore').addEventListener('click', function () {
           document.getElementById('cfgPersonaLore').value = DEFAULT_HENRIK_LORE;
-          showToast('Dossiê padrão restaurado (clica em Save)');
+          showToast('Default dossier restored (click Save)');
         });
         document.getElementById('btnAddRefPhotos').addEventListener('click', function () { document.getElementById('refFileInput').click(); });
         document.getElementById('refFileInput').addEventListener('change', function (e) {
@@ -3514,7 +3514,7 @@
         });
 
         document.getElementById('btnGenProfile').addEventListener('click', async function () {
-          if (!(worldData.settings.geminiKey || '').trim()) { showToast('Adiciona a Gemini API Key primeiro.'); return; }
+          if (!(worldData.settings.geminiKey || '').trim()) { showToast('Add your Gemini API Key first.'); return; }
           this.textContent = 'Generating...';
           this.disabled = true;
           try {
@@ -3523,7 +3523,7 @@
               worldData.settings.refPhoto = imgUrl;
               saveState();
               renderRefGallery();
-              showToast('Foto de perfil gerada!');
+              showToast('Profile pic generated!');
             }
           } finally {
             this.textContent = 'Generate Profile Pic';
@@ -3581,12 +3581,12 @@
                 saveState();
                 renderChatList();
                 document.getElementById('settingsModal').classList.add('hidden');
-                showToast('Backup importado!');
+                showToast('Backup imported!');
               } else {
-                showToast('JSON incompatível.');
+                showToast('Incompatible JSON.');
               }
             } catch (err) {
-              showToast('Ficheiro JSON inválido.');
+              showToast('Invalid JSON file.');
             }
           };
           r.readAsText(file);
