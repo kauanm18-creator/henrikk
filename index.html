@@ -284,6 +284,18 @@
     }
 
     .app-bg, .header-bg, .input-bg { transition: background-color 0.42s ease; }
+
+    .room-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.08);
+      color: #e9edef;
+    }
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-full">
@@ -1371,6 +1383,59 @@
       var activeSheetCharId = null;
       var activeInfoId = null;
       var notifTargetChatId = null;
+      var activeRoomId = null;
+
+      function isRoomChat(chatId) {
+        return typeof chatId === 'string' && chatId.indexOf('room_') === 0;
+      }
+
+      function getRoomById(chatId) {
+        var locId = isRoomChat(chatId) ? chatId.replace(/^room_/, '') : chatId;
+        return worldData.locations.find(function (l) { return l.id === locId; }) || null;
+      }
+
+      function getRoomParticipants(loc) {
+        if (!loc || loc.access === 'private') return ['henrik'];
+        var list = (loc.frequent || []).filter(function (id) { return Boolean(worldData.characters[id]); });
+        if (list.indexOf('henrik') === -1 && loc.ownerId === 'henrik') list.unshift('henrik');
+        if (!list.length) list = ['henrik'];
+        return list.slice(0, 4);
+      }
+
+      function ensureRoomChat(locId) {
+        var loc = getLocationById(locId);
+        var roomId = 'room_' + loc.id;
+        worldData.currentLocation = loc.id;
+        chatModes[roomId] = 'scene';
+        var participants = getRoomParticipants(loc);
+        worldData.activeEncounter = {
+          locId: loc.id,
+          locName: loc.name,
+          present: participants.slice()
+        };
+        if (!worldData.rooms) worldData.rooms = {};
+        worldData.rooms[roomId] = {
+          id: roomId,
+          locId: loc.id,
+          name: loc.name,
+          access: loc.access,
+          color: loc.color,
+          members: participants
+        };
+        if (!worldData.chats[roomId] || !worldData.chats[roomId].length) {
+          var names = participants.map(function (id) { return worldData.characters[id] ? worldData.characters[id].name : id; }).join(', ');
+          worldData.chats[roomId] = [{
+            id: Date.now(),
+            role: 'system',
+            type: 'scene_break',
+            label: loc.name + ' · ' + worldData.currentTime + (loc.access === 'private' ? ' (Private)' : ' (In room: ' + names + ')'),
+            spawnedIds: participants,
+            text: '[ROOM: ' + loc.name + ' (' + loc.access + '). Present: ' + names + '.]'
+          }];
+        }
+        saveState();
+        return roomId;
+      }
 
       function showNotificationBanner(chatId, speakerId, text) {
         if (!chatId || activeChatId === chatId) return;
@@ -1382,8 +1447,10 @@
         }
         var ch = worldData.characters[speakerId];
         var gr = worldData.groups[chatId];
-        var title = ch ? ch.name : (gr ? gr.name : 'New message');
-        if (gr && ch) title = ch.name + ' · ' + gr.name;
+        var rm = worldData.rooms && worldData.rooms[chatId];
+        var title = ch ? ch.name : (rm ? (rm.name + ' (Room)') : (gr ? gr.name : 'New message'));
+        if (rm && ch) title = ch.name + ' · ' + rm.name;
+        else if (gr && ch) title = ch.name + ' · ' + gr.name;
         document.getElementById('notifSender').textContent = title;
         document.getElementById('notifPreview').textContent = String(text || '').slice(0, 90);
         var banner = document.getElementById('notifBanner');
@@ -1640,6 +1707,13 @@
         var gr = worldData.groups[id];
         var bg = ch ? ch.avatarColor : (gr ? gr.color : '#00a884');
         var initials = ch ? ch.initials : (gr ? '👥' : '?');
+        if (isRoomChat(id)) {
+          var rLoc = getRoomById(id);
+          var rDiv = el('div', sizeCls + ' rounded-full flex items-center justify-center font-bold text-white border border-white/15 shrink-0 text-sm', '📍');
+          rDiv.style.backgroundColor = (rLoc ? rLoc.color : '#a855f7') + '33';
+          rDiv.style.borderColor = (rLoc ? rLoc.color : '#a855f7') + '99';
+          return rDiv;
+        }
         var div = el('div', sizeCls + ' rounded-full flex items-center justify-center font-bold text-white border border-white/10 shrink-0 text-sm', initials);
         div.style.backgroundColor = bg + '33';
         div.style.borderColor = bg + '88';
@@ -1664,12 +1738,34 @@
           return p.replace(/^\[[^\]]+\]:\s*/i, '').trim();
         }).filter(Boolean);
         if (mode === 'chat' && !worldData.settings.narrations) {
+          var stagePrefixRe = /^(?:i\s+(?:nod(?:s|ded)?|sigh(?:s|ed)?|smirk(?:s|ed)?|grin(?:s|ned)?|chuckle(?:s|d)?|roll(?:s|ed)?\s+(?:my|his)\s+eyes|glanc(?:e|es|ed)|look(?:s|ed)?|lean(?:s|ed)?|grab(?:s|bed)?|pull(?:s|ed)?|step(?:s|ped)?|walk(?:s|ed)?|pour(?:s|ed)?|set(?:s)?\s+(?:my|the)\s+glass|text(?:s|ed)?|type(?:s|d)?|pause(?:s|d)?|shake(?:s)?\s+(?:my|his)\s+head|pinch(?:es|ed)?|rub(?:s|bed)?)\b[^.!?]*[.!?]\s*)/i;
           parts = parts.map(function (p) {
-            return p.replace(/\*[^*]+\*/g, '').replace(/\*/g, '').replace(/\s{2,}/g, ' ').trim();
+            return p
+              .replace(/\*[^*]+\*/g, '')
+              .replace(/\*/g, '')
+              .replace(stagePrefixRe, '')
+              .replace(/\s{2,}/g, ' ')
+              .trim();
           }).filter(Boolean);
         }
         if (!parts.length && cleaned.length) {
           parts = [cleaned.replace(/\*/g, '').replace(/\|+/g, ' ').trim()];
+        }
+        if (mode === 'chat' && parts.length === 1 && parts[0].length > 140) {
+          var sentences = parts[0].match(/[^.!?]+[.!?]+(?:\s|$)/g);
+          if (sentences && sentences.length >= 2) {
+            var chunks = [];
+            sentences.forEach(function (s) {
+              var st = s.trim();
+              if (!st) return;
+              if (!chunks.length || (chunks[chunks.length - 1].length + st.length > 115 && chunks.length < 3)) {
+                chunks.push(st);
+              } else {
+                chunks[chunks.length - 1] += ' ' + st;
+              }
+            });
+            if (chunks.length > 1) parts = chunks;
+          }
         }
         return parts;
       }
@@ -1679,7 +1775,7 @@
         var allThemes = worldData.locations.map(function (l) { return l.themeClass; });
         document.body.classList.remove.apply(document.body.classList, allThemes);
         var meta = document.getElementById('themeColorMeta');
-        if (activeChatId && getChatMode(activeChatId) === 'scene') {
+        if (activeChatId && (getChatMode(activeChatId) === 'scene' || isRoomChat(activeChatId))) {
           var loc = getLocationById(worldData.currentLocation);
           document.body.classList.add(loc.themeClass);
           if (meta) meta.setAttribute('content', loc.metaColor || '#111b21');
@@ -1866,6 +1962,15 @@
         var query = (document.getElementById('searchChatsInput').value || '').toLowerCase().trim();
 
         var items = [];
+        if (worldData.rooms) {
+          Object.keys(worldData.rooms).forEach(function (rid) {
+            var r = worldData.rooms[rid];
+            var rMsgs = getChatMessages(rid).filter(function (m) { return !m._hidden && m.role !== 'system'; });
+            if (rMsgs.length || listFilter === 'groups') {
+              items.push({ id: rid, name: r.name + ' (Room)', sub: (r.access === 'private' ? 'Private' : 'Public') + ' room', isGroup: true, isRoom: true });
+            }
+          });
+        }
         Object.keys(worldData.groups).forEach(function (gid) {
           var g = worldData.groups[gid];
           items.push({ id: gid, name: g.name, sub: g.subtitle, isGroup: true });
@@ -1971,7 +2076,10 @@
           card.type = 'button';
           card.style.borderLeftWidth = '4px';
           card.style.borderLeftColor = loc.color;
-          card.addEventListener('click', function () { openLaunchEncounterModal(loc.id); });
+          card.addEventListener('click', function () {
+            var roomId = ensureRoomChat(loc.id);
+            enterChat(roomId, 'scene', false);
+          });
 
           var head = el('div', 'flex items-center justify-between gap-2');
           head.appendChild(el('span', 'text-sm font-semibold text-white', loc.name));
@@ -2232,6 +2340,15 @@
         document.getElementById('activeChatScreen').classList.remove('hidden');
         var _acs = document.getElementById('activeChatScreen'); _acs.classList.add('flex'); _acs.classList.remove('chat-slide-enter'); void _acs.offsetWidth; _acs.classList.add('chat-slide-enter');
 
+        if (isRoomChat(chatId)) {
+          var rObj = getRoomById(chatId);
+          if (rObj) {
+            worldData.currentLocation = rObj.id;
+            var rParts = getRoomParticipants(rObj);
+            worldData.activeEncounter = { locId: rObj.id, locName: rObj.name, present: rParts.slice() };
+            saveState();
+          }
+        }
         if (fromLocationLauncher && chatModes[chatId] === 'scene') {
           injectSceneChangeMarker(chatId, worldData.currentLocation, worldData.currentTime, true);
         }
@@ -2336,7 +2453,13 @@
         clearNode(avWrap);
         avWrap.appendChild(createAvatarEl(activeChatId, 'w-9 h-9'));
 
-        if (isGroupChat(activeChatId)) {
+        if (isRoomChat(activeChatId)) {
+          var rInfo = worldData.rooms && worldData.rooms[activeChatId];
+          var rMembers = (rInfo && rInfo.members) || getRoomParticipants(loc);
+          var rNames = rMembers.map(function (id) { return worldData.characters[id] ? worldData.characters[id].name : id; }).join(', ');
+          document.getElementById('chatHeaderName').textContent = (rInfo && rInfo.name) || loc.name;
+          document.getElementById('chatHeaderStatus').textContent = 'Room · ' + (rNames || loc.access);
+        } else if (isGroupChat(activeChatId)) {
           var g = worldData.groups[activeChatId];
           document.getElementById('chatHeaderName').textContent = g.name;
           document.getElementById('chatHeaderStatus').textContent = isScene ? loc.name : g.members.map(function (id) { return worldData.characters[id] ? worldData.characters[id].name : id; }).join(', ');
@@ -2628,19 +2751,19 @@
 
         var modeBlock = mode === 'scene'
           ? (
-              'MODE: In-person at ' + loc.name + ' (' + loc.access + '). ' + loc.description +
+              'MODE CONTRACT (ENCOUNTER): In-person at ' + loc.name + ' (' + loc.access + '). ' + loc.description +
               (loc.npcs.length ? ' Around: ' + loc.npcs.join('; ') + '.' : '') +
               ' Intensity: ' + s.intensity + '.' +
-              '\nWrite in first person ("I", "me", "my"), keeping actions brief and grounded right beside natural dialogue.' +
-              '\nExample style: *I lean back against the door and watch you for a second.* You always show up late, don\'t you?' +
+              '\nInclude one crisp, grounded *italic physical action* (1-2 sentences max) paired with sharp spoken dialogue. Keep physical momentum moving without turning into a novel.' +
+              '\nExample style: *I set the glass down and let the silence stretch.* Took you long enough.' +
               multiPersonRule
             )
           : (
-              'MODE: Texting over WhatsApp.' + presenceNote +
+              'MODE CONTRACT (CHAT): Distance texting on WhatsApp. Stay anchored to your core voice (dry, sharp, unbothered, Klaus-like authority).' + presenceNote +
               (s.narrations
                 ? ' Subtle *actions* allowed.'
-                : '\nSend 1 to 3 short, natural casual texts. Separate distinct short bubbles with || so they appear like real back-to-back WhatsApp messages.') +
-              '\nExample style: just got off work. || you still up, or did you crash early?' +
+                : '\nReply in 1 to 3 short bubbles separated by ||. Keep the conversation moving over text; save physical meet-up invites for rare moments when they actually earn it.') +
+              '\nExample style: still at the club. || don\'t get comfortable just because I answered. || what are you actually doing?' +
               multiPersonRule
             );
 
@@ -2673,6 +2796,16 @@
 
             // ================= 1-CHARACTER-PER-CALL ENGINE =================
       function pickSpeakersForTurn(chatId, lastUserText) {
+        if (isRoomChat(chatId)) {
+          var rInfo = worldData.rooms && worldData.rooms[chatId];
+          var rMembers = ((rInfo && rInfo.members) || ['henrik']).filter(function (id) { return Boolean(worldData.characters[id]); });
+          var lowR = String(lastUserText || '').toLowerCase();
+          var hit = rMembers.filter(function (id) { return lowR.indexOf(worldData.characters[id].name.toLowerCase()) !== -1; });
+          if (hit.length >= 2) return hit.slice(0, 2);
+          if (hit.length === 1) return [hit[0]];
+          var sh = rMembers.slice().sort(function () { return Math.random() - 0.5; });
+          return sh.slice(0, rMembers.length > 1 && Math.random() < 0.45 ? 2 : 1);
+        }
         if (!isGroupChat(chatId)) {
           // Check if a spawned friend was mentioned by name in Encontro mode
           var msgs = getChatMessages(chatId);
@@ -2709,7 +2842,9 @@
 
       async function triggerContextualOpening(chatId) {
         if (isBusy) return;
-        var speakerId = isGroupChat(chatId) ? worldData.groups[chatId].members[0] : chatId;
+        var speakerId = isRoomChat(chatId)
+          ? (getRoomParticipants(getRoomById(chatId) || getLocationById(worldData.currentLocation))[0] || 'henrik')
+          : (isGroupChat(chatId) ? worldData.groups[chatId].members[0] : chatId);
         var cue = 'Start the conversation naturally based on the current time (' + worldData.currentTime + '), location (' + getLocationById(worldData.currentLocation).name + '), and your memory. Avoid generic openers.';
         isBusy = true;
         setTypingIndicator(worldData.characters[speakerId].name);
@@ -2862,7 +2997,8 @@
               model: model,
               messages: messages,
               repetition_penalty: Number(s.repPenalty || 1.06),
-              temperature: mode === 'scene' ? 0.75 : 0.72
+              max_tokens: mode === 'scene' ? 320 : 185,
+              temperature: mode === 'scene' ? 0.78 : 0.68
             })
           });
           if (!res.ok) {
@@ -3290,6 +3426,16 @@
       window.addEventListener('load', function () {
         loadAndMigrateState();
         syncWorldClockNow(false);
+        setTimeout(function () {
+          if (!activeChatId && worldData.plotEngineEnabled && Math.random() < 0.55) {
+            var hbPool = worldData.timePeriod === 'day' ? ['maya', 'julian'] : ['henrik', 'grace', 'lukas'];
+            var hbChar = hbPool[Math.floor(Math.random() * hbPool.length)];
+            var hbMsgs = getChatMessages(hbChar).filter(function (m) { return !m._hidden && m.role !== 'system'; });
+            if (hbMsgs.length) {
+              generateSpontaneousMessage(hbChar, 'You just checked your phone after a quiet stretch. Send one short, natural text.');
+            }
+          }
+        }, 2500);
         setInterval(function () { syncWorldClockNow(false); }, 60000);
 
         // Android hardware/gesture back button handling
