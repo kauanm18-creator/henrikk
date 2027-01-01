@@ -1393,6 +1393,40 @@
             if (!worldData.chats) worldData.chats = {};
             if (!worldData.unread) worldData.unread = {};
             if (!Array.isArray(worldData.sharedMemory)) worldData.sharedMemory = [];
+
+            // One-time migration: refresh cached Portuguese world/character/location defaults to English
+            // while preserving chats, API keys, photos, and compacted private memories.
+            if (!worldData.englishMigratedV10) {
+              worldData.locations = JSON.parse(JSON.stringify(DEFAULT_LOCATIONS));
+              worldData.relationships = JSON.parse(JSON.stringify(DEFAULT_RELATIONSHIPS));
+              Object.keys(defChars).forEach(function (cid) {
+                var target = worldData.characters[cid];
+                var en = defChars[cid];
+                if (target) {
+                  target.role = en.role;
+                  target.traits = en.traits;
+                  target.dynamics = en.dynamics;
+                  target.whatsappStyle = en.whatsappStyle;
+                  target.coreMemories = en.coreMemories;
+                  target.reactions = en.reactions;
+                  if (en.disableSliders) target.disableSliders = true;
+                  target.birthday = en.birthday;
+                  target.holidayAttitudes = en.holidayAttitudes;
+                }
+              });
+              Object.keys(defGroups).forEach(function (gid) {
+                if (worldData.groups[gid]) {
+                  worldData.groups[gid].name = defGroups[gid].name;
+                  worldData.groups[gid].subtitle = defGroups[gid].subtitle;
+                  if (defGroups[gid].npcNote) worldData.groups[gid].npcNote = defGroups[gid].npcNote;
+                }
+              });
+              if (worldData.settings.userBio && /Fotógrafo/i.test(worldData.settings.userBio)) {
+                worldData.settings.userBio = DEFAULT_SETTINGS.userBio;
+              }
+              worldData.englishMigratedV10 = true;
+              saveState();
+            }
             return;
           }
         } catch (e) {
