@@ -226,6 +226,64 @@
 
     .safe-top { padding-top: env(safe-area-inset-top, 0px); }
     .safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+
+    /* v5 Smooth Animations & Presence UI */
+    @keyframes bubbleSlideIn {
+      from { opacity: 0; transform: translateY(8px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .msg-enter { animation: bubbleSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes reactPop {
+      0% { transform: scale(0); opacity: 0; }
+      70% { transform: scale(1.22); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    .react-badge-pop { animation: reactPop 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+
+    @keyframes tabFade {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-enter { animation: tabFade 0.2s ease-out both; }
+
+    @keyframes chatSlideIn {
+      from { opacity: 0.4; transform: translateX(18px); }
+      to { opacity: 1; transform: translateX(0); }
+    }
+    .chat-slide-enter { animation: chatSlideIn 0.22s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.45; }
+      30% { transform: translateY(-3px); opacity: 1; }
+    }
+    .typing-dot {
+      display: inline-block;
+      width: 4px;
+      height: 4px;
+      border-radius: 999px;
+      background-color: var(--accent);
+      margin-left: 2px;
+      animation: typingBounce 1.1s infinite ease-in-out;
+    }
+    .typing-dot:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dot:nth-child(3) { animation-delay: 0.32s; }
+
+    #notifBanner {
+      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+    }
+    #notifBanner.notif-hidden {
+      transform: translate(-50%, -140%);
+      opacity: 0;
+      pointer-events: none;
+    }
+    #notifBanner.notif-show {
+      transform: translate(-50%, 0);
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .app-bg, .header-bg, .input-bg { transition: background-color 0.42s ease; }
   </style>
 </head>
 <body class="flex flex-col h-[100dvh] w-full">
@@ -551,6 +609,18 @@
 
     <!-- ================= TOAST ================= -->
     <div id="toast" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#1f2c34] text-[#e9edef] border border-white/15 text-xs font-medium px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-200 whitespace-nowrap"></div>
+
+    <!-- ================= IN-APP NOTIFICATION BANNER (CLICKABLE) ================= -->
+    <button id="notifBanner" type="button" class="notif-hidden fixed top-4 left-1/2 z-50 w-[92%] max-w-[400px] bg-[#182229]/95 backdrop-blur-md border border-[#00a884]/35 rounded-2xl shadow-2xl px-3.5 py-2.5 flex items-center gap-3 text-left">
+      <div id="notifAvatarWrap" class="shrink-0"></div>
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center justify-between gap-2">
+          <span id="notifSender" class="text-xs font-semibold text-white truncate"></span>
+          <span class="text-[10px] text-[#00a884] font-medium shrink-0">now</span>
+        </div>
+        <p id="notifPreview" class="text-[11.5px] text-[#aebac1] truncate mt-0.5"></p>
+      </div>
+    </button>
 
     <!-- ================= IMAGE LIGHTBOX ================= -->
     <div id="lightbox" class="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4 hidden">
@@ -1300,6 +1370,41 @@
       var launchLocId = null;
       var activeSheetCharId = null;
       var activeInfoId = null;
+      var notifTargetChatId = null;
+
+      function showNotificationBanner(chatId, speakerId, text) {
+        if (!chatId || activeChatId === chatId) return;
+        notifTargetChatId = chatId;
+        var avWrap = document.getElementById('notifAvatarWrap');
+        if (avWrap) {
+          clearNode(avWrap);
+          avWrap.appendChild(createAvatarEl(speakerId || chatId, 'w-9 h-9'));
+        }
+        var ch = worldData.characters[speakerId];
+        var gr = worldData.groups[chatId];
+        var title = ch ? ch.name : (gr ? gr.name : 'New message');
+        if (gr && ch) title = ch.name + ' · ' + gr.name;
+        document.getElementById('notifSender').textContent = title;
+        document.getElementById('notifPreview').textContent = String(text || '').slice(0, 90);
+        var banner = document.getElementById('notifBanner');
+        banner.classList.remove('notif-hidden');
+        banner.classList.add('notif-show');
+        clearTimeout(window._notifTimer);
+        window._notifTimer = setTimeout(function () {
+          banner.classList.remove('notif-show');
+          banner.classList.add('notif-hidden');
+        }, 4800);
+      }
+
+      function setTypingIndicator(name) {
+        var elStatus = document.getElementById('chatHeaderStatus');
+        if (!elStatus) return;
+        clearNode(elStatus);
+        elStatus.appendChild(document.createTextNode(name + ' is typing'));
+        for (var i = 0; i < 3; i++) {
+          elStatus.appendChild(el('span', 'typing-dot'));
+        }
+      }
 
       function getRealTimeFormatted() {
         var d = new Date();
@@ -1553,8 +1658,11 @@
       }
 
       function sanitizeReplyText(raw, mode) {
-        var cleaned = removeEmDashes(String(raw || '').replace(/\[SELFIE:.*?\]/gi, '').replace(/\[REACT:[^\]]+\]/gi, '').trim());
+        var cleaned = removeEmDashes(String(raw || '').replace(/\[SELFIE:.*?\]/gi, '').replace(/\[REACT:[^\]]+\]/gi, '').replace(/^\[[^\]]+\]:\s*/i, '').trim());
         var parts = cleaned.split(/\s*\|{2,3}\s*/).map(function (p) { return p.trim(); }).filter(Boolean);
+        parts = parts.map(function (p) {
+          return p.replace(/^\[[^\]]+\]:\s*/i, '').trim();
+        }).filter(Boolean);
         if (mode === 'chat' && !worldData.settings.narrations) {
           parts = parts.map(function (p) {
             return p.replace(/\*[^*]+\*/g, '').replace(/\*/g, '').replace(/\s{2,}/g, ' ').trim();
@@ -2106,7 +2214,7 @@
             if (activeChatId === chatId) renderMessages();
             else renderChatList();
             playTone('receive');
-            showToast('New message from ' + worldData.characters[speakerId].name);
+            showNotificationBanner(chatId, speakerId, parts[0]);
           }
         } catch (e) {
           console.warn('Spontaneous msg skipped:', e);
@@ -2122,7 +2230,7 @@
 
         document.getElementById('homeScreen').classList.add('hidden');
         document.getElementById('activeChatScreen').classList.remove('hidden');
-        document.getElementById('activeChatScreen').classList.add('flex');
+        var _acs = document.getElementById('activeChatScreen'); _acs.classList.add('flex'); _acs.classList.remove('chat-slide-enter'); void _acs.offsetWidth; _acs.classList.add('chat-slide-enter');
 
         if (fromLocationLauncher && chatModes[chatId] === 'scene') {
           injectSceneChangeMarker(chatId, worldData.currentLocation, worldData.currentTime, true);
@@ -2181,6 +2289,11 @@
           spawnedIds: spawnedIds,
           text: '[SCENE CHANGE: ' + loc.name + ' (' + loc.access + '), ' + timeStr + '.' + spawnInfo + npcInfo + ']'
         });
+        if (worldData.activeEncounter && worldData.activeEncounter.locId === locId && spawnedIds.length) {
+          spawnedIds.forEach(function (sid) {
+            if (worldData.activeEncounter.present.indexOf(sid) === -1) worldData.activeEncounter.present.push(sid);
+          });
+        }
         saveState();
       }
 
@@ -2190,9 +2303,13 @@
         chatModes[activeChatId] = mode;
 
         if (prev === 'chat' && mode === 'scene') {
+          var locObj = getLocationById(worldData.currentLocation);
+          var basePresent = isGroupChat(activeChatId) ? (worldData.groups[activeChatId].members || []).slice() : [activeChatId];
+          worldData.activeEncounter = { locId: locObj.id, locName: locObj.name, present: basePresent };
           injectSceneChangeMarker(activeChatId, worldData.currentLocation, worldData.currentTime, true);
-          showToast('Encounter: ' + getLocationById(worldData.currentLocation).name);
+          showToast('Encounter: ' + locObj.name);
         } else if (prev === 'scene' && mode === 'chat') {
+          worldData.activeEncounter = null;
           getChatMessages(activeChatId).push({
             id: Date.now(),
             role: 'system',
@@ -2285,7 +2402,7 @@
           if (msg.role === 'system') return;
 
           var isUser = msg.role === 'user';
-          var group = el('div', 'flex flex-col ' + (isUser ? 'items-end' : 'items-start'));
+          var group = el('div', 'flex flex-col msg-enter ' + (isUser ? 'items-end' : 'items-start'));
           var bubble = el('div', 'max-w-[82%] px-3.5 py-2.5 text-[14.5px] leading-relaxed shadow-sm cursor-pointer ' + (isUser ? 'bubble-out' : 'bubble-in'));
 
           // Sender name in group chats or spawned encounters
@@ -2327,7 +2444,7 @@
           ts.appendChild(el('span', '', msg.time || ''));
           if (msg.reaction) {
             bubble.classList.add('relative');
-            var rBadge = el('span', 'absolute -bottom-2.5 right-2 bg-[#1f2c34] border border-white/10 rounded-full px-1.5 py-0.5 text-[11px] shadow', msg.reaction);
+            var rBadge = el('span', 'absolute -bottom-2.5 right-2 bg-[#1f2c34] border border-white/10 rounded-full px-1.5 py-0.5 text-[11px] shadow react-badge-pop', msg.reaction);
             bubble.appendChild(rBadge);
           }
           group.appendChild(bubble);
@@ -2485,20 +2602,46 @@
           groupBlock = '\nGROUP CHAT: "' + g.name + '" (Members: ' + names + ').' + (g.npcNote ? ' ' + g.npcNote : '') + ' Write ONLY as ' + c.name + '.';
         }
 
+        var enc = worldData.activeEncounter;
+        var presentNames = [];
+        if (enc && Array.isArray(enc.present)) {
+          presentNames = enc.present.map(function (id) { return (worldData.characters[id] && worldData.characters[id].name) || id; });
+        }
+        var presenceNote = '';
+        if (mode === 'chat' && enc && enc.locName) {
+          if (enc.present.indexOf(charId) !== -1) {
+            var othersInRoom = enc.present.filter(function (id) { return id !== charId; }).map(function (id) { return (worldData.characters[id] && worldData.characters[id].name) || id; });
+            presenceNote = '\nPRESENCE NOTE: You are physically IN THE SAME ROOM as the user right now at ' + enc.locName + (othersInRoom.length ? (' (with ' + othersInRoom.join(', ') + ')') : '') + '. The user is texting you on WhatsApp instead of speaking out loud. React naturally to that (glancing over, texting quietly, teasing them for being on their phone).';
+          } else {
+            presenceNote = '\nPRESENCE NOTE: You are NOT with the user right now. They are currently at ' + enc.locName + (presentNames.length ? (' with ' + presentNames.join(', ')) : '') + '.';
+          }
+        }
+
+        var multiPersonRule = '';
+        if (mode === 'scene' && (isGroupChat(chatId) || (enc && enc.present && enc.present.length > 1))) {
+          var whoHere = presentNames.length ? presentNames.join(', ') : c.name;
+          multiPersonRule = '\nPRESENT IN SCENE: ' + whoHere + ' and ' + (s.userName || 'the user') + '.' +
+            '\nCRITICAL: You are strictly ' + c.name + '. NEVER start your reply with [' + c.name + ']: or any other character\'s name in brackets, and NEVER write dialogue or actions for anyone else. When more than one person is in the room, ALWAYS name who you are looking at, touching, or speaking to.';
+        } else {
+          multiPersonRule = '\nCRITICAL: You are strictly ' + c.name + '. NEVER start your message with [Name]: brackets or write lines for anyone else.';
+        }
+
         var modeBlock = mode === 'scene'
           ? (
               'MODE: In-person at ' + loc.name + ' (' + loc.access + '). ' + loc.description +
               (loc.npcs.length ? ' Around: ' + loc.npcs.join('; ') + '.' : '') +
               ' Intensity: ' + s.intensity + '.' +
               '\nWrite in first person ("I", "me", "my"), keeping actions brief and grounded right beside natural dialogue.' +
-              '\nExample style: *I lean back against the door and watch you for a second.* You always show up late, don\'t you?'
+              '\nExample style: *I lean back against the door and watch you for a second.* You always show up late, don\'t you?' +
+              multiPersonRule
             )
           : (
-              'MODE: Texting over WhatsApp (separate places, on phones).' +
+              'MODE: Texting over WhatsApp.' + presenceNote +
               (s.narrations
                 ? ' Subtle *actions* allowed.'
                 : '\nSend 1 to 3 short, natural casual texts. Separate distinct short bubbles with || so they appear like real back-to-back WhatsApp messages.') +
-              '\nExample style: just got off work. || you still up, or did you crash early?'
+              '\nExample style: just got off work. || you still up, or did you crash early?' +
+              multiPersonRule
             );
 
         var reactRule = (c.reactions && mode === 'chat')
@@ -2569,7 +2712,7 @@
         var speakerId = isGroupChat(chatId) ? worldData.groups[chatId].members[0] : chatId;
         var cue = 'Start the conversation naturally based on the current time (' + worldData.currentTime + '), location (' + getLocationById(worldData.currentLocation).name + '), and your memory. Avoid generic openers.';
         isBusy = true;
-        document.getElementById('chatHeaderStatus').textContent = worldData.characters[speakerId].name + ' is typing...';
+        setTypingIndicator(worldData.characters[speakerId].name);
         try {
           var raw = await callAIForCharacter(speakerId, chatId, cue, getChatMode(chatId));
           var parts = sanitizeReplyText(raw, getChatMode(chatId));
@@ -2605,7 +2748,7 @@
           for (var sIdx = 0; sIdx < speakers.length; sIdx++) {
             var charId = speakers[sIdx];
             if (activeChatId !== chatId) break;
-            document.getElementById('chatHeaderStatus').textContent = worldData.characters[charId].name + ' is typing...';
+            setTypingIndicator(worldData.characters[charId].name);
 
             var rawReply = await callAIForCharacter(charId, chatId, '', mode);
             var reactMatch = rawReply.match(/\[REACT:\s*([^\]]+)\]/i);
@@ -3188,6 +3331,15 @@
             renderChatList();
           });
         });
+
+        var nb = document.getElementById('notifBanner');
+        if (nb) {
+          nb.addEventListener('click', function () {
+            nb.classList.remove('notif-show');
+            nb.classList.add('notif-hidden');
+            if (notifTargetChatId) enterChat(notifTargetChatId, getChatMode(notifTargetChatId));
+          });
+        }
 
         // Contact Info Modal close
         document.getElementById('btnCloseContactInfo').addEventListener('click', function () {
